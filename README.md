@@ -11,3 +11,16 @@ python -m unittest discover -s tests/experiments -v
 ```
 
 The policy selector reads only prediction IDs and confidence values. `src/policies/audit.py` currently defines an interim `Selection` record; A and B will move to the shared contract after it is agreed and committed.
+
+## Local mock experiment
+
+The B-side runner and evaluator can be checked without an API key or A's runtime:
+
+```bash
+python -m unittest discover -s tests/experiments -v
+python -m examples.mock_run
+```
+
+The second command writes `results/mock/events.json`, `metrics.json`, and three PNG figures. It uses six hand-written cases to verify sequencing and metrics; its mock teacher cost and accuracy are **not** project results. Install `requirements.txt` to generate PNGs. The runner receives no evaluation labels. It obtains teacher labels only through `teacher.query` after selecting IDs, trains only on released labels, and retrains after each complete batch.
+
+Integration with A still requires the agreed `src/contracts.py`, a real student/teacher factory, component usage records, calibration data, and the course baselines. Current cost output covers teacher calls only and labels that limitation explicitly.
