@@ -1,0 +1,159 @@
+{
+  "teacher": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "prompt": "Classify a question by the type of answer it asks for. Answer with one digit. 0 = abbreviation or expansion; 1 = description, definition, reason or method; 2 = entity, object, animal, event, or substance; 3 = human or organization; 4 = location; 5 = numeric answer, date, or quantity.",
+    "labels": [
+      "ABBR",
+      "DESC",
+      "ENTY",
+      "HUM",
+      "LOC",
+      "NUM"
+    ],
+    "decoding": "argmax over six next-token digit logits",
+    "device": "cuda",
+    "inputs_sha256": "d09ba155e91cda0ec74bf8e1e292b311d270002582baca8f038f089eac242bb2",
+    "output_sha256": "b844b0fe77f8a76124ef15b79604383b8b6989c906a2d849591dbce36582b4cf",
+    "input_tokens": 410157,
+    "output_tokens": 4200,
+    "load_ms": 1759.8786000162363,
+    "latency_ms_sum": 117570.15119923744,
+    "api_usd": 0.0
+  },
+  "stream_examples": 4000,
+  "warmup_examples": 200,
+  "source_files_sha256": {
+    "manifest.json": "f17e7bd248b994117bcf8c3abb9663e34e3acba46972d9bf08f53cb05be85dc0",
+    "qwen.manifest.json": "829a46a8192458d02fd8a29345e3bd2045812edb6d73ebab9a3da828f0e5985b",
+    "qwen-baselines.json": "b5ca296bd7e4eb8ec89ca3f3d30664fbf13eeb52f16507181dbfdc9f0b0a5d76",
+    "decider-results.json": "48ecfe61228df7acfe1706070bb3e75f9548fe7b135a0bef144d94f0df7ab0bc",
+    "local-price-scenario.json": "937dcdc089b7cbe6d5d7d95bed86f8a9aed389695a0651685364c9a6541926c7"
+  },
+  "scenario": {
+    "cpu_usd_per_hour": 0.1,
+    "gpu_usd_per_hour": 1.0,
+    "qwen_load_ms": 1759.8786000162363,
+    "qwen_load_override": false,
+    "teacher_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "teacher_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "time_basis": "recorded component elapsed time valued as reserved resource time; no new inference",
+    "limitations": "not actual cash spend; excludes idle capacity, power bills, download time and Python/report startup"
+  },
+  "methods": [
+    {
+      "method": "always_teacher",
+      "scored_count": 4000,
+      "returned_accuracy": 0.5345,
+      "stream_teacher_calls": 4000,
+      "total_teacher_calls": 4200,
+      "deployment_cost": 0.033147230499792665,
+      "priced_resource_ms": {
+        "cpu": 0.0,
+        "gpu": 119330.02979925368
+      },
+      "break_even": {
+        "first_cheaper_request": null,
+        "sustained_cheaper_request_in_observed_horizon": null,
+        "observed_request_count": 4200,
+        "includes_warmup": true,
+        "definition": "strictly lower cumulative deployment cost than always_teacher; observed horizon only"
+      }
+    },
+    {
+      "method": "exact_cache",
+      "scored_count": 4000,
+      "returned_accuracy": 0.5345,
+      "stream_teacher_calls": 3950,
+      "total_teacher_calls": 4147,
+      "deployment_cost": 0.03272590424707872,
+      "priced_resource_ms": {
+        "cpu": 1.3659007381647825,
+        "gpu": 117813.11869941419
+      },
+      "break_even": {
+        "first_cheaper_request": 201,
+        "sustained_cheaper_request_in_observed_horizon": 201,
+        "observed_request_count": 4200,
+        "includes_warmup": true,
+        "definition": "strictly lower cumulative deployment cost than always_teacher; observed horizon only"
+      }
+    },
+    {
+      "method": "semantic_cache",
+      "scored_count": 4000,
+      "returned_accuracy": 0.53125,
+      "stream_teacher_calls": 3742,
+      "total_teacher_calls": 3938,
+      "deployment_cost": 0.03241832625246801,
+      "priced_resource_ms": {
+        "cpu": 49413.585095782764,
+        "gpu": 111764.6159993019
+      },
+      "break_even": {
+        "first_cheaper_request": 2637,
+        "sustained_cheaper_request_in_observed_horizon": 2652,
+        "observed_request_count": 4200,
+        "includes_warmup": true,
+        "definition": "strictly lower cumulative deployment cost than always_teacher; observed horizon only"
+      }
+    },
+    {
+      "method": "fixed_student",
+      "scored_count": 4000,
+      "returned_accuracy": 0.38625,
+      "stream_teacher_calls": 0,
+      "total_teacher_calls": 200,
+      "deployment_cost": 0.003351076425032161,
+      "priced_resource_ms": {
+        "cpu": 48251.52829842409,
+        "gpu": 7238.722300273366
+      },
+      "break_even": {
+        "first_cheaper_request": 243,
+        "sustained_cheaper_request_in_observed_horizon": 243,
+        "observed_request_count": 4200,
+        "includes_warmup": true,
+        "definition": "strictly lower cumulative deployment cost than always_teacher; observed horizon only"
+      }
+    },
+    {
+      "method": "threshold_cascade",
+      "scored_count": 4000,
+      "returned_accuracy": 0.5355,
+      "stream_teacher_calls": 3226,
+      "total_teacher_calls": 3426,
+      "deployment_cost": 0.028682353047295304,
+      "priced_resource_ms": {
+        "cpu": 63315.93870103825,
+        "gpu": 96924.87710015848
+      },
+      "break_even": {
+        "first_cheaper_request": 1305,
+        "sustained_cheaper_request_in_observed_horizon": 1305,
+        "observed_request_count": 4200,
+        "includes_warmup": true,
+        "definition": "strictly lower cumulative deployment cost than always_teacher; observed horizon only"
+      }
+    },
+    {
+      "method": "decider",
+      "scored_count": 4000,
+      "returned_accuracy": 0.84025,
+      "stream_teacher_calls": 0,
+      "total_teacher_calls": 0,
+      "deployment_cost": 0.08440962236094891,
+      "priced_resource_ms": {
+        "cpu": 0.0,
+        "gpu": 303874.6404994163
+      },
+      "break_even": {
+        "first_cheaper_request": null,
+        "sustained_cheaper_request_in_observed_horizon": null,
+        "observed_request_count": 4200,
+        "includes_warmup": true,
+        "definition": "strictly lower cumulative deployment cost than always_teacher; observed horizon only"
+      }
+    }
+  ]
+}
