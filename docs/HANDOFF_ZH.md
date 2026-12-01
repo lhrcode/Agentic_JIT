@@ -44,6 +44,20 @@ B 原有 mock 应输出学生准确率 0.50、返回答案准确率 0.75 和绕�
 
 ## 3　获得教师标注
 
+**B 的正式实验从 DeepSeek 离线回放包开始。** 接收 A 提供的 `deepseek-replay.zip`，保存到 `artifacts/handoff/`。在仓库根目录运行以下命令。解压出的 `ledger.jsonl` 包含模型回答和使用量，`handoff.json` 包含输入及账本的校验信息。B 运行以下步骤无需 API 密钥。
+
+```powershell
+Expand-Archive -LiteralPath artifacts/handoff/deepseek-replay.zip -DestinationPath artifacts/teacher/trec6
+python -m src.data.trec --output artifacts/trec-full --order-seed 7
+python -m src.teacher plan --input artifacts/trec-full/inputs.jsonl --cache artifacts/teacher/trec6
+```
+
+看到 `new_unique_annotations` 为 0 即表示正式数据的全部问题均可回放。接着执行第 4 节的策略命令。命令中的每小时 0.10 美元为 CPU 时间的假设费率，报告中应与教师 API 的按 token 计费分别注明。
+
+A 已在独立克隆中从上述压缩包跑通种子 7 的置信度策略。B 的验收值为预热查询 200 次、正式流查询 800 次、反馈前学生准确率 **72.15%**、返回答案准确率 **79.025%**。回放包 SHA-256 为 `45de94cb915f04b244f067bc5ba5a5be08ca752fc13a63b2f174ac3b6c60fb2f`。
+
+需要审阅 A 的原始结果时，将 `deepseek-system-results.zip` 解压到 `results/deepseek/`。其中有六种系统的比较、原始事件、用量和已定价的 Decider 运行。准备好数据与回放包后，从仓库根目录运行 `python results/deepseek/reproduce_comparison.py` 可离线重算该比较。
+
 **开发和复现。** 手写 fixture 完全离线。真实开发试验使用 72 个 TREC 问题和本地 Qwen。A 可以单独分享 `pilot-replay.zip`。B 运行第一条命令生成相同输入，然后将包内的 `qwen.jsonl` 和 `qwen.manifest.json` 解压到 `artifacts/trec-pilot/`，即可直接执行第三条命令。第二条命令供自行生成标签时使用。
 
 ```bash
@@ -61,7 +75,9 @@ python -m examples.runtime_replay --dataset artifacts/trec-full --local-annotati
 
 此包的 SHA-256 为 `a4d52acaba273904a19861223937019cb389df85c7e71a34505ddcbb5dd75cc3`。上述种子 7 的置信度策略已完成全量验证，预热查询 200 次、流内查询 800 次，反馈前学生准确率 46.95%，返回答案准确率 50.325%。原始 Qwen 标注投入的 API 费用为零。本模型在完整评分流上的教师准确率为 53.45%，解读学生结果时要同时报告这项教师质量。
 
-**正式实验使用 DeepSeek 时，由 A 统一标注。** 在仓库根目录的 `.env` 中填写一行 `DEEPSEEK_API_KEY=你的密钥` 即可。Git 已忽略该文件；同名进程环境变量优先。先用开发试验检查格式、分类准确率、服务端返回的模型信息及 token，再标注正式数据。`plan` 在本地检查，`annotate` 会发起付费请求。额度按同一目录中账本的历史累计，第二次调用复用已有条目。以下为建议上限，金额单位为美元。
+**正式教师选用 DeepSeek Flash，由 A 统一标注。** 在相同的 48 条开发评分题上，DeepSeek 答对 38 条，Qwen 答对 21 条。7 道地点题中，DeepSeek 答对 5 道，Qwen 答对 0 道。后续审计实验统一使用同一份 DeepSeek 账本。
+
+以下命令供 A 重新采集使用。在仓库根目录的 `.env` 中填写一行 `DEEPSEEK_API_KEY=你的密钥` 即可。Git 已忽略该文件，同名进程环境变量优先。`plan` 在本地检查，`annotate` 会发起付费请求。额度按同一目录中账本的历史累计，第二次调用复用已有条目。以下为建议上限，金额单位为美元。
 
 ```bash
 python -m src.data.trec --output artifacts/trec-full --order-seed 7
@@ -77,19 +93,19 @@ A 私下交付 `artifacts/teacher/trec6/ledger.jsonl` 及数据清单 `artifacts
 
 ## 4　各自的下一项交付
 
-**A 负责正式教师和系统基线。** 在开发集冻结语义缓存阈值、学生接受阈值及计算单价，记录依据。正式教师账本就绪后，执行系统基线并交付每个方法的日志、计价假设和准确率。命令中的 0.8 与 0.9 是本次开发冒烟试验的示例值。实际 GPU/CPU 计价应在实验设定中注明；默认 0 表示尚未给本地计算定价。
+**A 负责正式教师和系统基线。** DeepSeek 系统比较沿用 Qwen 对照的学生接受阈值 0.8、语义余弦阈值 0.9 及种子 7，每 200 条请求检查是否重训，以便比较更换教师后的系统行为。CPU 时间按每小时 0.10 美元估值，独立 Decider 的 GPU 时间按每小时 1 美元估值。每个方法的教师用量来自同一份 DeepSeek 标注账本。
 
 ```bash
-python -m src.baselines --warmup artifacts/trec-full/warmup.jsonl --stream artifacts/trec-full/stream.jsonl --truth artifacts/trec-full/scorer/truth.jsonl --teacher-cache artifacts/teacher/trec6 --threshold 0.8 --semantic-threshold 0.9 --retrain-every 200 --seed 7 --output results/system-full.json
+python -m src.baselines --warmup artifacts/trec-full/warmup.jsonl --stream artifacts/trec-full/stream.jsonl --truth artifacts/trec-full/scorer/truth.jsonl --teacher-cache artifacts/teacher/trec6 --threshold 0.8 --semantic-threshold 0.9 --retrain-every 200 --seed 7 --compute-cost-per-hour 0.10 --output results/deepseek/system-full.json
 ```
 
 **B 负责正式审计实验和报告汇总。** 先固定三个种子（建议 7、19、41）、预算、模型配置和重训节奏。每个种子生成自己的顺序目录，同种子四个方法使用完全相同的输入。每批 200 条，查询 40 条，20 个完整批次。下例中的输出目录分别存放四组结果；其他种子同时替换数据目录、随机数种子和输出目录。
 
 ```bash
-python -m examples.runtime_replay --dataset artifacts/trec-full --deepseek-cache artifacts/teacher/trec6 --seed 7 --policy confidence --out results/s7-confidence
-python -m examples.runtime_replay --dataset artifacts/trec-full --deepseek-cache artifacts/teacher/trec6 --seed 7 --policy mixed --audits 4 --out results/s7-mixed4
-python -m examples.runtime_replay --dataset artifacts/trec-full --deepseek-cache artifacts/teacher/trec6 --seed 7 --policy mixed --audits 10 --out results/s7-mixed10
-python -m examples.runtime_replay --dataset artifacts/trec-full --deepseek-cache artifacts/teacher/trec6 --seed 7 --policy random --out results/s7-random
+python -m examples.runtime_replay --dataset artifacts/trec-full --deepseek-cache artifacts/teacher/trec6 --seed 7 --policy confidence --compute-usd-per-hour 0.10 --out results/s7-confidence
+python -m examples.runtime_replay --dataset artifacts/trec-full --deepseek-cache artifacts/teacher/trec6 --seed 7 --policy mixed --audits 4 --compute-usd-per-hour 0.10 --out results/s7-mixed4
+python -m examples.runtime_replay --dataset artifacts/trec-full --deepseek-cache artifacts/teacher/trec6 --seed 7 --policy mixed --audits 10 --compute-usd-per-hour 0.10 --out results/s7-mixed10
+python -m examples.runtime_replay --dataset artifacts/trec-full --deepseek-cache artifacts/teacher/trec6 --seed 7 --policy random --compute-usd-per-hour 0.10 --out results/s7-random
 python -m src.data.trec --output artifacts/trec-s19 --order-seed 19
 ```
 

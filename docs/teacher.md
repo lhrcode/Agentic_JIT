@@ -44,7 +44,7 @@ python -m examples.estimate_deepseek --tokenizer-zip artifacts/tokenizers/deepse
 
 The estimator reads only local files; it never downloads anything or calls an API. Core teacher/replay functionality does not require the optional tokenizer package. The output records the archive tokenizer hash, prompt fingerprint, duplicate count, token counts and no-cache-discount prices. It estimates one successful request per unique text, with either 3 or 32 output tokens. Use `--extra-input-tokens 8` to explore an extra wrapper allowance; this is an assumption, not a guaranteed error bound.
 
-For the saved seed-0 inputs and the current prompt, the November 30 local check found:
+The following estimates use the saved order-seed 7 inputs, the frozen prompt and the November 30 public prices.
 
 | Input set | Input rows | Unique texts | Total input tokens after deduplication | 3 output tokens off-peak | 3 output tokens peak |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -69,6 +69,12 @@ Both caps apply to the **entire existing cache ledger**, not just the latest pro
 Re-running the same command reuses completed annotations without paid calls. The cache key hashes the exact text, frozen prompt, model, output options and annotation version. It deliberately excludes example ID and seed: the same question remains reusable across seed orderings and renamed IDs. Changed content or settings require a fresh annotation. Only valid responses become reusable labels.
 
 For another label set, add `--labels negative positive` and a neutral `--task-description`. Supply identical options to `plan`, `annotate` and `replay`.
+
+For the full TREC run, A applied one shared call and dollar budget across 24 concurrent requests. The same command resumes that collection; successful responses in the pilot, warm-up and partial shards count toward the lifetime limits. The runner publishes the canonical replay ledger after verifying complete coverage. While a parallel campaign has unpublished records, use the same parallel entry point to resume it.
+
+```bash
+python -m examples.annotate_parallel --input artifacts/trec-full/inputs.jsonl --cache artifacts/teacher/trec6 --workers 24 --allow-paid --max-calls 4500 --max-dollars 1 --max-input-bytes 1200
+```
 
 ## Replay without revealing future labels
 
@@ -100,4 +106,4 @@ If two clearly dated Flash revision names occur under the same frozen request co
 
 A timeout, HTTP failure, malformed response or missing usage may have an unknown bill. Such failures are recorded and **not automatically retried**. Unfinished start events also block new paid calls. Reconcile them with the provider's usage records before any further annotation; there is intentionally no command that silently clears unknown charges. Preserve the original ledger. A leftover `writer.lock` similarly requires checking that no writer is running before removing that lock. Only one writer may use a cache at a time.
 
-No real API request is needed for runtime tests. Tests inject a fake transport and use temporary caches. The real annotation campaign, provider invoice reconciliation, full latency measurement and final model comparisons remain separate experimental work.
+Runtime tests use fake transports and temporary caches. The completed live campaign covers the 72 pilot requests and all 4,200 full-stream IDs. Physical usage, replay costs and comparative accuracy are recorded in the [system report](../report/SYSTEM_ZH.md). Costs use the service's returned token counts and published tariffs. Provider invoice reconciliation is separate.

@@ -1,0 +1,484 @@
+{
+  "teacher": "deepseek-flash",
+  "data": "TREC coarse, order seed 7, split seed 269",
+  "capture_code_commit": "857660f",
+  "capture_config": {
+    "annotation_version": "trec6-v1-2026-11-30",
+    "labels": [
+      "ABBR",
+      "DESC",
+      "ENTY",
+      "HUM",
+      "LOC",
+      "NUM"
+    ],
+    "max_output_tokens": 32,
+    "model": "deepseek-flash",
+    "task_description": "Classify the question by its expected answer type. ABBR: abbreviation or expansion of an abbreviation. DESC: description, definition, reason, or manner. ENTY: entity other than a person, location, or numeric value. HUM: human, person, group of people, or organization. LOC: location. NUM: numeric value, including count, time, or date."
+  },
+  "campaign": {
+    "successful_annotation_records": 4219,
+    "returned_model_names": [
+      "deepseek-flash"
+    ],
+    "explicit_model_revisions": [],
+    "system_fingerprints": [
+      "bc19ba97cbe016479903222bb1578db6"
+    ],
+    "request_config_hashes": [
+      "7bafac6e8c5cdbafc553fdfcd52a9b9502698af02b900e4371a9e7c822995613"
+    ],
+    "has_conflicting_explicit_revisions": false,
+    "has_multiple_request_configs": false,
+    "all_responses_explicitly_versioned": false,
+    "caveat": "Alias-only responses do not pin a model; fingerprint changes may reflect backend changes."
+  },
+  "coverage": {
+    "input_count": 4200,
+    "unique_request_content_count": 4147,
+    "deepseek_covered_ids": 4200,
+    "qwen_covered_ids": 4200,
+    "matched_ids": 4200,
+    "missing_deepseek_ids": [],
+    "missing_qwen_ids": []
+  },
+  "pilot_accuracy": {
+    "count": 48,
+    "qwen": {
+      "count": 48,
+      "correct": 21,
+      "accuracy": 0.4375
+    },
+    "deepseek": {
+      "count": 48,
+      "correct": 38,
+      "accuracy": 0.7916666666666666
+    },
+    "teacher_agreement_count": 23,
+    "qwen_only_correct": 2,
+    "deepseek_only_correct": 19,
+    "per_gold_class": {
+      "ABBR": {
+        "qwen": {
+          "count": 1,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "deepseek": {
+          "count": 1,
+          "correct": 1,
+          "accuracy": 1.0
+        }
+      },
+      "DESC": {
+        "qwen": {
+          "count": 9,
+          "correct": 6,
+          "accuracy": 0.6666666666666666
+        },
+        "deepseek": {
+          "count": 9,
+          "correct": 7,
+          "accuracy": 0.7777777777777778
+        }
+      },
+      "ENTY": {
+        "qwen": {
+          "count": 18,
+          "correct": 5,
+          "accuracy": 0.2777777777777778
+        },
+        "deepseek": {
+          "count": 18,
+          "correct": 13,
+          "accuracy": 0.7222222222222222
+        }
+      },
+      "HUM": {
+        "qwen": {
+          "count": 6,
+          "correct": 3,
+          "accuracy": 0.5
+        },
+        "deepseek": {
+          "count": 6,
+          "correct": 5,
+          "accuracy": 0.8333333333333334
+        }
+      },
+      "LOC": {
+        "qwen": {
+          "count": 7,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "deepseek": {
+          "count": 7,
+          "correct": 5,
+          "accuracy": 0.7142857142857143
+        }
+      },
+      "NUM": {
+        "qwen": {
+          "count": 7,
+          "correct": 7,
+          "accuracy": 1.0
+        },
+        "deepseek": {
+          "count": 7,
+          "correct": 7,
+          "accuracy": 1.0
+        }
+      }
+    }
+  },
+  "scored_accuracy": {
+    "count": 4000,
+    "qwen": {
+      "count": 4000,
+      "correct": 2138,
+      "accuracy": 0.5345
+    },
+    "deepseek": {
+      "count": 4000,
+      "correct": 3469,
+      "accuracy": 0.86725
+    },
+    "teacher_agreement_count": 2285,
+    "qwen_only_correct": 76,
+    "deepseek_only_correct": 1407,
+    "per_gold_class": {
+      "ABBR": {
+        "qwen": {
+          "count": 62,
+          "correct": 8,
+          "accuracy": 0.12903225806451613
+        },
+        "deepseek": {
+          "count": 62,
+          "correct": 59,
+          "accuracy": 0.9516129032258065
+        }
+      },
+      "DESC": {
+        "qwen": {
+          "count": 875,
+          "correct": 729,
+          "accuracy": 0.8331428571428572
+        },
+        "deepseek": {
+          "count": 875,
+          "correct": 826,
+          "accuracy": 0.944
+        }
+      },
+      "ENTY": {
+        "qwen": {
+          "count": 918,
+          "correct": 250,
+          "accuracy": 0.27233115468409586
+        },
+        "deepseek": {
+          "count": 918,
+          "correct": 683,
+          "accuracy": 0.7440087145969498
+        }
+      },
+      "HUM": {
+        "qwen": {
+          "count": 888,
+          "correct": 508,
+          "accuracy": 0.5720720720720721
+        },
+        "deepseek": {
+          "count": 888,
+          "correct": 769,
+          "accuracy": 0.865990990990991
+        }
+      },
+      "LOC": {
+        "qwen": {
+          "count": 600,
+          "correct": 11,
+          "accuracy": 0.018333333333333333
+        },
+        "deepseek": {
+          "count": 600,
+          "correct": 485,
+          "accuracy": 0.8083333333333333
+        }
+      },
+      "NUM": {
+        "qwen": {
+          "count": 657,
+          "correct": 632,
+          "accuracy": 0.9619482496194824
+        },
+        "deepseek": {
+          "count": 657,
+          "correct": 647,
+          "accuracy": 0.984779299847793
+        }
+      }
+    }
+  },
+  "physical_pilot": {
+    "paid_request_attempts": 72,
+    "completed_attempts": 72,
+    "unique_requested_content_keys": 72,
+    "extra_attempts_beyond_one_per_content": 0,
+    "outcomes": {
+      "ok": 72
+    },
+    "pending_attempt_ids": [],
+    "unknown_billing_attempt_ids": [],
+    "responses_with_id": 72,
+    "responses_with_usage": 72,
+    "token_totals": {
+      "prompt_tokens": 9884,
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 9884,
+      "completion_tokens": 120
+    },
+    "model_cost_estimate_usd": 0.0031092,
+    "conservative_budget_charge_usd": 0.0031092,
+    "price_date": "2026-11-30",
+    "peak_usd_per_million_tokens": {
+      "cache_hit": 0.006,
+      "cache_miss": 0.3,
+      "output": 1.2
+    },
+    "price_tiers": {
+      "peak_schedule_estimate": 72
+    },
+    "cost_caveat": "Recorded schedule-based model cost estimates, not verified invoice charges; unknown attempts retain reservations."
+  },
+  "physical_full": {
+    "paid_request_attempts": 4147,
+    "completed_attempts": 4147,
+    "unique_requested_content_keys": 4147,
+    "extra_attempts_beyond_one_per_content": 0,
+    "outcomes": {
+      "ok": 4147
+    },
+    "pending_attempt_ids": [],
+    "unknown_billing_attempt_ids": [],
+    "responses_with_id": 4147,
+    "responses_with_usage": 4147,
+    "token_totals": {
+      "prompt_tokens": 569978,
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 569978,
+      "completion_tokens": 7082
+    },
+    "model_cost_estimate_usd": 0.17949179999999998,
+    "conservative_budget_charge_usd": 0.17949179999999998,
+    "price_date": "2026-11-30",
+    "peak_usd_per_million_tokens": {
+      "cache_hit": 0.006,
+      "cache_miss": 0.3,
+      "output": 1.2
+    },
+    "price_tiers": {
+      "peak_schedule_estimate": 4147
+    },
+    "cost_caveat": "Recorded schedule-based model cost estimates, not verified invoice charges; unknown attempts retain reservations."
+  },
+  "physical_combined": {
+    "paid_request_attempts": 4219,
+    "completed_attempts": 4219,
+    "unique_requested_content_keys": 4219,
+    "extra_attempts_beyond_one_per_content": 0,
+    "outcomes": {
+      "ok": 4219
+    },
+    "pending_attempt_ids": [],
+    "unknown_billing_attempt_ids": [],
+    "responses_with_id": 4219,
+    "responses_with_usage": 4219,
+    "token_totals": {
+      "prompt_tokens": 579862,
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 579862,
+      "completion_tokens": 7202
+    },
+    "model_cost_estimate_usd": 0.18260099999999999,
+    "conservative_budget_charge_usd": 0.18260099999999999,
+    "price_date": "2026-11-30",
+    "peak_usd_per_million_tokens": {
+      "cache_hit": 0.006,
+      "cache_miss": 0.3,
+      "output": 1.2
+    },
+    "price_tiers": {
+      "peak_schedule_estimate": 4219
+    },
+    "cost_caveat": "Recorded schedule-based model cost estimates, not verified invoice charges; unknown attempts retain reservations."
+  },
+  "simulated_always_teacher": {
+    "input_tokens": 577264,
+    "output_tokens": 7155,
+    "cache_hit_tokens": 0,
+    "cache_miss_tokens": 577264,
+    "cost_estimate_usd": 0.1817652,
+    "scope": "Per-ID annotation charges used by ReplayTeacher, including retry history; repeated text can share one physical annotation."
+  },
+  "deployment_price_assumptions": {
+    "cpu_usd_per_hour": 0.1,
+    "decider_gpu_usd_per_hour": 1.0,
+    "teacher": "recorded DeepSeek annotation token-usage cost estimates, including original estimated tariff/cache mix",
+    "local_compute": "independent deployment exclusive compute, startup and cache I/O; elapsed resource-time valuation",
+    "not_an_invoice": true,
+    "uses_qwen_pricing_assumptions": false
+  },
+  "thresholds": {
+    "student": 0.8,
+    "semantic_cache": 0.9
+  },
+  "systems": [
+    {
+      "method": "always_teacher",
+      "scored_count": 4000,
+      "returned_accuracy": 0.86725,
+      "stream_teacher_calls": 4000,
+      "total_teacher_calls": 4200,
+      "deployment_cost": 0.1817652,
+      "teacher_cost_estimate_usd": 0.1817652,
+      "local_compute_scenario_usd": 0,
+      "break_even": {
+        "first_cheaper_request": null,
+        "sustained_cheaper_request_in_observed_horizon": null,
+        "observed_request_count": 4200,
+        "includes_warmup": true,
+        "definition": "strictly lower cumulative deployment cost than always_teacher; observed horizon only",
+        "first_cheaper_request_stream_position": null,
+        "sustained_cheaper_request_in_observed_horizon_stream_position": null
+      }
+    },
+    {
+      "method": "exact_cache",
+      "scored_count": 4000,
+      "returned_accuracy": 0.86725,
+      "stream_teacher_calls": 3950,
+      "total_teacher_calls": 4147,
+      "deployment_cost": 0.17949184087224887,
+      "teacher_cost_estimate_usd": 0.17949179999999998,
+      "local_compute_scenario_usd": 4.087224887270066e-08,
+      "break_even": {
+        "first_cheaper_request": 201,
+        "sustained_cheaper_request_in_observed_horizon": 201,
+        "observed_request_count": 4200,
+        "includes_warmup": true,
+        "definition": "strictly lower cumulative deployment cost than always_teacher; observed horizon only",
+        "first_cheaper_request_stream_position": 1,
+        "sustained_cheaper_request_in_observed_horizon_stream_position": 1
+      }
+    },
+    {
+      "method": "semantic_cache",
+      "scored_count": 4000,
+      "returned_accuracy": 0.8655,
+      "stream_teacher_calls": 3742,
+      "total_teacher_calls": 3938,
+      "deployment_cost": 0.17189417381662014,
+      "teacher_cost_estimate_usd": 0.1705377,
+      "local_compute_scenario_usd": 0.0013564738166201601,
+      "break_even": {
+        "first_cheaper_request": 659,
+        "sustained_cheaper_request_in_observed_horizon": 710,
+        "observed_request_count": 4200,
+        "includes_warmup": true,
+        "definition": "strictly lower cumulative deployment cost than always_teacher; observed horizon only",
+        "first_cheaper_request_stream_position": 459,
+        "sustained_cheaper_request_in_observed_horizon_stream_position": 510
+      }
+    },
+    {
+      "method": "fixed_student",
+      "scored_count": 4000,
+      "returned_accuracy": 0.63975,
+      "stream_teacher_calls": 0,
+      "total_teacher_calls": 200,
+      "deployment_cost": 0.009987411766637063,
+      "teacher_cost_estimate_usd": 0.008648099999999999,
+      "local_compute_scenario_usd": 0.0013393117666370624,
+      "break_even": {
+        "first_cheaper_request": 207,
+        "sustained_cheaper_request_in_observed_horizon": 207,
+        "observed_request_count": 4200,
+        "includes_warmup": true,
+        "definition": "strictly lower cumulative deployment cost than always_teacher; observed horizon only",
+        "first_cheaper_request_stream_position": 7,
+        "sustained_cheaper_request_in_observed_horizon_stream_position": 7
+      }
+    },
+    {
+      "method": "threshold_cascade",
+      "scored_count": 4000,
+      "returned_accuracy": 0.8625,
+      "stream_teacher_calls": 3025,
+      "total_teacher_calls": 3225,
+      "deployment_cost": 0.14168354068332967,
+      "teacher_cost_estimate_usd": 0.1399161,
+      "local_compute_scenario_usd": 0.0017674406833296718,
+      "break_even": {
+        "first_cheaper_request": 791,
+        "sustained_cheaper_request_in_observed_horizon": 791,
+        "observed_request_count": 4200,
+        "includes_warmup": true,
+        "definition": "strictly lower cumulative deployment cost than always_teacher; observed horizon only",
+        "first_cheaper_request_stream_position": 591,
+        "sustained_cheaper_request_in_observed_horizon_stream_position": 591
+      }
+    },
+    {
+      "method": "decider",
+      "scored_count": 4000,
+      "returned_accuracy": 0.84025,
+      "stream_teacher_calls": 0,
+      "total_teacher_calls": 0,
+      "deployment_cost": 0.08440962236094897,
+      "teacher_cost_estimate_usd": 0,
+      "local_compute_scenario_usd": 0.08440962236094897,
+      "break_even": {
+        "first_cheaper_request": 201,
+        "sustained_cheaper_request_in_observed_horizon": 201,
+        "observed_request_count": 4200,
+        "includes_warmup": true,
+        "definition": "strictly lower cumulative deployment cost than always_teacher; observed horizon only",
+        "first_cheaper_request_stream_position": 1,
+        "sustained_cheaper_request_in_observed_horizon_stream_position": 1
+      }
+    }
+  ],
+  "integration_run": {
+    "config": {
+      "run_id": "confidence-s7-a0",
+      "seed": 7,
+      "warmup_size": 200,
+      "batch_size": 200,
+      "query_budget": 40,
+      "audit_count": 0
+    },
+    "warmup_queries": 200,
+    "stream_queries": 800,
+    "student_accuracy_before_feedback": 0.7215,
+    "returned_accuracy": 0.79025,
+    "bypass_count": 3200,
+    "bypass_errors": 694,
+    "deployment_total_usd": 0.04496956946969217,
+    "physical_teacher_api_usd_this_replay": 0.0
+  },
+  "sha256": {
+    "canonical_ledger": "d888dc8a9d9b47ac935f82c334ccd16f8bb17aa58e18bad6769cdfff7d1eead5",
+    "replay_zip": "45de94cb915f04b244f067bc5ba5a5be08ca752fc13a63b2f174ac3b6c60fb2f",
+    "full_data_manifest": "f17e7bd248b994117bcf8c3abb9663e34e3acba46972d9bf08f53cb05be85dc0",
+    "pilot.json": "ffcd1f2c742f42a7dfdfc858a3120ca5687b8ac021e51adae35fbfcecbe42ee3",
+    "baseline-summary.json": "7148b51b7c4ce2e50e14b5dad5333d99713c9e3b1d821ddc9988ffb8375fe6c0",
+    "system-full.json": "97d12ca604830617fcd559cf1900d5383cdff1d8c1b87503d9e783969dc714eb",
+    "decider-priced.json": "e7cdb59073b925eaefa5389929d7417581c6203e7aad501a2624855f8abd47cd",
+    "inspection-full.json": "6e9df650e7c698da74a87f8c63582e8320b81509a7e303f53a114e27bec61f8c",
+    "s7-confidence/manifest.json": "32538c4b2beeb4dd9464d53895e8fe1b6d63662c3e43449dc1270c9782affc45",
+    "s7-confidence/events.json": "bfd99471264c57c975ec49191d6865a6ab05164491874f5e65de5b5dcc20ca2c"
+  }
+}
