@@ -7,6 +7,7 @@ import json
 import math
 import os
 import re
+import shlex
 import time
 import uuid
 from contextlib import contextmanager
@@ -19,6 +20,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from src.contracts import Example, TeacherResult
 
 ENDPOINT = "https://api.deepseek.com/chat/completions"
+DOTENV_FILE = Path(__file__).resolve().parents[2] / ".env"
 PRICE_DATE = "2026-11-30"
 # USD per million tokens: context-cache hit, context-cache miss, output.
 PEAK_RATES = (0.006, 0.30, 1.20)
@@ -47,6 +49,28 @@ class UnknownBillingError(TeacherError):
 
 def _json(value: object) -> str:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+def _local_api_key() -> str:
+    """Read the process setting or a single literal key from the repository's .env."""
+    environment_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
+    if environment_key:
+        return environment_key
+    try:
+        lines = DOTENV_FILE.read_text(encoding="utf-8-sig").splitlines()
+    except FileNotFoundError:
+        return ""
+    for line in lines:
+        name, separator, raw = line.strip().removeprefix("export ").partition("=")
+        if separator and name.strip() == "DEEPSEEK_API_KEY":
+            try:
+                fields = shlex.split(raw, comments=True)
+            except ValueError:
+                raise TeacherError("Check the quotes around DEEPSEEK_API_KEY in .env") from None
+            if len(fields) > 1:
+                raise TeacherError("DEEPSEEK_API_KEY in .env must contain one value")
+            return fields[0].strip() if fields else ""
+    return ""
 
 
 def _digest(value: object) -> str:
@@ -330,7 +354,7 @@ class DeepSeekTeacher:
                  timeout: float = 60.0):
         self.config = config or TeacherConfig()
         self.limits = limits
-        self._key = api_key if api_key is not None else os.environ.get("DEEPSEEK_API_KEY", "")
+        self._key = api_key if api_key is not None else _local_api_key()
         self._transport = transport or _http_transport
         self._store = AnnotationStore(cache_dir)
         self.timeout = timeout

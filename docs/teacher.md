@@ -31,7 +31,7 @@ From the repository root, this command reads local files and makes no API calls:
 python -m src.teacher plan --input data/trec/annotation_inputs.jsonl --cache artifacts/teacher/trec6
 ```
 
-It reports missing unique annotations, serialized input size, and a conservative one-attempt reservation. Include retries and existing ledger spending when setting caps. Keep annotation caches and API keys out of Git. Set `DEEPSEEK_API_KEY` locally; the code never persists or prints it.
+It reports missing unique annotations, serialized input size, and a conservative one-attempt reservation. Include retries and existing ledger spending when setting caps. For paid annotation, set `DEEPSEEK_API_KEY` in the process environment or add `DEEPSEEK_API_KEY=your-key` to the repository-root `.env` file. The process environment takes precedence. Git ignores the local file. Replay runs without a key.
 
 ## Optional local tokenizer estimate
 

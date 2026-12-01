@@ -2,6 +2,7 @@
 
 import io
 import json
+import os
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
@@ -60,6 +61,26 @@ class TeacherTests(unittest.TestCase):
         self.assertIn("DESC", payload["messages"][0]["content"])
         self.assertIn("date", payload["messages"][0]["content"])
         self.assertEqual(payload["messages"][1]["content"], self.example.text)
+
+    def test_local_dotenv_and_environment_precedence(self):
+        dotenv = Path(self.directory.name) / ".env"
+        dotenv.write_text('# local settings\nDEEPSEEK_API_KEY="file-test" # account\n', encoding="utf-8-sig")
+        observed = []
+
+        def transport(payload, key, timeout):
+            observed.append(key)
+            return response()
+
+        with patch("src.teacher.deepseek.DOTENV_FILE", dotenv), patch.dict(os.environ, {"DEEPSEEK_API_KEY": ""}):
+            teacher = DeepSeekTeacher(self.cache, limits=BudgetLimits(2, 1), transport=transport)
+            teacher.query([self.example])
+            os.environ["DEEPSEEK_API_KEY"] = "process-test"
+            teacher = DeepSeekTeacher(self.cache, limits=BudgetLimits(2, 1), transport=transport)
+            teacher.query([Example("item-2", "Where is Rome?")])
+        self.assertEqual(observed, ["file-test", "process-test"])
+        ledger = (self.cache / "ledger.jsonl").read_text(encoding="utf-8")
+        for value in observed:
+            self.assertNotIn(value, ledger)
 
     def test_invalid_paid_answer_and_retry_are_both_charged(self):
         teacher = self.teacher([response("Probably LOC"), response("LOC")])

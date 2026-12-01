@@ -61,7 +61,7 @@ python -m examples.runtime_replay --dataset artifacts/trec-full --local-annotati
 
 此包的 SHA-256 为 `a4d52acaba273904a19861223937019cb389df85c7e71a34505ddcbb5dd75cc3`。上述种子 7 的置信度策略已完成全量验证，预热查询 200 次、流内查询 800 次，反馈前学生准确率 46.95%，返回答案准确率 50.325%。原始 Qwen 标注投入的 API 费用为零。本模型在完整评分流上的教师准确率为 53.45%，解读学生结果时要同时报告这项教师质量。
 
-**正式实验使用 DeepSeek 时，由 A 统一标注。** 密钥在 A 的本机设为环境变量 `DEEPSEEK_API_KEY`。先用开发试验检查格式、分类准确率、服务端返回的模型信息及 token，再标注正式数据。下面的 `plan` 为免费本地检查；`annotate` 会发起付费请求。额度按同一目录中账本的历史累计，第二次调用复用已有条目。以下为建议上限，金额单位为美元。
+**正式实验使用 DeepSeek 时，由 A 统一标注。** 在仓库根目录的 `.env` 中填写一行 `DEEPSEEK_API_KEY=你的密钥` 即可。Git 已忽略该文件；同名进程环境变量优先。先用开发试验检查格式、分类准确率、服务端返回的模型信息及 token，再标注正式数据。`plan` 在本地检查，`annotate` 会发起付费请求。额度按同一目录中账本的历史累计，第二次调用复用已有条目。以下为建议上限，金额单位为美元。
 
 ```bash
 python -m src.data.trec --output artifacts/trec-full --order-seed 7
