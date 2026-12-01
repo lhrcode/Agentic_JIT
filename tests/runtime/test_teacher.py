@@ -97,6 +97,14 @@ class TeacherTests(unittest.TestCase):
         self.assertEqual(annotation["cache_hit_tokens"], 40)
         self.assertEqual(annotation["cache_miss_tokens"], 160)
 
+    def test_sequential_writer_respects_unpublished_parallel_spending(self):
+        pending = self.cache / "parallel" / "manifest.json"
+        pending.parent.mkdir(parents=True)
+        pending.write_text('{"status":"partial"}', encoding="utf-8")
+        with self.assertRaisesRegex(TeacherError, "Unpublished"):
+            self.teacher().query([self.example])
+        self.assertEqual(self.calls, [])
+
     def test_finish_length_is_invalid_even_if_text_is_a_label(self):
         teacher = self.teacher([response(finish="length"), response()])
         teacher.query([self.example])

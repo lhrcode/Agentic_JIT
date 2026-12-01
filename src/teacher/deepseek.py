@@ -369,6 +369,9 @@ class DeepSeekTeacher:
     def query(self, examples: Sequence[Example]) -> list[TeacherResult]:
         items = _examples(examples)
         with self._store.writer():
+            manifest = self._store.path / "parallel" / "manifest.json"
+            if manifest.exists() and json.loads(manifest.read_text(encoding="utf-8")).get("status") != "complete":
+                raise TeacherError("Unpublished annotation shards exist; resume with examples.annotate_parallel")
             return [self._one(example) for example in items]
 
     def _one(self, example: Example) -> TeacherResult:
