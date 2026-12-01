@@ -42,3 +42,27 @@ Place the privately shared DeepSeek `ledger.jsonl` in
 `artifacts/teacher/trec6/` and download the pinned public MiniLM weights once
 before the campaign; the run itself uses local model files. Raw inputs and runs
 are excluded from Git, while the report includes a compact summary and figures.
+
+## Exploratory extensions
+
+The [exploratory report](report/EXTENSIONS_ZH.md) adds an independently replayed
+confidence-threshold curve, a fixed-test sample-efficiency comparison of four
+small student candidates (including MiniLM LoRA), teacher-feedback model
+selection, and error-loss / owned-hardware sensitivity. These extensions do
+not replace the frozen equal-budget experiment above. They reuse the existing
+DeepSeek teacher ledger and make no new API calls.
+
+```bash
+python -m pip install -r requirements-student-ladder.txt
+python -m examples.run_threshold_sweep
+python -m examples.run_student_ladder
+python -m examples.analyze_economics
+python -m unittest discover -s tests/experiments -v
+```
+
+The ladder also needs the pinned public BGE-small weights and the [official TREC
+test file](https://cogcomp.seas.upenn.edu/Data/QA/QC/TREC_10.label) at
+`artifacts/raw/TREC_10.label`; the script verifies its SHA-256. Public model
+weights are downloaded once before running offline. The optional
+`@ai_function` integration is outside these experiments and has not changed
+their teacher interface or labels.

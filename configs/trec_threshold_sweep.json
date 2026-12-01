@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "dataset": "trec6-full",
+  "teacher": "deepseek-flash-replay",
+  "encoder": "minilm",
+  "order_seeds": [7, 19, 41],
+  "thresholds": [0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95],
+  "warmup_size": 200,
+  "stream_size": 4000,
+  "retrain_every": 200,
+  "compute_usd_per_hour": 0.10,
+  "selection_rule": "Exploratory sweep; all thresholds are reported and none is selected using scored-stream labels."
+}

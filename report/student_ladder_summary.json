@@ -1,0 +1,1886 @@
+{
+  "config": {
+    "schema_version": 1,
+    "order_seeds": [
+      7,
+      19,
+      41
+    ],
+    "training_sizes": [
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "candidate_models": [
+      "minilm_lr",
+      "minilm_lr_balanced",
+      "bge_small_lr",
+      "minilm_lora"
+    ],
+    "minilm_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "minilm_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "bge_model": "BAAI/bge-small-en-v1.5",
+    "bge_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "test_url": "https://cogcomp.seas.upenn.edu/Data/QA/QC/TREC_10.label",
+    "test_sha256": "033f22c028c2bbba9ca682f68ffe204dc1aa6e1cf35dd6207f2d4ca67f0d0e8e",
+    "max_length": 256,
+    "batch_size": 16,
+    "lora_epochs": 5,
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "lora_learning_rate": 0.0005,
+    "head_learning_rate": 0.001,
+    "cpu_threads": 6,
+    "selection_rule": "At each seed and label count, choose highest agreement with the 72 independently collected DeepSeek development labels; tie by macro F1 and then fewer trainable parameters. Neither gold calibration labels nor the official test are used for model selection."
+  },
+  "config_sha256": "86512c914be4639a5c44bea37175d4ba1008d4c0409cb6281aee45cf8f20a472",
+  "teacher_ledger_sha256": "d888dc8a9d9b47ac935f82c334ccd16f8bb17aa58e18bad6769cdfff7d1eead5",
+  "test_sha256": "033f22c028c2bbba9ca682f68ffe204dc1aa6e1cf35dd6207f2d4ca67f0d0e8e",
+  "test_rows": 500,
+  "test_rows_without_train_text_overlap": 489,
+  "calibration_rows": 100,
+  "teacher_validation_rows": 72,
+  "teacher_validation_annotation_cost_usd": 0.0031092,
+  "teacher_label_source": "frozen DeepSeek replay; no new API calls",
+  "test_selection_rule": "At each seed and label count, choose highest agreement with the 72 independently collected DeepSeek development labels; tie by macro F1 and then fewer trainable parameters. Neither gold calibration labels nor the official test are used for model selection.",
+  "runs": [
+    {
+      "name": "bge_small_lr",
+      "seed": 7,
+      "training_size": 50,
+      "trainable_parameters": 1925,
+      "train_wall_seconds": 0.004627499962225556,
+      "test_inference_wall_seconds": 0.00029087497387081385,
+      "teacher_validation": {
+        "accuracy": 0.4027777777777778,
+        "macro_f1": 0.2588285796935709,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.42,
+        "macro_f1": 0.25603394159793924,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.494,
+        "macro_f1": 0.32302962373479266,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.4948875255623722
+      }
+    },
+    {
+      "name": "minilm_lora",
+      "seed": 7,
+      "training_size": 50,
+      "trainable_parameters": 76038,
+      "total_backbone_parameters": 22786944,
+      "train_wall_seconds": 0.979421708965674,
+      "test_inference_wall_seconds": 0.2971092499792576,
+      "teacher_validation": {
+        "accuracy": 0.25,
+        "macro_f1": 0.12266081871345029,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.35,
+        "macro_f1": 0.187974987974988,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.366,
+        "macro_f1": 0.18469079800361768,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.36400817995910023
+      }
+    },
+    {
+      "name": "minilm_lr",
+      "seed": 7,
+      "training_size": 50,
+      "trainable_parameters": 1925,
+      "train_wall_seconds": 0.008434999966993928,
+      "test_inference_wall_seconds": 0.0003397500840947032,
+      "teacher_validation": {
+        "accuracy": 0.3333333333333333,
+        "macro_f1": 0.1873015873015873,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.36,
+        "macro_f1": 0.21932792622447797,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.484,
+        "macro_f1": 0.31892316493645395,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.48466257668711654
+      }
+    },
+    {
+      "name": "minilm_lr_balanced",
+      "seed": 7,
+      "training_size": 50,
+      "trainable_parameters": 1925,
+      "train_wall_seconds": 0.0032147919991984963,
+      "test_inference_wall_seconds": 0.00027762504760175943,
+      "teacher_validation": {
+        "accuracy": 0.4583333333333333,
+        "macro_f1": 0.3536368494766327,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.44,
+        "macro_f1": 0.3478157644824311,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.646,
+        "macro_f1": 0.5195659013877069,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.6441717791411042
+      }
+    },
+    {
+      "name": "bge_small_lr",
+      "seed": 7,
+      "training_size": 100,
+      "trainable_parameters": 1925,
+      "train_wall_seconds": 0.005019583040848374,
+      "test_inference_wall_seconds": 0.00027175003197044134,
+      "teacher_validation": {
+        "accuracy": 0.5833333333333334,
+        "macro_f1": 0.4256060606060606,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.5,
+        "macro_f1": 0.35662213603390075,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.644,
+        "macro_f1": 0.48336422055987444,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.6462167689161554
+      }
+    },
+    {
+      "name": "minilm_lora",
+      "seed": 7,
+      "training_size": 100,
+      "trainable_parameters": 76038,
+      "total_backbone_parameters": 22786944,
+      "train_wall_seconds": 1.742662375094369,
+      "test_inference_wall_seconds": 0.299677416915074,
+      "teacher_validation": {
+        "accuracy": 0.4027777777777778,
+        "macro_f1": 0.2577096566326061,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.29,
+        "macro_f1": 0.15683229813664595,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.416,
+        "macro_f1": 0.26236407050843336,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.41513292433537835
+      }
+    },
+    {
+      "name": "minilm_lr",
+      "seed": 7,
+      "training_size": 100,
+      "trainable_parameters": 1925,
+      "train_wall_seconds": 0.004171708016656339,
+      "test_inference_wall_seconds": 0.00028158293571323156,
+      "teacher_validation": {
+        "accuracy": 0.4722222222222222,
+        "macro_f1": 0.3367922520221371,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.49,
+        "macro_f1": 0.3789273250330126,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.63,
+        "macro_f1": 0.4943712711751282,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.6278118609406953
+      }
+    },
+    {
+      "name": "minilm_lr_balanced",
+      "seed": 7,
+      "training_size": 100,
+      "trainable_parameters": 1925,
+      "train_wall_seconds": 0.004308791947551072,
+      "test_inference_wall_seconds": 0.0002786669647321105,
+      "teacher_validation": {
+        "accuracy": 0.5972222222222222,
+        "macro_f1": 0.4904754926684751,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.53,
+        "macro_f1": 0.42250000000000004,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.734,
+        "macro_f1": 0.6053482627668398,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.7382413087934561
+      }
+    },
+    {
+      "name": "bge_small_lr",
+      "seed": 7,
+      "training_size": 200,
+      "trainable_parameters": 2310,
+      "train_wall_seconds": 0.007558541954495013,
+      "test_inference_wall_seconds": 0.00027395901270210743,
+      "teacher_validation": {
+        "accuracy": 0.6944444444444444,
+        "macro_f1": 0.5815295815295815,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.59,
+        "macro_f1": 0.47136632430750075,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.784,
+        "macro_f1": 0.6502676350707397,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.7832310838445807
+      }
+    },
+    {
+      "name": "minilm_lora",
+      "seed": 7,
+      "training_size": 200,
+      "trainable_parameters": 76038,
+      "total_backbone_parameters": 22786944,
+      "train_wall_seconds": 3.680793916922994,
+      "test_inference_wall_seconds": 0.2993020419962704,
+      "teacher_validation": {
+        "accuracy": 0.4722222222222222,
+        "macro_f1": 0.36915204678362573,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.46,
+        "macro_f1": 0.3359115875852028,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.514,
+        "macro_f1": 0.3662271521033745,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.5132924335378323
+      }
+    },
+    {
+      "name": "minilm_lr",
+      "seed": 7,
+      "training_size": 200,
+      "trainable_parameters": 2310,
+      "train_wall_seconds": 0.006914249970577657,
+      "test_inference_wall_seconds": 0.00028362497687339783,
+      "teacher_validation": {
+        "accuracy": 0.5972222222222222,
+        "macro_f1": 0.4947372888549359,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.52,
+        "macro_f1": 0.4184196022350606,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.712,
+        "macro_f1": 0.5854692178575426,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.7096114519427403
+      }
+    },
+    {
+      "name": "minilm_lr_balanced",
+      "seed": 7,
+      "training_size": 200,
+      "trainable_parameters": 2310,
+      "train_wall_seconds": 0.006942125037312508,
+      "test_inference_wall_seconds": 0.00030116597190499306,
+      "teacher_validation": {
+        "accuracy": 0.6805555555555556,
+        "macro_f1": 0.6746296296296297,
+        "abbreviation_accuracy": 0.5
+      },
+      "calibration": {
+        "accuracy": 0.6,
+        "macro_f1": 0.6526824307144673,
+        "abbreviation_accuracy": 1.0
+      },
+      "test": {
+        "accuracy": 0.758,
+        "macro_f1": 0.7488015998686657,
+        "abbreviation_accuracy": 0.7777777777777778,
+        "no_train_text_overlap_accuracy": 0.7566462167689162
+      }
+    },
+    {
+      "name": "bge_small_lr",
+      "seed": 7,
+      "training_size": 500,
+      "trainable_parameters": 2310,
+      "train_wall_seconds": 0.01287874998524785,
+      "test_inference_wall_seconds": 0.00027445796877145767,
+      "teacher_validation": {
+        "accuracy": 0.7777777777777778,
+        "macro_f1": 0.6489139515455306,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.65,
+        "macro_f1": 0.5242579414903552,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.846,
+        "macro_f1": 0.7078884433578619,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.8466257668711656
+      }
+    },
+    {
+      "name": "minilm_lora",
+      "seed": 7,
+      "training_size": 500,
+      "trainable_parameters": 76038,
+      "total_backbone_parameters": 22786944,
+      "train_wall_seconds": 9.519374125055037,
+      "test_inference_wall_seconds": 0.30970058403909206,
+      "teacher_validation": {
+        "accuracy": 0.8611111111111112,
+        "macro_f1": 0.7400179755083697,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.74,
+        "macro_f1": 0.6262483130904183,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.896,
+        "macro_f1": 0.7509573713264691,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.8977505112474438
+      }
+    },
+    {
+      "name": "minilm_lr",
+      "seed": 7,
+      "training_size": 500,
+      "trainable_parameters": 2310,
+      "train_wall_seconds": 0.012156665907241404,
+      "test_inference_wall_seconds": 0.0002774170134216547,
+      "teacher_validation": {
+        "accuracy": 0.7361111111111112,
+        "macro_f1": 0.6144253301003874,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.61,
+        "macro_f1": 0.5021636629798836,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.826,
+        "macro_f1": 0.6873340795642492,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.8282208588957055
+      }
+    },
+    {
+      "name": "minilm_lr_balanced",
+      "seed": 7,
+      "training_size": 500,
+      "trainable_parameters": 2310,
+      "train_wall_seconds": 0.012799291056580842,
+      "test_inference_wall_seconds": 0.0002763340016826987,
+      "teacher_validation": {
+        "accuracy": 0.75,
+        "macro_f1": 0.734678412427773,
+        "abbreviation_accuracy": 1.0
+      },
+      "calibration": {
+        "accuracy": 0.63,
+        "macro_f1": 0.5879262700837915,
+        "abbreviation_accuracy": 1.0
+      },
+      "test": {
+        "accuracy": 0.808,
+        "macro_f1": 0.7680211444587322,
+        "abbreviation_accuracy": 0.8888888888888888,
+        "no_train_text_overlap_accuracy": 0.8057259713701431
+      }
+    },
+    {
+      "name": "bge_small_lr",
+      "seed": 7,
+      "training_size": 1000,
+      "trainable_parameters": 2310,
+      "train_wall_seconds": 0.021691415924578905,
+      "test_inference_wall_seconds": 0.0002970000496134162,
+      "teacher_validation": {
+        "accuracy": 0.7777777777777778,
+        "macro_f1": 0.6568018018018019,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.68,
+        "macro_f1": 0.5657061004381531,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.862,
+        "macro_f1": 0.7217910921301046,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.8629856850715747
+      }
+    },
+    {
+      "name": "minilm_lora",
+      "seed": 7,
+      "training_size": 1000,
+      "trainable_parameters": 76038,
+      "total_backbone_parameters": 22786944,
+      "train_wall_seconds": 18.644248125026934,
+      "test_inference_wall_seconds": 0.3041045420104638,
+      "teacher_validation": {
+        "accuracy": 0.8611111111111112,
+        "macro_f1": 0.7404962757030624,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.74,
+        "macro_f1": 0.623824373824374,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.912,
+        "macro_f1": 0.7661372663269681,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.9141104294478528
+      }
+    },
+    {
+      "name": "minilm_lr",
+      "seed": 7,
+      "training_size": 1000,
+      "trainable_parameters": 2310,
+      "train_wall_seconds": 0.021208791993558407,
+      "test_inference_wall_seconds": 0.0002764159580692649,
+      "teacher_validation": {
+        "accuracy": 0.75,
+        "macro_f1": 0.6359314954051797,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.68,
+        "macro_f1": 0.5644624151915278,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.844,
+        "macro_f1": 0.7013924419954919,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.8466257668711656
+      }
+    },
+    {
+      "name": "minilm_lr_balanced",
+      "seed": 7,
+      "training_size": 1000,
+      "trainable_parameters": 2310,
+      "train_wall_seconds": 0.017697125091217458,
+      "test_inference_wall_seconds": 0.00027258298359811306,
+      "teacher_validation": {
+        "accuracy": 0.7638888888888888,
+        "macro_f1": 0.7710192147034252,
+        "abbreviation_accuracy": 1.0
+      },
+      "calibration": {
+        "accuracy": 0.7,
+        "macro_f1": 0.6594054856249978,
+        "abbreviation_accuracy": 1.0
+      },
+      "test": {
+        "accuracy": 0.844,
+        "macro_f1": 0.801595124400961,
+        "abbreviation_accuracy": 0.8888888888888888,
+        "no_train_text_overlap_accuracy": 0.8425357873210634
+      }
+    },
+    {
+      "name": "bge_small_lr",
+      "seed": 19,
+      "training_size": 50,
+      "trainable_parameters": 1925,
+      "train_wall_seconds": 0.004507916979491711,
+      "test_inference_wall_seconds": 0.00034458294976502657,
+      "teacher_validation": {
+        "accuracy": 0.4027777777777778,
+        "macro_f1": 0.2588285796935709,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.42,
+        "macro_f1": 0.25603394159793924,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.494,
+        "macro_f1": 0.32302962373479266,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.4948875255623722
+      }
+    },
+    {
+      "name": "minilm_lora",
+      "seed": 19,
+      "training_size": 50,
+      "trainable_parameters": 76038,
+      "total_backbone_parameters": 22786944,
+      "train_wall_seconds": 0.9912607499863952,
+      "test_inference_wall_seconds": 0.29885916702914983,
+      "teacher_validation": {
+        "accuracy": 0.25,
+        "macro_f1": 0.130974825827767,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.34,
+        "macro_f1": 0.2158026755852843,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.364,
+        "macro_f1": 0.19693619425881959,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.3619631901840491
+      }
+    },
+    {
+      "name": "minilm_lr",
+      "seed": 19,
+      "training_size": 50,
+      "trainable_parameters": 1925,
+      "train_wall_seconds": 0.004369041998870671,
+      "test_inference_wall_seconds": 0.000305041903629899,
+      "teacher_validation": {
+        "accuracy": 0.3333333333333333,
+        "macro_f1": 0.1873015873015873,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.36,
+        "macro_f1": 0.21932792622447797,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.484,
+        "macro_f1": 0.31892316493645395,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.48466257668711654
+      }
+    },
+    {
+      "name": "minilm_lr_balanced",
+      "seed": 19,
+      "training_size": 50,
+      "trainable_parameters": 1925,
+      "train_wall_seconds": 0.003232249990105629,
+      "test_inference_wall_seconds": 0.0003043749602511525,
+      "teacher_validation": {
+        "accuracy": 0.4583333333333333,
+        "macro_f1": 0.3536368494766327,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.44,
+        "macro_f1": 0.3478157644824311,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.646,
+        "macro_f1": 0.5195659013877069,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.6441717791411042
+      }
+    },
+    {
+      "name": "bge_small_lr",
+      "seed": 19,
+      "training_size": 100,
+      "trainable_parameters": 1925,
+      "train_wall_seconds": 0.005330959102138877,
+      "test_inference_wall_seconds": 0.0002915840595960617,
+      "teacher_validation": {
+        "accuracy": 0.5833333333333334,
+        "macro_f1": 0.4256060606060606,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.5,
+        "macro_f1": 0.35662213603390075,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.644,
+        "macro_f1": 0.48336422055987444,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.6462167689161554
+      }
+    },
+    {
+      "name": "minilm_lora",
+      "seed": 19,
+      "training_size": 100,
+      "trainable_parameters": 76038,
+      "total_backbone_parameters": 22786944,
+      "train_wall_seconds": 1.7341629590373486,
+      "test_inference_wall_seconds": 0.2979810420656577,
+      "teacher_validation": {
+        "accuracy": 0.4027777777777778,
+        "macro_f1": 0.25629475629475634,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.3,
+        "macro_f1": 0.18130232961693638,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.368,
+        "macro_f1": 0.20845648142616327,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.3660531697341513
+      }
+    },
+    {
+      "name": "minilm_lr",
+      "seed": 19,
+      "training_size": 100,
+      "trainable_parameters": 1925,
+      "train_wall_seconds": 0.004897290957160294,
+      "test_inference_wall_seconds": 0.0003017920535057783,
+      "teacher_validation": {
+        "accuracy": 0.4722222222222222,
+        "macro_f1": 0.3367922520221371,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.49,
+        "macro_f1": 0.3789273250330126,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.63,
+        "macro_f1": 0.4943712711751282,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.6278118609406953
+      }
+    },
+    {
+      "name": "minilm_lr_balanced",
+      "seed": 19,
+      "training_size": 100,
+      "trainable_parameters": 1925,
+      "train_wall_seconds": 0.004386541899293661,
+      "test_inference_wall_seconds": 0.0002919579856097698,
+      "teacher_validation": {
+        "accuracy": 0.5972222222222222,
+        "macro_f1": 0.4904754926684751,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.53,
+        "macro_f1": 0.42250000000000004,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.734,
+        "macro_f1": 0.6053482627668398,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.7382413087934561
+      }
+    },
+    {
+      "name": "bge_small_lr",
+      "seed": 19,
+      "training_size": 200,
+      "trainable_parameters": 2310,
+      "train_wall_seconds": 0.007638292037881911,
+      "test_inference_wall_seconds": 0.00028158293571323156,
+      "teacher_validation": {
+        "accuracy": 0.6944444444444444,
+        "macro_f1": 0.5815295815295815,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.59,
+        "macro_f1": 0.47136632430750075,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.784,
+        "macro_f1": 0.6502676350707397,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.7832310838445807
+      }
+    },
+    {
+      "name": "minilm_lora",
+      "seed": 19,
+      "training_size": 200,
+      "trainable_parameters": 76038,
+      "total_backbone_parameters": 22786944,
+      "train_wall_seconds": 3.7009481249842793,
+      "test_inference_wall_seconds": 0.2964424160309136,
+      "teacher_validation": {
+        "accuracy": 0.7083333333333334,
+        "macro_f1": 0.61179239440109,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.64,
+        "macro_f1": 0.5278138528138528,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.698,
+        "macro_f1": 0.5720320592027542,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.6993865030674846
+      }
+    },
+    {
+      "name": "minilm_lr",
+      "seed": 19,
+      "training_size": 200,
+      "trainable_parameters": 2310,
+      "train_wall_seconds": 0.00701025000307709,
+      "test_inference_wall_seconds": 0.0003024999750778079,
+      "teacher_validation": {
+        "accuracy": 0.5972222222222222,
+        "macro_f1": 0.4947372888549359,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.52,
+        "macro_f1": 0.4184196022350606,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.712,
+        "macro_f1": 0.5854692178575426,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.7096114519427403
+      }
+    },
+    {
+      "name": "minilm_lr_balanced",
+      "seed": 19,
+      "training_size": 200,
+      "trainable_parameters": 2310,
+      "train_wall_seconds": 0.007065000012516975,
+      "test_inference_wall_seconds": 0.00028866599313914776,
+      "teacher_validation": {
+        "accuracy": 0.6805555555555556,
+        "macro_f1": 0.6746296296296297,
+        "abbreviation_accuracy": 0.5
+      },
+      "calibration": {
+        "accuracy": 0.6,
+        "macro_f1": 0.6526824307144673,
+        "abbreviation_accuracy": 1.0
+      },
+      "test": {
+        "accuracy": 0.758,
+        "macro_f1": 0.7488015998686657,
+        "abbreviation_accuracy": 0.7777777777777778,
+        "no_train_text_overlap_accuracy": 0.7566462167689162
+      }
+    },
+    {
+      "name": "bge_small_lr",
+      "seed": 19,
+      "training_size": 500,
+      "trainable_parameters": 2310,
+      "train_wall_seconds": 0.014095042017288506,
+      "test_inference_wall_seconds": 0.00027887499891221523,
+      "teacher_validation": {
+        "accuracy": 0.7777777777777778,
+        "macro_f1": 0.6555555555555556,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.63,
+        "macro_f1": 0.5133097351182457,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.836,
+        "macro_f1": 0.6971814545529521,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.83640081799591
+      }
+    },
+    {
+      "name": "minilm_lora",
+      "seed": 19,
+      "training_size": 500,
+      "trainable_parameters": 76038,
+      "total_backbone_parameters": 22786944,
+      "train_wall_seconds": 9.079210542025976,
+      "test_inference_wall_seconds": 0.299012792063877,
+      "teacher_validation": {
+        "accuracy": 0.8055555555555556,
+        "macro_f1": 0.697326526130874,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.7,
+        "macro_f1": 0.5874034011965047,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.862,
+        "macro_f1": 0.7216507652330914,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.8629856850715747
+      }
+    },
+    {
+      "name": "minilm_lr",
+      "seed": 19,
+      "training_size": 500,
+      "trainable_parameters": 2310,
+      "train_wall_seconds": 0.012617042055353522,
+      "test_inference_wall_seconds": 0.0002965000458061695,
+      "teacher_validation": {
+        "accuracy": 0.7222222222222222,
+        "macro_f1": 0.5983052820262122,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.6,
+        "macro_f1": 0.5038435668870451,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.786,
+        "macro_f1": 0.6459363229029235,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.787321063394683
+      }
+    },
+    {
+      "name": "minilm_lr_balanced",
+      "seed": 19,
+      "training_size": 500,
+      "trainable_parameters": 2310,
+      "train_wall_seconds": 0.011451375088654459,
+      "test_inference_wall_seconds": 0.00028133392333984375,
+      "teacher_validation": {
+        "accuracy": 0.7361111111111112,
+        "macro_f1": 0.7271767931614478,
+        "abbreviation_accuracy": 1.0
+      },
+      "calibration": {
+        "accuracy": 0.67,
+        "macro_f1": 0.6873819551311153,
+        "abbreviation_accuracy": 1.0
+      },
+      "test": {
+        "accuracy": 0.814,
+        "macro_f1": 0.7875066053274037,
+        "abbreviation_accuracy": 0.8888888888888888,
+        "no_train_text_overlap_accuracy": 0.8118609406952966
+      }
+    },
+    {
+      "name": "bge_small_lr",
+      "seed": 19,
+      "training_size": 1000,
+      "trainable_parameters": 2310,
+      "train_wall_seconds": 0.02245558297727257,
+      "test_inference_wall_seconds": 0.00027779198717325926,
+      "teacher_validation": {
+        "accuracy": 0.7916666666666666,
+        "macro_f1": 0.6705783768364001,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.66,
+        "macro_f1": 0.5395200778193106,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.864,
+        "macro_f1": 0.7537662999171187,
+        "abbreviation_accuracy": 0.1111111111111111,
+        "no_train_text_overlap_accuracy": 0.8650306748466258
+      }
+    },
+    {
+      "name": "minilm_lora",
+      "seed": 19,
+      "training_size": 1000,
+      "trainable_parameters": 76038,
+      "total_backbone_parameters": 22786944,
+      "train_wall_seconds": 18.195470209000632,
+      "test_inference_wall_seconds": 0.29909770900849253,
+      "teacher_validation": {
+        "accuracy": 0.8611111111111112,
+        "macro_f1": 0.7376993620414672,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.74,
+        "macro_f1": 0.6210874212535341,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.918,
+        "macro_f1": 0.7705264060908686,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.9222903885480572
+      }
+    },
+    {
+      "name": "minilm_lr",
+      "seed": 19,
+      "training_size": 1000,
+      "trainable_parameters": 2310,
+      "train_wall_seconds": 0.0199841670691967,
+      "test_inference_wall_seconds": 0.0003624999662861228,
+      "teacher_validation": {
+        "accuracy": 0.75,
+        "macro_f1": 0.6364700512068933,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.62,
+        "macro_f1": 0.5126340626340626,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.838,
+        "macro_f1": 0.7278366990325763,
+        "abbreviation_accuracy": 0.1111111111111111,
+        "no_train_text_overlap_accuracy": 0.8404907975460123
+      }
+    },
+    {
+      "name": "minilm_lr_balanced",
+      "seed": 19,
+      "training_size": 1000,
+      "trainable_parameters": 2310,
+      "train_wall_seconds": 0.019638625090010464,
+      "test_inference_wall_seconds": 0.0002906669396907091,
+      "teacher_validation": {
+        "accuracy": 0.75,
+        "macro_f1": 0.7402246631658396,
+        "abbreviation_accuracy": 1.0
+      },
+      "calibration": {
+        "accuracy": 0.7,
+        "macro_f1": 0.7033738690154384,
+        "abbreviation_accuracy": 1.0
+      },
+      "test": {
+        "accuracy": 0.848,
+        "macro_f1": 0.8287111986548482,
+        "abbreviation_accuracy": 0.8888888888888888,
+        "no_train_text_overlap_accuracy": 0.8466257668711656
+      }
+    },
+    {
+      "name": "bge_small_lr",
+      "seed": 41,
+      "training_size": 50,
+      "trainable_parameters": 1925,
+      "train_wall_seconds": 0.00471054099034518,
+      "test_inference_wall_seconds": 0.00030137505382299423,
+      "teacher_validation": {
+        "accuracy": 0.4027777777777778,
+        "macro_f1": 0.2588285796935709,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.42,
+        "macro_f1": 0.25603394159793924,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.494,
+        "macro_f1": 0.32302962373479266,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.4948875255623722
+      }
+    },
+    {
+      "name": "minilm_lora",
+      "seed": 41,
+      "training_size": 50,
+      "trainable_parameters": 76038,
+      "total_backbone_parameters": 22786944,
+      "train_wall_seconds": 0.940084291039966,
+      "test_inference_wall_seconds": 0.3547424579737708,
+      "teacher_validation": {
+        "accuracy": 0.3333333333333333,
+        "macro_f1": 0.21339031339031336,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.3,
+        "macro_f1": 0.19424024251610458,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.366,
+        "macro_f1": 0.21660532877209548,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.36400817995910023
+      }
+    },
+    {
+      "name": "minilm_lr",
+      "seed": 41,
+      "training_size": 50,
+      "trainable_parameters": 1925,
+      "train_wall_seconds": 0.00405729201156646,
+      "test_inference_wall_seconds": 0.0003167910035699606,
+      "teacher_validation": {
+        "accuracy": 0.3333333333333333,
+        "macro_f1": 0.1873015873015873,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.36,
+        "macro_f1": 0.21932792622447797,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.484,
+        "macro_f1": 0.31892316493645395,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.48466257668711654
+      }
+    },
+    {
+      "name": "minilm_lr_balanced",
+      "seed": 41,
+      "training_size": 50,
+      "trainable_parameters": 1925,
+      "train_wall_seconds": 0.0031355840619653463,
+      "test_inference_wall_seconds": 0.00027237506583333015,
+      "teacher_validation": {
+        "accuracy": 0.4583333333333333,
+        "macro_f1": 0.3536368494766327,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.44,
+        "macro_f1": 0.3478157644824311,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.646,
+        "macro_f1": 0.5195659013877069,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.6441717791411042
+      }
+    },
+    {
+      "name": "bge_small_lr",
+      "seed": 41,
+      "training_size": 100,
+      "trainable_parameters": 1925,
+      "train_wall_seconds": 0.005035041947849095,
+      "test_inference_wall_seconds": 0.000275125028565526,
+      "teacher_validation": {
+        "accuracy": 0.5833333333333334,
+        "macro_f1": 0.4256060606060606,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.5,
+        "macro_f1": 0.35662213603390075,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.644,
+        "macro_f1": 0.48336422055987444,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.6462167689161554
+      }
+    },
+    {
+      "name": "minilm_lora",
+      "seed": 41,
+      "training_size": 100,
+      "trainable_parameters": 76038,
+      "total_backbone_parameters": 22786944,
+      "train_wall_seconds": 1.7632837919518352,
+      "test_inference_wall_seconds": 0.2978475419804454,
+      "teacher_validation": {
+        "accuracy": 0.2777777777777778,
+        "macro_f1": 0.0972549019607843,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.18,
+        "macro_f1": 0.06309887869520897,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.306,
+        "macro_f1": 0.13044114095889836,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.30265848670756645
+      }
+    },
+    {
+      "name": "minilm_lr",
+      "seed": 41,
+      "training_size": 100,
+      "trainable_parameters": 1925,
+      "train_wall_seconds": 0.004177541006356478,
+      "test_inference_wall_seconds": 0.0002751249121502042,
+      "teacher_validation": {
+        "accuracy": 0.4722222222222222,
+        "macro_f1": 0.3367922520221371,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.49,
+        "macro_f1": 0.3789273250330126,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.63,
+        "macro_f1": 0.4943712711751282,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.6278118609406953
+      }
+    },
+    {
+      "name": "minilm_lr_balanced",
+      "seed": 41,
+      "training_size": 100,
+      "trainable_parameters": 1925,
+      "train_wall_seconds": 0.004184209043160081,
+      "test_inference_wall_seconds": 0.0002764159580692649,
+      "teacher_validation": {
+        "accuracy": 0.5972222222222222,
+        "macro_f1": 0.4904754926684751,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.53,
+        "macro_f1": 0.42250000000000004,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.734,
+        "macro_f1": 0.6053482627668398,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.7382413087934561
+      }
+    },
+    {
+      "name": "bge_small_lr",
+      "seed": 41,
+      "training_size": 200,
+      "trainable_parameters": 2310,
+      "train_wall_seconds": 0.007547416957095265,
+      "test_inference_wall_seconds": 0.00028008397202938795,
+      "teacher_validation": {
+        "accuracy": 0.6944444444444444,
+        "macro_f1": 0.5815295815295815,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.59,
+        "macro_f1": 0.47136632430750075,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.784,
+        "macro_f1": 0.6502676350707397,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.7832310838445807
+      }
+    },
+    {
+      "name": "minilm_lora",
+      "seed": 41,
+      "training_size": 200,
+      "trainable_parameters": 76038,
+      "total_backbone_parameters": 22786944,
+      "train_wall_seconds": 3.6407507499679923,
+      "test_inference_wall_seconds": 0.3014146250206977,
+      "teacher_validation": {
+        "accuracy": 0.6388888888888888,
+        "macro_f1": 0.5432323232323233,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.61,
+        "macro_f1": 0.5016608995551901,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.686,
+        "macro_f1": 0.5553749665879112,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.6850715746421268
+      }
+    },
+    {
+      "name": "minilm_lr",
+      "seed": 41,
+      "training_size": 200,
+      "trainable_parameters": 2310,
+      "train_wall_seconds": 0.006696583004668355,
+      "test_inference_wall_seconds": 0.0002839580411091447,
+      "teacher_validation": {
+        "accuracy": 0.5972222222222222,
+        "macro_f1": 0.4947372888549359,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.52,
+        "macro_f1": 0.4184196022350606,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.712,
+        "macro_f1": 0.5854692178575426,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.7096114519427403
+      }
+    },
+    {
+      "name": "minilm_lr_balanced",
+      "seed": 41,
+      "training_size": 200,
+      "trainable_parameters": 2310,
+      "train_wall_seconds": 0.006863750051707029,
+      "test_inference_wall_seconds": 0.000276540988124907,
+      "teacher_validation": {
+        "accuracy": 0.6805555555555556,
+        "macro_f1": 0.6746296296296297,
+        "abbreviation_accuracy": 0.5
+      },
+      "calibration": {
+        "accuracy": 0.6,
+        "macro_f1": 0.6526824307144673,
+        "abbreviation_accuracy": 1.0
+      },
+      "test": {
+        "accuracy": 0.758,
+        "macro_f1": 0.7488015998686657,
+        "abbreviation_accuracy": 0.7777777777777778,
+        "no_train_text_overlap_accuracy": 0.7566462167689162
+      }
+    },
+    {
+      "name": "bge_small_lr",
+      "seed": 41,
+      "training_size": 500,
+      "trainable_parameters": 2310,
+      "train_wall_seconds": 0.01411337498575449,
+      "test_inference_wall_seconds": 0.00027816591318696737,
+      "teacher_validation": {
+        "accuracy": 0.7638888888888888,
+        "macro_f1": 0.6476788124156546,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.63,
+        "macro_f1": 0.5045997556450518,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.848,
+        "macro_f1": 0.7062207706345109,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.8486707566462167
+      }
+    },
+    {
+      "name": "minilm_lora",
+      "seed": 41,
+      "training_size": 500,
+      "trainable_parameters": 76038,
+      "total_backbone_parameters": 22786944,
+      "train_wall_seconds": 9.28388245892711,
+      "test_inference_wall_seconds": 0.3160429580602795,
+      "teacher_validation": {
+        "accuracy": 0.8055555555555556,
+        "macro_f1": 0.6916128770348718,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.74,
+        "macro_f1": 0.621005291005291,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.872,
+        "macro_f1": 0.725334938517716,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.8732106339468303
+      }
+    },
+    {
+      "name": "minilm_lr",
+      "seed": 41,
+      "training_size": 500,
+      "trainable_parameters": 2310,
+      "train_wall_seconds": 0.011221457971259952,
+      "test_inference_wall_seconds": 0.0002717080060392618,
+      "teacher_validation": {
+        "accuracy": 0.6944444444444444,
+        "macro_f1": 0.5878603035353608,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.61,
+        "macro_f1": 0.5115596302377912,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.81,
+        "macro_f1": 0.6719779125032739,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.8118609406952966
+      }
+    },
+    {
+      "name": "minilm_lr_balanced",
+      "seed": 41,
+      "training_size": 500,
+      "trainable_parameters": 2310,
+      "train_wall_seconds": 0.010548874968662858,
+      "test_inference_wall_seconds": 0.0002775409957394004,
+      "teacher_validation": {
+        "accuracy": 0.7361111111111112,
+        "macro_f1": 0.7049558327051932,
+        "abbreviation_accuracy": 0.5
+      },
+      "calibration": {
+        "accuracy": 0.71,
+        "macro_f1": 0.7568042307012895,
+        "abbreviation_accuracy": 1.0
+      },
+      "test": {
+        "accuracy": 0.826,
+        "macro_f1": 0.8095352586678324,
+        "abbreviation_accuracy": 0.8888888888888888,
+        "no_train_text_overlap_accuracy": 0.8241308793456033
+      }
+    },
+    {
+      "name": "bge_small_lr",
+      "seed": 41,
+      "training_size": 1000,
+      "trainable_parameters": 2310,
+      "train_wall_seconds": 0.023533666040748358,
+      "test_inference_wall_seconds": 0.0002772079315036535,
+      "teacher_validation": {
+        "accuracy": 0.7638888888888888,
+        "macro_f1": 0.6454423654423654,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.65,
+        "macro_f1": 0.5371212121212121,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.866,
+        "macro_f1": 0.7257812919964778,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.8670756646216768
+      }
+    },
+    {
+      "name": "minilm_lora",
+      "seed": 41,
+      "training_size": 1000,
+      "trainable_parameters": 76038,
+      "total_backbone_parameters": 22786944,
+      "train_wall_seconds": 19.18272020900622,
+      "test_inference_wall_seconds": 0.30100437498185784,
+      "teacher_validation": {
+        "accuracy": 0.8333333333333334,
+        "macro_f1": 0.7077008358472888,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.75,
+        "macro_f1": 0.6277202771388818,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.89,
+        "macro_f1": 0.7493051154547247,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.8957055214723927
+      }
+    },
+    {
+      "name": "minilm_lr",
+      "seed": 41,
+      "training_size": 1000,
+      "trainable_parameters": 2310,
+      "train_wall_seconds": 0.018801791942678392,
+      "test_inference_wall_seconds": 0.0003111669793725014,
+      "teacher_validation": {
+        "accuracy": 0.7638888888888888,
+        "macro_f1": 0.6423237581132318,
+        "abbreviation_accuracy": 0.0
+      },
+      "calibration": {
+        "accuracy": 0.64,
+        "macro_f1": 0.5336273286273286,
+        "abbreviation_accuracy": 0.0
+      },
+      "test": {
+        "accuracy": 0.824,
+        "macro_f1": 0.6835110887740331,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.8261758691206544
+      }
+    },
+    {
+      "name": "minilm_lr_balanced",
+      "seed": 41,
+      "training_size": 1000,
+      "trainable_parameters": 2310,
+      "train_wall_seconds": 0.014306124998256564,
+      "test_inference_wall_seconds": 0.00032174994703382254,
+      "teacher_validation": {
+        "accuracy": 0.8055555555555556,
+        "macro_f1": 0.7860378218272955,
+        "abbreviation_accuracy": 0.5
+      },
+      "calibration": {
+        "accuracy": 0.7,
+        "macro_f1": 0.7177927927927928,
+        "abbreviation_accuracy": 1.0
+      },
+      "test": {
+        "accuracy": 0.832,
+        "macro_f1": 0.7963720201646178,
+        "abbreviation_accuracy": 0.8888888888888888,
+        "no_train_text_overlap_accuracy": 0.8302658486707567
+      }
+    }
+  ],
+  "means": [
+    {
+      "name": "bge_small_lr",
+      "training_size": 50,
+      "test_accuracy": 0.494,
+      "test_macro_f1": 0.32302962373479266,
+      "no_overlap_accuracy": 0.4948875255623722,
+      "calibration_accuracy": 0.42
+    },
+    {
+      "name": "bge_small_lr",
+      "training_size": 100,
+      "test_accuracy": 0.644,
+      "test_macro_f1": 0.48336422055987444,
+      "no_overlap_accuracy": 0.6462167689161554,
+      "calibration_accuracy": 0.5
+    },
+    {
+      "name": "bge_small_lr",
+      "training_size": 200,
+      "test_accuracy": 0.784,
+      "test_macro_f1": 0.6502676350707397,
+      "no_overlap_accuracy": 0.7832310838445807,
+      "calibration_accuracy": 0.59
+    },
+    {
+      "name": "bge_small_lr",
+      "training_size": 500,
+      "test_accuracy": 0.8433333333333333,
+      "test_macro_f1": 0.703763556181775,
+      "no_overlap_accuracy": 0.8438991138377642,
+      "calibration_accuracy": 0.6366666666666667
+    },
+    {
+      "name": "bge_small_lr",
+      "training_size": 1000,
+      "test_accuracy": 0.864,
+      "test_macro_f1": 0.7337795613479003,
+      "no_overlap_accuracy": 0.8650306748466258,
+      "calibration_accuracy": 0.6633333333333333
+    },
+    {
+      "name": "minilm_lora",
+      "training_size": 50,
+      "test_accuracy": 0.36533333333333334,
+      "test_macro_f1": 0.19941077367817758,
+      "no_overlap_accuracy": 0.36332651670074984,
+      "calibration_accuracy": 0.33
+    },
+    {
+      "name": "minilm_lora",
+      "training_size": 100,
+      "test_accuracy": 0.36333333333333334,
+      "test_macro_f1": 0.20042056429783167,
+      "no_overlap_accuracy": 0.3612815269256987,
+      "calibration_accuracy": 0.25666666666666665
+    },
+    {
+      "name": "minilm_lora",
+      "training_size": 200,
+      "test_accuracy": 0.6326666666666667,
+      "test_macro_f1": 0.4978780592980133,
+      "no_overlap_accuracy": 0.6325835037491478,
+      "calibration_accuracy": 0.5700000000000001
+    },
+    {
+      "name": "minilm_lora",
+      "training_size": 500,
+      "test_accuracy": 0.8766666666666667,
+      "test_macro_f1": 0.7326476916924255,
+      "no_overlap_accuracy": 0.877982276755283,
+      "calibration_accuracy": 0.7266666666666667
+    },
+    {
+      "name": "minilm_lora",
+      "training_size": 1000,
+      "test_accuracy": 0.9066666666666667,
+      "test_macro_f1": 0.7619895959575205,
+      "no_overlap_accuracy": 0.910702113156101,
+      "calibration_accuracy": 0.7433333333333333
+    },
+    {
+      "name": "minilm_lr",
+      "training_size": 50,
+      "test_accuracy": 0.484,
+      "test_macro_f1": 0.31892316493645395,
+      "no_overlap_accuracy": 0.48466257668711654,
+      "calibration_accuracy": 0.36
+    },
+    {
+      "name": "minilm_lr",
+      "training_size": 100,
+      "test_accuracy": 0.63,
+      "test_macro_f1": 0.4943712711751282,
+      "no_overlap_accuracy": 0.6278118609406953,
+      "calibration_accuracy": 0.49
+    },
+    {
+      "name": "minilm_lr",
+      "training_size": 200,
+      "test_accuracy": 0.712,
+      "test_macro_f1": 0.5854692178575426,
+      "no_overlap_accuracy": 0.7096114519427403,
+      "calibration_accuracy": 0.52
+    },
+    {
+      "name": "minilm_lr",
+      "training_size": 500,
+      "test_accuracy": 0.8073333333333333,
+      "test_macro_f1": 0.6684161049901488,
+      "no_overlap_accuracy": 0.809134287661895,
+      "calibration_accuracy": 0.6066666666666667
+    },
+    {
+      "name": "minilm_lr",
+      "training_size": 1000,
+      "test_accuracy": 0.8353333333333333,
+      "test_macro_f1": 0.7042467432673671,
+      "no_overlap_accuracy": 0.8377641445126108,
+      "calibration_accuracy": 0.6466666666666667
+    },
+    {
+      "name": "minilm_lr_balanced",
+      "training_size": 50,
+      "test_accuracy": 0.646,
+      "test_macro_f1": 0.5195659013877069,
+      "no_overlap_accuracy": 0.6441717791411042,
+      "calibration_accuracy": 0.44
+    },
+    {
+      "name": "minilm_lr_balanced",
+      "training_size": 100,
+      "test_accuracy": 0.734,
+      "test_macro_f1": 0.6053482627668398,
+      "no_overlap_accuracy": 0.7382413087934561,
+      "calibration_accuracy": 0.53
+    },
+    {
+      "name": "minilm_lr_balanced",
+      "training_size": 200,
+      "test_accuracy": 0.758,
+      "test_macro_f1": 0.7488015998686657,
+      "no_overlap_accuracy": 0.7566462167689162,
+      "calibration_accuracy": 0.6
+    },
+    {
+      "name": "minilm_lr_balanced",
+      "training_size": 500,
+      "test_accuracy": 0.816,
+      "test_macro_f1": 0.7883543361513228,
+      "no_overlap_accuracy": 0.8139059304703476,
+      "calibration_accuracy": 0.67
+    },
+    {
+      "name": "minilm_lr_balanced",
+      "training_size": 1000,
+      "test_accuracy": 0.8413333333333333,
+      "test_macro_f1": 0.8088927810734757,
+      "no_overlap_accuracy": 0.8398091342876619,
+      "calibration_accuracy": 0.7
+    }
+  ],
+  "selected": [
+    {
+      "seed": 7,
+      "training_size": 50,
+      "selected_model": "minilm_lr_balanced",
+      "teacher_validation_agreement": 0.4583333333333333,
+      "gold_calibration_accuracy_after_selection": 0.44,
+      "test": {
+        "accuracy": 0.646,
+        "macro_f1": 0.5195659013877069,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.6441717791411042
+      }
+    },
+    {
+      "seed": 7,
+      "training_size": 100,
+      "selected_model": "minilm_lr_balanced",
+      "teacher_validation_agreement": 0.5972222222222222,
+      "gold_calibration_accuracy_after_selection": 0.53,
+      "test": {
+        "accuracy": 0.734,
+        "macro_f1": 0.6053482627668398,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.7382413087934561
+      }
+    },
+    {
+      "seed": 7,
+      "training_size": 200,
+      "selected_model": "bge_small_lr",
+      "teacher_validation_agreement": 0.6944444444444444,
+      "gold_calibration_accuracy_after_selection": 0.59,
+      "test": {
+        "accuracy": 0.784,
+        "macro_f1": 0.6502676350707397,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.7832310838445807
+      }
+    },
+    {
+      "seed": 7,
+      "training_size": 500,
+      "selected_model": "minilm_lora",
+      "teacher_validation_agreement": 0.8611111111111112,
+      "gold_calibration_accuracy_after_selection": 0.74,
+      "test": {
+        "accuracy": 0.896,
+        "macro_f1": 0.7509573713264691,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.8977505112474438
+      }
+    },
+    {
+      "seed": 7,
+      "training_size": 1000,
+      "selected_model": "minilm_lora",
+      "teacher_validation_agreement": 0.8611111111111112,
+      "gold_calibration_accuracy_after_selection": 0.74,
+      "test": {
+        "accuracy": 0.912,
+        "macro_f1": 0.7661372663269681,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.9141104294478528
+      }
+    },
+    {
+      "seed": 19,
+      "training_size": 50,
+      "selected_model": "minilm_lr_balanced",
+      "teacher_validation_agreement": 0.4583333333333333,
+      "gold_calibration_accuracy_after_selection": 0.44,
+      "test": {
+        "accuracy": 0.646,
+        "macro_f1": 0.5195659013877069,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.6441717791411042
+      }
+    },
+    {
+      "seed": 19,
+      "training_size": 100,
+      "selected_model": "minilm_lr_balanced",
+      "teacher_validation_agreement": 0.5972222222222222,
+      "gold_calibration_accuracy_after_selection": 0.53,
+      "test": {
+        "accuracy": 0.734,
+        "macro_f1": 0.6053482627668398,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.7382413087934561
+      }
+    },
+    {
+      "seed": 19,
+      "training_size": 200,
+      "selected_model": "minilm_lora",
+      "teacher_validation_agreement": 0.7083333333333334,
+      "gold_calibration_accuracy_after_selection": 0.64,
+      "test": {
+        "accuracy": 0.698,
+        "macro_f1": 0.5720320592027542,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.6993865030674846
+      }
+    },
+    {
+      "seed": 19,
+      "training_size": 500,
+      "selected_model": "minilm_lora",
+      "teacher_validation_agreement": 0.8055555555555556,
+      "gold_calibration_accuracy_after_selection": 0.7,
+      "test": {
+        "accuracy": 0.862,
+        "macro_f1": 0.7216507652330914,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.8629856850715747
+      }
+    },
+    {
+      "seed": 19,
+      "training_size": 1000,
+      "selected_model": "minilm_lora",
+      "teacher_validation_agreement": 0.8611111111111112,
+      "gold_calibration_accuracy_after_selection": 0.74,
+      "test": {
+        "accuracy": 0.918,
+        "macro_f1": 0.7705264060908686,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.9222903885480572
+      }
+    },
+    {
+      "seed": 41,
+      "training_size": 50,
+      "selected_model": "minilm_lr_balanced",
+      "teacher_validation_agreement": 0.4583333333333333,
+      "gold_calibration_accuracy_after_selection": 0.44,
+      "test": {
+        "accuracy": 0.646,
+        "macro_f1": 0.5195659013877069,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.6441717791411042
+      }
+    },
+    {
+      "seed": 41,
+      "training_size": 100,
+      "selected_model": "minilm_lr_balanced",
+      "teacher_validation_agreement": 0.5972222222222222,
+      "gold_calibration_accuracy_after_selection": 0.53,
+      "test": {
+        "accuracy": 0.734,
+        "macro_f1": 0.6053482627668398,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.7382413087934561
+      }
+    },
+    {
+      "seed": 41,
+      "training_size": 200,
+      "selected_model": "bge_small_lr",
+      "teacher_validation_agreement": 0.6944444444444444,
+      "gold_calibration_accuracy_after_selection": 0.59,
+      "test": {
+        "accuracy": 0.784,
+        "macro_f1": 0.6502676350707397,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.7832310838445807
+      }
+    },
+    {
+      "seed": 41,
+      "training_size": 500,
+      "selected_model": "minilm_lora",
+      "teacher_validation_agreement": 0.8055555555555556,
+      "gold_calibration_accuracy_after_selection": 0.74,
+      "test": {
+        "accuracy": 0.872,
+        "macro_f1": 0.725334938517716,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.8732106339468303
+      }
+    },
+    {
+      "seed": 41,
+      "training_size": 1000,
+      "selected_model": "minilm_lora",
+      "teacher_validation_agreement": 0.8333333333333334,
+      "gold_calibration_accuracy_after_selection": 0.75,
+      "test": {
+        "accuracy": 0.89,
+        "macro_f1": 0.7493051154547247,
+        "abbreviation_accuracy": 0.0,
+        "no_train_text_overlap_accuracy": 0.8957055214723927
+      }
+    }
+  ],
+  "selected_means": [
+    {
+      "training_size": 50,
+      "test_accuracy": 0.646
+    },
+    {
+      "training_size": 100,
+      "test_accuracy": 0.734
+    },
+    {
+      "training_size": 200,
+      "test_accuracy": 0.7553333333333333
+    },
+    {
+      "training_size": 500,
+      "test_accuracy": 0.8766666666666667
+    },
+    {
+      "training_size": 1000,
+      "test_accuracy": 0.9066666666666667
+    }
+  ]
+}
