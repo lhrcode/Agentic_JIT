@@ -138,7 +138,7 @@ def run_baseline(
     meter = _Meter(hourly_compute_cost)
     events: list[dict[str, Any]] = []
     exact: dict[str, str] = {}
-    semantic_vectors: list[np.ndarray] = []
+    semantic_vectors = None
     semantic_labels: list[str] = []
     training: list[tuple[Any, str]] = []
     trained_count = 0
@@ -187,8 +187,8 @@ def run_baseline(
                 raise ValueError("encoder must produce a finite vector")
             norm = np.linalg.norm(vector)
             vector = vector / norm if norm else np.zeros_like(vector)
-            if semantic_vectors:
-                similarities, _ = meter.call(lambda: np.asarray(semantic_vectors) @ vector,
+            if semantic_labels:
+                similarities, _ = meter.call(lambda: np.einsum("ij,j->i", semantic_vectors[:len(semantic_labels)], vector),
                                              phase=phase, operation="semantic_cache_lookup",
                                              after_request=request_number)
                 nearest = int(np.argmax(similarities))
@@ -210,7 +210,10 @@ def run_baseline(
                            operation="exact_cache_insert", after_request=request_number)
             if method == "semantic_cache" and norm > 0:
                 def insert_semantic():
-                    semantic_vectors.append(vector.copy())
+                    nonlocal semantic_vectors
+                    if semantic_vectors is None:
+                        semantic_vectors = np.empty((len(examples), len(vector)), dtype=vector.dtype)
+                    semantic_vectors[len(semantic_labels)] = vector
                     semantic_labels.append(returned)
                 meter.call(insert_semantic, phase=phase, operation="semantic_cache_insert",
                            after_request=request_number)
@@ -254,7 +257,12 @@ def run_baseline(
         "cost_scope": "all warm-up and stream requests; accuracy uses stream only",
         "cache_population": "sequential teacher-queried misses only; zero semantic vectors are not indexed" if "cache" in method else None,
         "teacher_latency_mode": "recorded annotation latency; replay wall time is separate",
+        "final_fit_policy": "skip retraining after the final scored request; finite observed horizon",
     }
+    used_encoder = encoder if encoder is not None else getattr(student, "encoder", None)
+    if used_encoder is not None:
+        base_encoder = getattr(used_encoder, "encoder", used_encoder)
+        metadata["encoder_device"] = getattr(base_encoder, "device", "cpu")
     if method == "decider":
         metadata["decider"] = getattr(decider, "metadata", {})
     elif getattr(teacher, "campaign_manifest", None) is not None:
@@ -286,6 +294,7 @@ def score_run(run: BaselineRun, truth: Mapping[str, str]) -> dict[str, Any]:
         "total_teacher_calls": sum(event["teacher_queried"] for event in run.events),
         "teacher_query_fraction": sum(event["teacher_queried"] for event in scored) / len(scored) if scored else None,
         "deployment_cost": sum(phase_costs.values()), "cost_by_phase": phase_costs,
+        "physical_local_compute_cost": sum(row.get("cost", 0.0) for row in run.usage if row["operation"] != "teacher"),
         "input_tokens": sum(row.get("input_tokens", 0) for row in run.usage),
         "output_tokens": sum(row.get("output_tokens", 0) for row in run.usage),
         "teacher_input_tokens": sum(row.get("input_tokens", 0) for row in run.usage if row["operation"] == "teacher"),
