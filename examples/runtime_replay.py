@@ -8,7 +8,7 @@ from pathlib import Path
 
 from src.data.trec import LABELS, read_inputs
 from src.evaluation import evaluate
-from src.policies import ConfidencePolicy, MixedAuditPolicy, UniformRandomPolicy
+from src.policies import AdaptiveAuditPolicy, ConfidencePolicy, MixedAuditPolicy, UniformRandomPolicy
 from src.runner import BatchConfig, run_experiment
 from src.student import CachedEncoder, FrozenLogisticStudent, HashingEncoder, MiniLMEncoder
 from src.teacher import ReplayTeacher
@@ -38,7 +38,7 @@ def main():
     p.add_argument("--encoder", choices=["minilm", "hashing"], default="minilm")
     p.add_argument("--embedding-cache", type=Path, default=Path("artifacts/embeddings"))
     p.add_argument("--local-files-only", action="store_true")
-    p.add_argument("--policy", choices=["confidence", "mixed", "random"], default="confidence")
+    p.add_argument("--policy", choices=["confidence", "mixed", "random", "adaptive"], default="confidence")
     p.add_argument("--seed", type=int, default=7)
     p.add_argument("--batch-size", type=int, default=200)
     p.add_argument("--query-budget", type=int, default=40)
@@ -63,7 +63,8 @@ def main():
         return CachedEncoder(base, args.embedding_cache)
 
     args.out.mkdir(parents=True, exist_ok=True)
-    policies = {"confidence": ConfidencePolicy, "mixed": MixedAuditPolicy, "random": UniformRandomPolicy}
+    policies = {"confidence": ConfidencePolicy, "mixed": MixedAuditPolicy,
+                "random": UniformRandomPolicy, "adaptive": AdaptiveAuditPolicy}
     model = FrozenLogisticStudent(encoder(), labels=LABELS, seed=args.seed,
                                   compute_cost_per_hour=args.compute_usd_per_hour)
     config = BatchConfig(f"{args.policy}-s{args.seed}-a{args.audits}", args.seed, len(warm),

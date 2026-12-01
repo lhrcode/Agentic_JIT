@@ -4,13 +4,15 @@ CS269 project on allocating teacher feedback in just-in-time AI compilation.
 
 Person A owns the data, teacher, student, and system baselines. Person B owns query policies, experiment orchestration, and evaluation. Start with the [中文交接指南](docs/HANDOFF_ZH.md), [项目规范](docs/PROJECT_PLAN_ZH.md), or [English project specification](docs/PROJECT_PLAN.md).
 
-The first B module implements equal-budget teacher query policies. Run its checks with:
+The B modules implement equal-budget teacher query policies, a batch runner, and
+ground-truth evaluation. Run their checks with:
 
 ```bash
 python -m unittest discover -s tests/experiments -v
 ```
 
-The policy selector reads only prediction IDs and confidence values. `src/policies/audit.py` currently defines an interim `Selection` record; A and B will move to the shared contract after it is agreed and committed.
+The policy selector reads only prediction IDs and confidence values. It returns
+the shared `src.contracts.Selection` record.
 
 ## Local mock experiment
 
@@ -23,4 +25,20 @@ python -m examples.mock_run
 
 The second command writes `results/mock/events.json`, `metrics.json`, and three PNG figures. It uses six hand-written cases to verify sequencing and metrics; its mock teacher cost and accuracy are **not** project results. Install `requirements.txt` to generate PNGs. The runner receives no evaluation labels. It obtains teacher labels only through `teacher.query` after selecting IDs, trains only on released labels, and retrains after each complete batch.
 
-The integrated example in `examples/runtime_replay.py` records teacher, embedding, fit, and inference costs. The system baseline CLI is `python -m src.baselines`. See [the system report](report/SYSTEM_ZH.md) for measured results and their scope.
+The integrated example in `examples/runtime_replay.py` records teacher, embedding,
+fit, inference, and batch replay timings. The system baseline CLI is
+`python -m src.baselines`. See [the system report](report/SYSTEM_ZH.md) and
+[B's paired experiment report](report/EXPERIMENTS_ZH.md) for measured results and
+their scope. The [frozen B config](configs/trec_deepseek_b.json) runs three paired
+seeds and four policies without new teacher API calls:
+
+```bash
+python -m pip install -r requirements-runtime.txt
+python -m examples.run_b_experiments
+python -m src.evaluation.campaign
+```
+
+Place the privately shared DeepSeek `ledger.jsonl` in
+`artifacts/teacher/trec6/` and download the pinned public MiniLM weights once
+before the campaign; the run itself uses local model files. Raw inputs and runs
+are excluded from Git, while the report includes a compact summary and figures.

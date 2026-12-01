@@ -1,4 +1,5 @@
 import unittest
+from math import nan
 from dataclasses import dataclass
 
 from src.evaluation import evaluate, risk_coverage
@@ -110,6 +111,8 @@ class RunnerMetricsTests(unittest.TestCase):
         self.assertAlmostEqual(summary["teacher_cost_including_warmup"], .04)
         self.assertEqual(summary["student_accuracy_by_batch"], {1: .5, 2: .5})
         self.assertEqual(risk_coverage(result.events, self.truth)[-1]["risk"], .5)
+        self.assertEqual([timing.batch for timing in result.batch_timings], [0, 1, 2])
+        self.assertTrue(all(timing.total_replay_wall_ms >= 0 for timing in result.batch_timings))
 
     def test_replay_creates_fresh_state(self):
         first, second = self.experiment(), self.experiment()
@@ -126,6 +129,36 @@ class RunnerMetricsTests(unittest.TestCase):
                            student_factory=self.student_factory,
                            teacher_factory=self.teacher_factory,
                            policy=MixedAuditPolicy())
+
+    def test_invalid_student_prediction_never_reaches_teacher(self):
+        class InvalidStudent(MockStudent):
+            def predict(self, examples):
+                predictions = super().predict(examples)
+                first = predictions[0]
+                predictions[0] = Prediction(first.id, first.label, first.confidence,
+                                            {"ham": .8, "spam": .4}, first.model_version)
+                return predictions
+
+        with self.assertRaisesRegex(ValueError, "invalid student prediction"):
+            run_experiment(self.examples,
+                           config=BatchConfig("bad", 7, 2, 2, 1),
+                           student_factory=InvalidStudent,
+                           teacher_factory=self.teacher_factory,
+                           policy=MixedAuditPolicy(expected_batch_size=2))
+        self.assertEqual(self.teachers[-1].queried, [(0, 1)])
+
+    def test_nonfinite_teacher_usage_is_rejected(self):
+        class BadTeacher(MockTeacher):
+            def query(self, examples):
+                self.queried.append(tuple(item.id for item in examples))
+                return [TeacherResult(item.id, self.labels[item.id], cost=nan) for item in examples]
+
+        with self.assertRaisesRegex(ValueError, "teacher usage"):
+            run_experiment(self.examples,
+                           config=BatchConfig("bad", 7, 2, 2, 1),
+                           student_factory=self.student_factory,
+                           teacher_factory=lambda: BadTeacher(self.truth),
+                           policy=MixedAuditPolicy(expected_batch_size=2))
 
 
 if __name__ == "__main__":

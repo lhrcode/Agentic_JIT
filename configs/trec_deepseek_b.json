@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "dataset": "trec6-full",
+  "teacher": "deepseek-flash-replay",
+  "encoder": "minilm",
+  "order_seeds": [7, 19, 41],
+  "warmup_size": 200,
+  "stream_size": 4000,
+  "batch_size": 200,
+  "query_budget": 40,
+  "compute_usd_per_hour": 0.10,
+  "policies": [
+    {"name": "confidence", "audits": 0},
+    {"name": "mixed", "audits": 4},
+    {"name": "mixed", "audits": 10},
+    {"name": "random", "audits": 0}
+  ]
+}
