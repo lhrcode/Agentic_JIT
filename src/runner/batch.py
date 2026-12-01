@@ -202,13 +202,17 @@ def run_experiment(examples: Sequence[ExampleLike], *, config: BatchConfig,
         selections = list(policy.select(ordered_predictions, config.query_budget,
                                         config.audit_count, config.seed + batch_index))
         selected = {choice.id: choice for choice in selections}
-        if len(selected) != config.query_budget or len(selections) != config.query_budget or not set(selected) <= set(by_id):
-            raise ValueError("policy violated the exact, unique, in-batch query budget")
+        allowed_count = (0 <= len(selections) <= config.query_budget
+                         if getattr(policy, "allow_under_budget", False)
+                         else len(selections) == config.query_budget)
+        if not allowed_count or len(selected) != len(selections) or not set(selected) <= set(by_id):
+            raise ValueError("policy violated the unique, in-batch query budget")
         if any(choice.reason not in ("fallback", "audit", "random") for choice in selections):
             raise ValueError("invalid query reason")
         select_ms = (perf_counter() - select_start) * 1000
         teacher_start = perf_counter()
-        teacher_results = _query(teacher, [by_id[choice.id] for choice in selections])
+        teacher_results = (_query(teacher, [by_id[choice.id] for choice in selections])
+                           if selections else {})
         replay_teacher_ms = (perf_counter() - teacher_start) * 1000
         observer = getattr(policy, "observe", None)
         if callable(observer):

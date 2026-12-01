@@ -52,6 +52,17 @@ selection, and error-loss / owned-hardware sensitivity. These extensions do
 not replace the frozen equal-budget experiment above. They reuse the existing
 DeepSeek teacher ledger and make no new API calls.
 
+The [class-balanced budget ablation](report/BALANCED_BUDGET_ZH.md) independently
+replays the online loop with a balanced logistic head and 20, 40, 60, or 80
+teacher queries per batch. It is exploratory and uses the same frozen teacher
+ledger without new API calls. The same report includes an integrated automatic
+student selector: after each batch, it chooses plain MiniLM LR, balanced MiniLM
+LR, or BGE-small LR using only independent teacher-labeled development examples,
+then routes the next batch by confidence under the fixed teacher budget.
+The [automatic routing economics report](report/AUTO_ROUTING_ECONOMICS_ZH.md)
+compares a 0.95 confidence threshold with a 40-call cap and reprices API,
+training, inference, and an illustrative owned-hardware scenario.
+
 ```bash
 python -m pip install -r requirements-student-ladder.txt
 python -m examples.run_threshold_sweep
@@ -63,6 +74,15 @@ python -m unittest discover -s tests/experiments -v
 The ladder also needs the pinned public BGE-small weights and the [official TREC
 test file](https://cogcomp.seas.upenn.edu/Data/QA/QC/TREC_10.label) at
 `artifacts/raw/TREC_10.label`; the script verifies its SHA-256. Public model
-weights are downloaded once before running offline. The optional
-`@ai_function` integration is outside these experiments and has not changed
-their teacher interface or labels.
+weights are downloaded once before running offline. The separate live Strands
+`@ai_function` teacher is documented in [the integration guide](docs/AI_FUNCTION_ZH.md).
+It uses a different prompt and ledger, so the frozen DeepSeek replay results
+remain separate.
+
+The [Gemma 3 270M LoRA pilot](report/GEMMA3_LORA_PILOT_ZH.md) adds a
+three-seed, once-compiled student comparison at 200 and 1,000 teacher labels.
+Its fixed 40/200 fallback reaches 83.875% and 85.792% final stream accuracy,
+respectively; training and MPS inference are not yet included in comparable
+deployment dollars. See [B's handoff](docs/B_HANDOFF_ZH.md) for ownership,
+reproduction, and review, and [future work](report/FUTURE_WORK_ZH.md) for the
+remaining validation and integration experiments.

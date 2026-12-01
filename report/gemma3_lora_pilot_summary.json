@@ -1,0 +1,180 @@
+{
+  "scope": "exploratory one-time Gemma 3 270M LoRA pilot; three request orders, matched DeepSeek labels; not the formal continual JIT experiment",
+  "model_id": "google/gemma-3-270m-it",
+  "model_revision": "ac82b4e820549b854eebf28ce6dedaf9fdfa17b3",
+  "trainable_parameters": 372480,
+  "protocol": {
+    "teacher_label_counts": [
+      200,
+      1000
+    ],
+    "seeds": [
+      7,
+      19,
+      41
+    ],
+    "epochs": 5,
+    "lora_rank": 8,
+    "batch_size": 8,
+    "max_length": 64,
+    "future_teacher_budget": "40 lowest-confidence items per 200; no future retraining",
+    "evaluation": "official TREC 500 test, 489 rows excluding all raw-train text overlaps; independent 100-row gold calibration; 72 DeepSeek development labels; later scored stream"
+  },
+  "per_seed": [
+    {
+      "seed": 7,
+      "training_size": 200,
+      "official_test_accuracy": 0.872,
+      "official_test_macro_f1": 0.8682742102916875,
+      "official_test_no_overlap_accuracy": 0.8752556237218814,
+      "calibration_accuracy": 0.76,
+      "teacher_validation_agreement": 0.7361111111111112,
+      "train_wall_seconds": 30.327266667038202,
+      "future_student_accuracy": 0.788,
+      "future_routed_accuracy": 0.835,
+      "overall_4000_returned_accuracy": 0.835,
+      "teacher_calls_including_training": 1000,
+      "student_share": 0.8,
+      "future_inference_wall_seconds": 25.53628870798275
+    },
+    {
+      "seed": 19,
+      "training_size": 200,
+      "official_test_accuracy": 0.89,
+      "official_test_macro_f1": 0.8454878405614553,
+      "official_test_no_overlap_accuracy": 0.8895705521472392,
+      "calibration_accuracy": 0.7,
+      "teacher_validation_agreement": 0.7777777777777778,
+      "train_wall_seconds": 29.263197334017605,
+      "future_student_accuracy": 0.78925,
+      "future_routed_accuracy": 0.83525,
+      "overall_4000_returned_accuracy": 0.83525,
+      "teacher_calls_including_training": 1000,
+      "student_share": 0.8,
+      "future_inference_wall_seconds": 25.308525917003863
+    },
+    {
+      "seed": 41,
+      "training_size": 200,
+      "official_test_accuracy": 0.878,
+      "official_test_macro_f1": 0.8613245738913701,
+      "official_test_no_overlap_accuracy": 0.8793456032719836,
+      "calibration_accuracy": 0.71,
+      "teacher_validation_agreement": 0.8194444444444444,
+      "train_wall_seconds": 31.115541207953356,
+      "future_student_accuracy": 0.806,
+      "future_routed_accuracy": 0.846,
+      "overall_4000_returned_accuracy": 0.846,
+      "teacher_calls_including_training": 1000,
+      "student_share": 0.8,
+      "future_inference_wall_seconds": 24.680622834013775
+    },
+    {
+      "seed": 7,
+      "training_size": 1000,
+      "official_test_accuracy": 0.938,
+      "official_test_macro_f1": 0.9368368185615624,
+      "official_test_no_overlap_accuracy": 0.9386503067484663,
+      "calibration_accuracy": 0.74,
+      "teacher_validation_agreement": 0.875,
+      "train_wall_seconds": 141.85605275002308,
+      "future_student_accuracy": 0.8396875,
+      "future_routed_accuracy": 0.863125,
+      "overall_4000_returned_accuracy": 0.86225,
+      "teacher_calls_including_training": 1640,
+      "student_share": 0.64,
+      "future_inference_wall_seconds": 21.078968374989927
+    },
+    {
+      "seed": 19,
+      "training_size": 1000,
+      "official_test_accuracy": 0.9,
+      "official_test_macro_f1": 0.9066119681140751,
+      "official_test_no_overlap_accuracy": 0.8997955010224948,
+      "calibration_accuracy": 0.69,
+      "teacher_validation_agreement": 0.8055555555555556,
+      "train_wall_seconds": 146.18763741699513,
+      "future_student_accuracy": 0.77375,
+      "future_routed_accuracy": 0.8253125,
+      "overall_4000_returned_accuracy": 0.83675,
+      "teacher_calls_including_training": 1640,
+      "student_share": 0.64,
+      "future_inference_wall_seconds": 20.581777624902315
+    },
+    {
+      "seed": 41,
+      "training_size": 1000,
+      "official_test_accuracy": 0.928,
+      "official_test_macro_f1": 0.9338880359060511,
+      "official_test_no_overlap_accuracy": 0.9284253578732107,
+      "calibration_accuracy": 0.77,
+      "teacher_validation_agreement": 0.8888888888888888,
+      "train_wall_seconds": 135.80183970800135,
+      "future_student_accuracy": 0.8534375,
+      "future_routed_accuracy": 0.875625,
+      "overall_4000_returned_accuracy": 0.87475,
+      "teacher_calls_including_training": 1640,
+      "student_share": 0.64,
+      "future_inference_wall_seconds": 20.301300375023857
+    }
+  ],
+  "means": {
+    "200": {
+      "official_test_accuracy": 0.88,
+      "official_test_macro_f1": 0.858362208248171,
+      "official_test_no_overlap_accuracy": 0.8813905930470347,
+      "calibration_accuracy": 0.7233333333333333,
+      "teacher_validation_agreement": 0.7777777777777778,
+      "train_wall_seconds": 30.23533506966972,
+      "future_student_accuracy": 0.7944166666666667,
+      "future_routed_accuracy": 0.83875,
+      "overall_4000_returned_accuracy": 0.83875,
+      "teacher_calls_including_training": 1000,
+      "student_share": 0.8,
+      "future_inference_wall_seconds": 25.175145819666795
+    },
+    "1000": {
+      "official_test_accuracy": 0.922,
+      "official_test_macro_f1": 0.9257789408605629,
+      "official_test_no_overlap_accuracy": 0.9222903885480572,
+      "calibration_accuracy": 0.7333333333333333,
+      "teacher_validation_agreement": 0.8564814814814815,
+      "train_wall_seconds": 141.2818432916732,
+      "future_student_accuracy": 0.8222916666666666,
+      "future_routed_accuracy": 0.8546875,
+      "overall_4000_returned_accuracy": 0.8579166666666667,
+      "teacher_calls_including_training": 1640,
+      "student_share": 0.64,
+      "future_inference_wall_seconds": 20.654015458305366
+    }
+  },
+  "matched_existing_baselines": {
+    "200": {
+      "minilm_lora": {
+        "official_test_accuracy": 0.6326666666666667,
+        "calibration_accuracy": 0.5700000000000001
+      },
+      "bge_small_lr": {
+        "official_test_accuracy": 0.784,
+        "calibration_accuracy": 0.59
+      }
+    },
+    "1000": {
+      "minilm_lora": {
+        "official_test_accuracy": 0.9066666666666667,
+        "calibration_accuracy": 0.7433333333333333
+      },
+      "bge_small_lr": {
+        "official_test_accuracy": 0.864,
+        "calibration_accuracy": 0.6633333333333333
+      }
+    }
+  },
+  "limitations": [
+    "Gemma was tried after seeing earlier student results; model choice is exploratory",
+    "All seeds share the same official test and 100-row calibration set",
+    "The later-stream replay freezes each trained adapter; it is not the formal batchwise retraining loop",
+    "Model loading, MPS time, and API usage have not been combined into a deployment cost estimate",
+    "The teacher's 86.725% on the 4000-request stream is not comparable to official TREC test percentages"
+  ]
+}

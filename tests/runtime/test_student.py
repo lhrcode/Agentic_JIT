@@ -11,7 +11,7 @@ from sklearn.exceptions import NotFittedError
 from sklearn.linear_model import LogisticRegression
 
 from src.contracts import Example
-from src.student import CachedEncoder, FrozenLogisticStudent, HashingEncoder, student_factory
+from src.student import CachedEncoder, FrozenLogisticStudent, HashingEncoder, ValidationSelectedStudent, student_factory
 
 
 def training_pairs():
@@ -53,6 +53,41 @@ class StudentTests(unittest.TestCase):
         prediction = student.predict(test)[0]
         np.testing.assert_allclose(list(prediction.probabilities.values()),
                                    expected.predict_proba(student.encoder.encode([test[0].text]))[0])
+
+    def test_balanced_head_matches_sklearn_and_survives_checkpoint(self):
+        pairs = training_pairs() + [(Example("e", "sports team game"), "sports"),
+                                    (Example("f", "sports football goal"), "sports")]
+        student = self.make_student(class_weight="balanced")
+        student.fit(pairs)
+        probe = Example("q", "company team profit")
+        expected = LogisticRegression(C=1.0, solver="lbfgs", random_state=0,
+                                      class_weight="balanced", max_iter=1000, tol=1e-5)
+        expected.fit(student.encoder.encode([item.text for item, _ in pairs]),
+                     [label for _, label in pairs])
+        actual = student.predict([probe])[0].probabilities
+        wanted = expected.predict_proba(student.encoder.encode([probe.text]))[0]
+        np.testing.assert_allclose([actual[str(label)] for label in expected.classes_], wanted)
+        with tempfile.TemporaryDirectory() as tmp:
+            restored = FrozenLogisticStudent.load(student.save(Path(tmp) / "balanced.json"),
+                                                  encoder=HashingEncoder())
+            self.assertEqual(restored.class_weight, "balanced")
+            self.assertEqual(student.predict([probe]), restored.predict([probe]))
+
+    def test_automatic_head_uses_independent_teacher_validation(self):
+        pairs = training_pairs() + [(Example("e", "sports team game"), "sports"),
+                                    (Example("f", "sports football goal"), "sports")]
+        probe = Example("held-out", "company team profit")
+        for teacher_label, winner in (("business", "balanced"), ("sports", "plain")):
+            with self.subTest(teacher_label=teacher_label):
+                student = ValidationSelectedStudent(HashingEncoder(), [(probe, teacher_label)],
+                                                    labels=("business", "sports"))
+                version = student.fit(pairs)
+                self.assertEqual(student.selected_name, winner)
+                self.assertEqual(student.predict([Example("new", probe.text)])[0].model_version, version)
+                self.assertEqual(len(student.selection_trace), 1)
+                self.assertEqual(len(student.usage_records), 10)
+                with self.assertRaisesRegex(ValueError, "disjoint"):
+                    student.fit(pairs + [(probe, teacher_label)])
 
     def test_single_class_then_expansion(self):
         student = self.make_student()
@@ -111,7 +146,8 @@ class StudentTests(unittest.TestCase):
 
     def test_bad_examples_and_config(self):
         for config in [{"C": 0}, {"C": float("nan")}, {"seed": -1}, {"seed": True},
-                       {"max_iter": 0}, {"tol": 0}, {"compute_cost_per_hour": -1}]:
+                       {"max_iter": 0}, {"tol": 0}, {"compute_cost_per_hour": -1},
+                       {"class_weight": "invalid"}]:
             with self.subTest(config=config), self.assertRaises(ValueError):
                 self.make_student(**config)
         for labels in [[], "sports", ["sports", "sports"], [""]]:

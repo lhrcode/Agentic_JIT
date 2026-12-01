@@ -1,7 +1,7 @@
 import unittest
 from dataclasses import dataclass
 
-from src.policies import ConfidencePolicy, MixedAuditPolicy, UniformRandomPolicy
+from src.policies import ConfidencePolicy, MixedAuditPolicy, ThresholdCapPolicy, UniformRandomPolicy
 
 
 @dataclass(frozen=True)
@@ -41,6 +41,12 @@ class PolicyTests(unittest.TestCase):
             first = policy.select(tied, 40, audits, 42)
             self.assertEqual(first, policy.select(list(reversed(tied)), 40, audits, 42))
             self.assertEqual(first, policy.select(tied, 40, audits, 42))
+
+    def test_threshold_cap_may_use_fewer_than_maximum(self):
+        self.assertEqual(len(ThresholdCapPolicy(200, threshold=.95).select(self.batch, 40, 0, 7)), 40)
+        self.assertEqual([x.id for x in ThresholdCapPolicy(200, threshold=.05).select(self.batch, 40, 0, 7)],
+                         list(range(10)))
+        self.assertEqual(ThresholdCapPolicy(200, threshold=0).select(self.batch, 40, 0, 7), [])
 
     def test_rejects_bad_batches_and_budgets(self):
         policy = MixedAuditPolicy(200)

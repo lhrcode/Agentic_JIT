@@ -3,7 +3,7 @@ from math import nan
 from dataclasses import dataclass
 
 from src.evaluation import evaluate, risk_coverage
-from src.policies import MixedAuditPolicy
+from src.policies import MixedAuditPolicy, ThresholdCapPolicy
 from src.runner import BatchConfig, run_experiment
 
 
@@ -119,6 +119,17 @@ class RunnerMetricsTests(unittest.TestCase):
         self.assertEqual(first.events, second.events)
         self.assertIsNot(self.students[0], self.students[1])
         self.assertIsNot(self.teachers[0], self.teachers[1])
+
+    def test_threshold_cap_allows_zero_teacher_queries_in_a_batch(self):
+        result = run_experiment(
+            self.examples, config=BatchConfig("cap", 7, 2, 2, 1),
+            student_factory=self.student_factory,
+            teacher_factory=self.teacher_factory,
+            policy=ThresholdCapPolicy(2, threshold=.6))
+        self.assertEqual(self.teachers[-1].queried, [(0, 1), (2,)])
+        self.assertEqual(self.students[-1].training_ids,
+                         [(0, 1), (0, 1, 2), (0, 1, 2)])
+        self.assertEqual(evaluate(result, self.truth)["stream_queries"], 1)
 
     def test_evaluation_labels_are_not_in_runner_interface(self):
         result = self.experiment()

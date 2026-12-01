@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "scope": "free local LLM integration smoke test, not a formal accuracy baseline",
+  "model": "qwen3:0.6b",
+  "teacher_config": {
+    "provider": "ollama",
+    "model_id": "qwen3:0.6b",
+    "base_url": "http://127.0.0.1:11434",
+    "max_output_tokens": 256,
+    "max_attempts": 2,
+    "function_version": "trec6-strands-ai-function-v1",
+    "max_function_calls": 6,
+    "max_estimated_usd": 0.01,
+    "max_input_bytes": 24000
+  },
+  "model_manifest_sha256": "7df6b6e09427a769808717c0a93cadc4ae99ed4eb8bf5ca557c90846becea435",
+  "ai_function_fingerprint": "b1577074f0fbc6c391dad750e49ce29e5c49fef0871bfc5337f45de6c34044cb",
+  "ledger_sha256": "d141051af0380e4855770b07d0a68c7b88859bc22bfa5eee1b45f6b013e04ad4",
+  "events_sha256": "dd69e7c6831642f1b10cf96365f5fc25e292684d7fb5a585a0eb8ea36dcb0cb4",
+  "metrics_sha256": "65d8cf0de69c040d78ea816a21ee02a38304942a68b5e2df8c8484bde0f901e3",
+  "input_file_sha256": {
+    "warmup.jsonl": "ea7802c70c62aa9f6bb66b36227d5b10d40bf1ab7bac56dcfca8c37718f0e43e",
+    "stream.jsonl": "4286209acb405d290a0e208d8d9e76e658c01f2ca2fe6337c9621701256e0bbf",
+    "scorer/truth.jsonl": "d791424df633c58e85e184823c353ba17e9b5286b215d952a9ea6eed6b5dcccf"
+  },
+  "warmup_requests": 4,
+  "scored_requests": 8,
+  "teacher_function_calls": 6,
+  "underlying_model_calls": 12,
+  "input_tokens": 4541,
+  "output_tokens": 90,
+  "teacher_latency_sum_ms": 2140.7439580652863,
+  "stream_teacher_calls": 2,
+  "returned_accuracy": 0.25,
+  "student_accuracy_before_feedback": 0.125,
+  "api_cost_usd": 0,
+  "local_teacher_hardware_cost": "unpriced",
+  "training_events": 3,
+  "note": "Teacher quality is poor on this tiny toy set; do not merge with DeepSeek replay metrics."
+}

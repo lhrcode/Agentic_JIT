@@ -62,6 +62,26 @@ class ConfidencePolicy:
         return [Selection(item.id, "fallback") for item in least_confident]
 
 
+class ThresholdCapPolicy:
+    """Query predictions below a threshold, up to the per-batch call cap."""
+
+    allow_under_budget = True
+
+    def __init__(self, expected_batch_size: int | None = None, *, threshold: float = 0.95):
+        if not isinstance(threshold, (int, float)) or not math.isfinite(threshold) or not 0 <= threshold <= 1:
+            raise ValueError("threshold must be a finite probability")
+        self.expected_batch_size = expected_batch_size
+        self.threshold = float(threshold)
+
+    def select(self, predictions: Sequence[PredictionLike], query_budget: int,
+               audit_count: int, seed: int) -> list[Selection]:
+        _validate_audit_count(audit_count, query_budget, allowed=False)
+        items = _validated(predictions, query_budget, self.expected_batch_size)
+        eligible = (item for item in items if item.confidence < self.threshold)
+        chosen = sorted(eligible, key=lambda item: (item.confidence, item.id))[:query_budget]
+        return [Selection(item.id, "fallback") for item in chosen]
+
+
 class UniformRandomPolicy:
     """Query uniformly from the entire batch, without replacement."""
 

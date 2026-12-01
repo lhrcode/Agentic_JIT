@@ -1,0 +1,924 @@
+{
+  "schema_version": 1,
+  "scope": "exploratory online replay on the existing 4000-request TREC stream",
+  "seeds": [
+    7,
+    19,
+    41
+  ],
+  "original_budget40": {
+    "per_seed": [
+      {
+        "seed": 7,
+        "manifest_sha256": "cd1a0ea31e1af0737805737bc841590015ca229b33f4b4be12fba9089f636f57",
+        "metrics_sha256": "8ec80d89d3a75dcca0a44a13ccae33d8dbf6aaad64a99cc768ac48f4f3858218",
+        "dataset_sha256": {
+          "warmup.jsonl": "b1a6b02108e98e1be6c9035a5404a3b410f62a698fbe4ae682a14eefa7cf9cb3",
+          "stream.jsonl": "5304731c0b458de043fa20ecfbef22d0d85c11f144c819245180609c58c0cc30",
+          "scorer/truth.jsonl": "d9d2ed5abcf6aaef765591a153b3592bdc46e44b6db638c04699a1d204ebb04d"
+        },
+        "teacher_ledger_sha256": "d888dc8a9d9b47ac935f82c334ccd16f8bb17aa58e18bad6769cdfff7d1eead5",
+        "teacher_mode": "deepseek-replay",
+        "class_weight": "none",
+        "config": {
+          "run_id": "confidence-s7-a0",
+          "seed": 7,
+          "warmup_size": 200,
+          "batch_size": 200,
+          "query_budget": 40,
+          "audit_count": 0
+        },
+        "student_accuracy": 0.7215,
+        "returned_accuracy": 0.79025,
+        "student_accuracy_by_class": {
+          "ABBR": 0.016129032258064516,
+          "DESC": 0.8034285714285714,
+          "ENTY": 0.6045751633986928,
+          "HUM": 0.7736486486486487,
+          "LOC": 0.6716666666666666,
+          "NUM": 0.817351598173516
+        },
+        "bypass_errors": 694,
+        "warmup_queries": 200,
+        "stream_queries": 800,
+        "deployment_cost_usd": 0.043772616691843166,
+        "physical_teacher_api_usd_this_replay": 0.0
+      },
+      {
+        "seed": 19,
+        "manifest_sha256": "4eae6c392819d701b70c0044167e64e1ac8c9c598c32adc9da22ee379b56c4c8",
+        "metrics_sha256": "2643fd13a1d9f41c1d7d59173bd077fdcd52caf1912b49dd44a96e5478cd71fe",
+        "dataset_sha256": {
+          "warmup.jsonl": "b1a6b02108e98e1be6c9035a5404a3b410f62a698fbe4ae682a14eefa7cf9cb3",
+          "stream.jsonl": "bc460b82d9843be76d24b608c48973dd3dd8c4ea564d6e09fe35fb8708628258",
+          "scorer/truth.jsonl": "5edc37d710d800714fca3296963f7ec694eed8b9cd2e61dd5ba2d0048c901812"
+        },
+        "teacher_ledger_sha256": "d888dc8a9d9b47ac935f82c334ccd16f8bb17aa58e18bad6769cdfff7d1eead5",
+        "teacher_mode": "deepseek-replay",
+        "class_weight": "none",
+        "config": {
+          "run_id": "confidence-s19-a0",
+          "seed": 19,
+          "warmup_size": 200,
+          "batch_size": 200,
+          "query_budget": 40,
+          "audit_count": 0
+        },
+        "student_accuracy": 0.72275,
+        "returned_accuracy": 0.78975,
+        "student_accuracy_by_class": {
+          "ABBR": 0.0,
+          "DESC": 0.8045714285714286,
+          "ENTY": 0.6143790849673203,
+          "HUM": 0.7680180180180181,
+          "LOC": 0.67,
+          "NUM": 0.8203957382039574
+        },
+        "bypass_errors": 694,
+        "warmup_queries": 200,
+        "stream_queries": 800,
+        "deployment_cost_usd": 0.0437412338282742,
+        "physical_teacher_api_usd_this_replay": 0.0
+      },
+      {
+        "seed": 41,
+        "manifest_sha256": "4f06456c4aa699f7269fa602b5e909606b7e1e1d75ebc4e28a6dc3cc0bd9346a",
+        "metrics_sha256": "9ef81881c6f1016817d532fc7f5932bb5361a19108cec56ccc40f62a04c1dc64",
+        "dataset_sha256": {
+          "warmup.jsonl": "b1a6b02108e98e1be6c9035a5404a3b410f62a698fbe4ae682a14eefa7cf9cb3",
+          "stream.jsonl": "078a1bc5ed5595470998a38a85f67330b3113e0a84ab9e85a282e3e3589b603e",
+          "scorer/truth.jsonl": "c54899910ad7b3bac8d05a219ae0812da8b01323c2ee992f064fb89a060da26f"
+        },
+        "teacher_ledger_sha256": "d888dc8a9d9b47ac935f82c334ccd16f8bb17aa58e18bad6769cdfff7d1eead5",
+        "teacher_mode": "deepseek-replay",
+        "class_weight": "none",
+        "config": {
+          "run_id": "confidence-s41-a0",
+          "seed": 41,
+          "warmup_size": 200,
+          "batch_size": 200,
+          "query_budget": 40,
+          "audit_count": 0
+        },
+        "student_accuracy": 0.727,
+        "returned_accuracy": 0.79225,
+        "student_accuracy_by_class": {
+          "ABBR": 0.0,
+          "DESC": 0.8308571428571428,
+          "ENTY": 0.599128540305011,
+          "HUM": 0.7713963963963963,
+          "LOC": 0.6966666666666667,
+          "NUM": 0.8036529680365296
+        },
+        "bypass_errors": 673,
+        "warmup_queries": 200,
+        "stream_queries": 800,
+        "deployment_cost_usd": 0.043735460262767416,
+        "physical_teacher_api_usd_this_replay": 0.0
+      }
+    ],
+    "mean": {
+      "student_accuracy": 0.72375,
+      "returned_accuracy": 0.79075,
+      "bypass_errors": 687,
+      "deployment_cost_usd": 0.04374977026096159
+    }
+  },
+  "balanced_budgets": {
+    "20": {
+      "per_seed": [
+        {
+          "seed": 7,
+          "manifest_sha256": "b772600cefd75c88cde31e1cea77455079c88a01d6b50f1223fd116c17bd8076",
+          "metrics_sha256": "3b625f8f269285fc61a13acbd2d520845a0cf0641eacbc05208797292f7ff6dc",
+          "dataset_sha256": {
+            "warmup.jsonl": "b1a6b02108e98e1be6c9035a5404a3b410f62a698fbe4ae682a14eefa7cf9cb3",
+            "stream.jsonl": "5304731c0b458de043fa20ecfbef22d0d85c11f144c819245180609c58c0cc30",
+            "scorer/truth.jsonl": "d9d2ed5abcf6aaef765591a153b3592bdc46e44b6db638c04699a1d204ebb04d"
+          },
+          "teacher_ledger_sha256": "d888dc8a9d9b47ac935f82c334ccd16f8bb17aa58e18bad6769cdfff7d1eead5",
+          "teacher_mode": "deepseek-replay",
+          "class_weight": "balanced",
+          "config": {
+            "run_id": "confidence-s7-a0",
+            "seed": 7,
+            "warmup_size": 200,
+            "batch_size": 200,
+            "query_budget": 20,
+            "audit_count": 0
+          },
+          "student_accuracy": 0.72225,
+          "returned_accuracy": 0.758,
+          "student_accuracy_by_class": {
+            "ABBR": 0.532258064516129,
+            "DESC": 0.7382857142857143,
+            "ENTY": 0.5250544662309368,
+            "HUM": 0.8198198198198198,
+            "LOC": 0.7716666666666666,
+            "NUM": 0.817351598173516
+          },
+          "bypass_errors": 885,
+          "warmup_queries": 200,
+          "stream_queries": 400,
+          "deployment_cost_usd": 0.026391343202841082,
+          "physical_teacher_api_usd_this_replay": 0.0
+        },
+        {
+          "seed": 19,
+          "manifest_sha256": "73ed16cf35b30ddf242abdbe706bc2b7ef8bfd69172c8a80c1b57fdf01ea71d7",
+          "metrics_sha256": "106d8e700af02fae259ee7a03c0baf5c015b0f6999e093864db82e7f06810bec",
+          "dataset_sha256": {
+            "warmup.jsonl": "b1a6b02108e98e1be6c9035a5404a3b410f62a698fbe4ae682a14eefa7cf9cb3",
+            "stream.jsonl": "bc460b82d9843be76d24b608c48973dd3dd8c4ea564d6e09fe35fb8708628258",
+            "scorer/truth.jsonl": "5edc37d710d800714fca3296963f7ec694eed8b9cd2e61dd5ba2d0048c901812"
+          },
+          "teacher_ledger_sha256": "d888dc8a9d9b47ac935f82c334ccd16f8bb17aa58e18bad6769cdfff7d1eead5",
+          "teacher_mode": "deepseek-replay",
+          "class_weight": "balanced",
+          "config": {
+            "run_id": "confidence-s19-a0",
+            "seed": 19,
+            "warmup_size": 200,
+            "batch_size": 200,
+            "query_budget": 20,
+            "audit_count": 0
+          },
+          "student_accuracy": 0.726,
+          "returned_accuracy": 0.75725,
+          "student_accuracy_by_class": {
+            "ABBR": 0.6129032258064516,
+            "DESC": 0.7337142857142858,
+            "ENTY": 0.5381263616557734,
+            "HUM": 0.8164414414414415,
+            "LOC": 0.7566666666666667,
+            "NUM": 0.8386605783866058
+          },
+          "bypass_errors": 890,
+          "warmup_queries": 200,
+          "stream_queries": 400,
+          "deployment_cost_usd": 0.02640935377173493,
+          "physical_teacher_api_usd_this_replay": 0.0
+        },
+        {
+          "seed": 41,
+          "manifest_sha256": "42a016c93532507f2b1c85f871cb222e3423fe8b494d5a436bb2f67be2f0bf58",
+          "metrics_sha256": "805eb4c4d4206a8d0813cf25292f41e86a31a8b8d4bcf81e32536dcf90c89078",
+          "dataset_sha256": {
+            "warmup.jsonl": "b1a6b02108e98e1be6c9035a5404a3b410f62a698fbe4ae682a14eefa7cf9cb3",
+            "stream.jsonl": "078a1bc5ed5595470998a38a85f67330b3113e0a84ab9e85a282e3e3589b603e",
+            "scorer/truth.jsonl": "c54899910ad7b3bac8d05a219ae0812da8b01323c2ee992f064fb89a060da26f"
+          },
+          "teacher_ledger_sha256": "d888dc8a9d9b47ac935f82c334ccd16f8bb17aa58e18bad6769cdfff7d1eead5",
+          "teacher_mode": "deepseek-replay",
+          "class_weight": "balanced",
+          "config": {
+            "run_id": "confidence-s41-a0",
+            "seed": 41,
+            "warmup_size": 200,
+            "batch_size": 200,
+            "query_budget": 20,
+            "audit_count": 0
+          },
+          "student_accuracy": 0.73175,
+          "returned_accuracy": 0.767,
+          "student_accuracy_by_class": {
+            "ABBR": 0.532258064516129,
+            "DESC": 0.7531428571428571,
+            "ENTY": 0.5392156862745098,
+            "HUM": 0.8096846846846847,
+            "LOC": 0.7883333333333333,
+            "NUM": 0.8340943683409436
+          },
+          "bypass_errors": 851,
+          "warmup_queries": 200,
+          "stream_queries": 400,
+          "deployment_cost_usd": 0.026369180728532525,
+          "physical_teacher_api_usd_this_replay": 0.0
+        }
+      ],
+      "mean": {
+        "student_accuracy": 0.7266666666666667,
+        "returned_accuracy": 0.76075,
+        "bypass_errors": 875.3333333333334,
+        "deployment_cost_usd": 0.02638995923436951,
+        "student_accuracy_by_class": {
+          "ABBR": 0.5591397849462365,
+          "DESC": 0.7417142857142858,
+          "ENTY": 0.5341321713870734,
+          "HUM": 0.8153153153153153,
+          "LOC": 0.7722222222222223,
+          "NUM": 0.8300355149670218
+        }
+      }
+    },
+    "40": {
+      "per_seed": [
+        {
+          "seed": 7,
+          "manifest_sha256": "37bd09db1f9c42eaac0512d2b9ac765426f1b61dd9adcd9e8259d37b6f587624",
+          "metrics_sha256": "b4637058701b02eef38de7367ebb012034d2cd208570c85b3483767af630c71b",
+          "dataset_sha256": {
+            "warmup.jsonl": "b1a6b02108e98e1be6c9035a5404a3b410f62a698fbe4ae682a14eefa7cf9cb3",
+            "stream.jsonl": "5304731c0b458de043fa20ecfbef22d0d85c11f144c819245180609c58c0cc30",
+            "scorer/truth.jsonl": "d9d2ed5abcf6aaef765591a153b3592bdc46e44b6db638c04699a1d204ebb04d"
+          },
+          "teacher_ledger_sha256": "d888dc8a9d9b47ac935f82c334ccd16f8bb17aa58e18bad6769cdfff7d1eead5",
+          "teacher_mode": "deepseek-replay",
+          "class_weight": "balanced",
+          "config": {
+            "run_id": "confidence-s7-a0",
+            "seed": 7,
+            "warmup_size": 200,
+            "batch_size": 200,
+            "query_budget": 40,
+            "audit_count": 0
+          },
+          "student_accuracy": 0.74675,
+          "returned_accuracy": 0.80025,
+          "student_accuracy_by_class": {
+            "ABBR": 0.6935483870967742,
+            "DESC": 0.7428571428571429,
+            "ENTY": 0.5228758169934641,
+            "HUM": 0.829954954954955,
+            "LOC": 0.8333333333333334,
+            "NUM": 0.878234398782344
+          },
+          "bypass_errors": 644,
+          "warmup_queries": 200,
+          "stream_queries": 800,
+          "deployment_cost_usd": 0.04382246609384099,
+          "physical_teacher_api_usd_this_replay": 0.0
+        },
+        {
+          "seed": 19,
+          "manifest_sha256": "e96398edd1ff50dcca28f110320957b23d1842a43e227ea9769a2a79b7eaa2d4",
+          "metrics_sha256": "518dfa38c18e5bc1b0326b5e7cf55e25675bff1f1cead83f44b937926df2de81",
+          "dataset_sha256": {
+            "warmup.jsonl": "b1a6b02108e98e1be6c9035a5404a3b410f62a698fbe4ae682a14eefa7cf9cb3",
+            "stream.jsonl": "bc460b82d9843be76d24b608c48973dd3dd8c4ea564d6e09fe35fb8708628258",
+            "scorer/truth.jsonl": "5edc37d710d800714fca3296963f7ec694eed8b9cd2e61dd5ba2d0048c901812"
+          },
+          "teacher_ledger_sha256": "d888dc8a9d9b47ac935f82c334ccd16f8bb17aa58e18bad6769cdfff7d1eead5",
+          "teacher_mode": "deepseek-replay",
+          "class_weight": "balanced",
+          "config": {
+            "run_id": "confidence-s19-a0",
+            "seed": 19,
+            "warmup_size": 200,
+            "batch_size": 200,
+            "query_budget": 40,
+            "audit_count": 0
+          },
+          "student_accuracy": 0.73425,
+          "returned_accuracy": 0.7945,
+          "student_accuracy_by_class": {
+            "ABBR": 0.5806451612903226,
+            "DESC": 0.752,
+            "ENTY": 0.5392156862745098,
+            "HUM": 0.8130630630630631,
+            "LOC": 0.7766666666666666,
+            "NUM": 0.852359208523592
+          },
+          "bypass_errors": 660,
+          "warmup_queries": 200,
+          "stream_queries": 800,
+          "deployment_cost_usd": 0.04385235126246332,
+          "physical_teacher_api_usd_this_replay": 0.0
+        },
+        {
+          "seed": 41,
+          "manifest_sha256": "7beae4e233b2d61ad0ba5b3f1e93ed190744330db0504a83d886f2e7a2b97d2d",
+          "metrics_sha256": "0d8024e73e95c48973bfbcd5b4ccbc00f0a9d721fda61415815225a26a340a0f",
+          "dataset_sha256": {
+            "warmup.jsonl": "b1a6b02108e98e1be6c9035a5404a3b410f62a698fbe4ae682a14eefa7cf9cb3",
+            "stream.jsonl": "078a1bc5ed5595470998a38a85f67330b3113e0a84ab9e85a282e3e3589b603e",
+            "scorer/truth.jsonl": "c54899910ad7b3bac8d05a219ae0812da8b01323c2ee992f064fb89a060da26f"
+          },
+          "teacher_ledger_sha256": "d888dc8a9d9b47ac935f82c334ccd16f8bb17aa58e18bad6769cdfff7d1eead5",
+          "teacher_mode": "deepseek-replay",
+          "class_weight": "balanced",
+          "config": {
+            "run_id": "confidence-s41-a0",
+            "seed": 41,
+            "warmup_size": 200,
+            "batch_size": 200,
+            "query_budget": 40,
+            "audit_count": 0
+          },
+          "student_accuracy": 0.7455,
+          "returned_accuracy": 0.805,
+          "student_accuracy_by_class": {
+            "ABBR": 0.5967741935483871,
+            "DESC": 0.7565714285714286,
+            "ENTY": 0.5631808278867102,
+            "HUM": 0.8198198198198198,
+            "LOC": 0.7833333333333333,
+            "NUM": 0.8645357686453576
+          },
+          "bypass_errors": 618,
+          "warmup_queries": 200,
+          "stream_queries": 800,
+          "deployment_cost_usd": 0.043840104746597754,
+          "physical_teacher_api_usd_this_replay": 0.0
+        }
+      ],
+      "mean": {
+        "student_accuracy": 0.7421666666666666,
+        "returned_accuracy": 0.7999166666666667,
+        "bypass_errors": 640.6666666666666,
+        "deployment_cost_usd": 0.04383830736763402,
+        "student_accuracy_by_class": {
+          "ABBR": 0.6236559139784946,
+          "DESC": 0.7504761904761905,
+          "ENTY": 0.541757443718228,
+          "HUM": 0.8209459459459459,
+          "LOC": 0.7977777777777778,
+          "NUM": 0.8650431253170979
+        }
+      }
+    },
+    "60": {
+      "per_seed": [
+        {
+          "seed": 7,
+          "manifest_sha256": "2734beac7f9a2f6db6f9821a17919cc5a75ba4df9e70aa2fb4f578106d4ce73f",
+          "metrics_sha256": "ae75d77200f9bf23ee0e600bb21f67298d27bb2d7d592ddb51c3d2c027268b0b",
+          "dataset_sha256": {
+            "warmup.jsonl": "b1a6b02108e98e1be6c9035a5404a3b410f62a698fbe4ae682a14eefa7cf9cb3",
+            "stream.jsonl": "5304731c0b458de043fa20ecfbef22d0d85c11f144c819245180609c58c0cc30",
+            "scorer/truth.jsonl": "d9d2ed5abcf6aaef765591a153b3592bdc46e44b6db638c04699a1d204ebb04d"
+          },
+          "teacher_ledger_sha256": "d888dc8a9d9b47ac935f82c334ccd16f8bb17aa58e18bad6769cdfff7d1eead5",
+          "teacher_mode": "deepseek-replay",
+          "class_weight": "balanced",
+          "config": {
+            "run_id": "confidence-s7-a0",
+            "seed": 7,
+            "warmup_size": 200,
+            "batch_size": 200,
+            "query_budget": 60,
+            "audit_count": 0
+          },
+          "student_accuracy": 0.74425,
+          "returned_accuracy": 0.82175,
+          "student_accuracy_by_class": {
+            "ABBR": 0.7096774193548387,
+            "DESC": 0.7382857142857143,
+            "ENTY": 0.5294117647058824,
+            "HUM": 0.8243243243243243,
+            "LOC": 0.8116666666666666,
+            "NUM": 0.8858447488584474
+          },
+          "bypass_errors": 486,
+          "warmup_queries": 200,
+          "stream_queries": 1200,
+          "deployment_cost_usd": 0.06128416163978949,
+          "physical_teacher_api_usd_this_replay": 0.0
+        },
+        {
+          "seed": 19,
+          "manifest_sha256": "7c21f9d1d75296d380d3021946adc55231473c5669b2787691dec5b1662ecfad",
+          "metrics_sha256": "6da3b5a66e46d977c066160923bc892627d739c99db864b13b43080c77409587",
+          "dataset_sha256": {
+            "warmup.jsonl": "b1a6b02108e98e1be6c9035a5404a3b410f62a698fbe4ae682a14eefa7cf9cb3",
+            "stream.jsonl": "bc460b82d9843be76d24b608c48973dd3dd8c4ea564d6e09fe35fb8708628258",
+            "scorer/truth.jsonl": "5edc37d710d800714fca3296963f7ec694eed8b9cd2e61dd5ba2d0048c901812"
+          },
+          "teacher_ledger_sha256": "d888dc8a9d9b47ac935f82c334ccd16f8bb17aa58e18bad6769cdfff7d1eead5",
+          "teacher_mode": "deepseek-replay",
+          "class_weight": "balanced",
+          "config": {
+            "run_id": "confidence-s19-a0",
+            "seed": 19,
+            "warmup_size": 200,
+            "batch_size": 200,
+            "query_budget": 60,
+            "audit_count": 0
+          },
+          "student_accuracy": 0.75,
+          "returned_accuracy": 0.825,
+          "student_accuracy_by_class": {
+            "ABBR": 0.6612903225806451,
+            "DESC": 0.7611428571428571,
+            "ENTY": 0.5588235294117647,
+            "HUM": 0.8164414414414415,
+            "LOC": 0.7933333333333333,
+            "NUM": 0.8812785388127854
+          },
+          "bypass_errors": 458,
+          "warmup_queries": 200,
+          "stream_queries": 1200,
+          "deployment_cost_usd": 0.0612826867679366,
+          "physical_teacher_api_usd_this_replay": 0.0
+        },
+        {
+          "seed": 41,
+          "manifest_sha256": "eef6a2adc843d76556c80b194e3f3131072c24c7ca26cf709ce23a0107d4d156",
+          "metrics_sha256": "866064e91e6f2f0adea598fb5cfc8dcc17d97d26a21cf6c5fe5d4c3d57af4697",
+          "dataset_sha256": {
+            "warmup.jsonl": "b1a6b02108e98e1be6c9035a5404a3b410f62a698fbe4ae682a14eefa7cf9cb3",
+            "stream.jsonl": "078a1bc5ed5595470998a38a85f67330b3113e0a84ab9e85a282e3e3589b603e",
+            "scorer/truth.jsonl": "c54899910ad7b3bac8d05a219ae0812da8b01323c2ee992f064fb89a060da26f"
+          },
+          "teacher_ledger_sha256": "d888dc8a9d9b47ac935f82c334ccd16f8bb17aa58e18bad6769cdfff7d1eead5",
+          "teacher_mode": "deepseek-replay",
+          "class_weight": "balanced",
+          "config": {
+            "run_id": "confidence-s41-a0",
+            "seed": 41,
+            "warmup_size": 200,
+            "batch_size": 200,
+            "query_budget": 60,
+            "audit_count": 0
+          },
+          "student_accuracy": 0.75225,
+          "returned_accuracy": 0.829,
+          "student_accuracy_by_class": {
+            "ABBR": 0.6774193548387096,
+            "DESC": 0.752,
+            "ENTY": 0.5599128540305011,
+            "HUM": 0.8096846846846847,
+            "LOC": 0.8116666666666666,
+            "NUM": 0.8964992389649924
+          },
+          "bypass_errors": 446,
+          "warmup_queries": 200,
+          "stream_queries": 1200,
+          "deployment_cost_usd": 0.06128382311507636,
+          "physical_teacher_api_usd_this_replay": 0.0
+        }
+      ],
+      "mean": {
+        "student_accuracy": 0.7488333333333334,
+        "returned_accuracy": 0.8252499999999999,
+        "bypass_errors": 463.3333333333333,
+        "deployment_cost_usd": 0.061283557174267485,
+        "student_accuracy_by_class": {
+          "ABBR": 0.6827956989247311,
+          "DESC": 0.7504761904761905,
+          "ENTY": 0.5493827160493827,
+          "HUM": 0.8168168168168168,
+          "LOC": 0.8055555555555556,
+          "NUM": 0.8878741755454084
+        }
+      }
+    },
+    "80": {
+      "per_seed": [
+        {
+          "seed": 7,
+          "manifest_sha256": "30056e57229897a3b8880f9d33cff09146efb0004022ea2367afcedebd4dedc0",
+          "metrics_sha256": "4d64fb2169d55429f4938100ef0f59ee361ca29b5d6a6d0c384d233fbfc35eb6",
+          "dataset_sha256": {
+            "warmup.jsonl": "b1a6b02108e98e1be6c9035a5404a3b410f62a698fbe4ae682a14eefa7cf9cb3",
+            "stream.jsonl": "5304731c0b458de043fa20ecfbef22d0d85c11f144c819245180609c58c0cc30",
+            "scorer/truth.jsonl": "d9d2ed5abcf6aaef765591a153b3592bdc46e44b6db638c04699a1d204ebb04d"
+          },
+          "teacher_ledger_sha256": "d888dc8a9d9b47ac935f82c334ccd16f8bb17aa58e18bad6769cdfff7d1eead5",
+          "teacher_mode": "deepseek-replay",
+          "class_weight": "balanced",
+          "config": {
+            "run_id": "confidence-s7-a0",
+            "seed": 7,
+            "warmup_size": 200,
+            "batch_size": 200,
+            "query_budget": 80,
+            "audit_count": 0
+          },
+          "student_accuracy": 0.752,
+          "returned_accuracy": 0.84375,
+          "student_accuracy_by_class": {
+            "ABBR": 0.7580645161290323,
+            "DESC": 0.7348571428571429,
+            "ENTY": 0.5424836601307189,
+            "HUM": 0.8288288288288288,
+            "LOC": 0.8183333333333334,
+            "NUM": 0.9025875190258752
+          },
+          "bypass_errors": 331,
+          "warmup_queries": 200,
+          "stream_queries": 1600,
+          "deployment_cost_usd": 0.07874140550553295,
+          "physical_teacher_api_usd_this_replay": 0.0
+        },
+        {
+          "seed": 19,
+          "manifest_sha256": "78cef79074b57fb5e1128388583da56f61faa285a070a3b969a96af68f2d41fc",
+          "metrics_sha256": "1c25d45a050fdcf50e3ef95050045887fbd2c0bf1b4d9dfd208fb9f1600fb81f",
+          "dataset_sha256": {
+            "warmup.jsonl": "b1a6b02108e98e1be6c9035a5404a3b410f62a698fbe4ae682a14eefa7cf9cb3",
+            "stream.jsonl": "bc460b82d9843be76d24b608c48973dd3dd8c4ea564d6e09fe35fb8708628258",
+            "scorer/truth.jsonl": "5edc37d710d800714fca3296963f7ec694eed8b9cd2e61dd5ba2d0048c901812"
+          },
+          "teacher_ledger_sha256": "d888dc8a9d9b47ac935f82c334ccd16f8bb17aa58e18bad6769cdfff7d1eead5",
+          "teacher_mode": "deepseek-replay",
+          "class_weight": "balanced",
+          "config": {
+            "run_id": "confidence-s19-a0",
+            "seed": 19,
+            "warmup_size": 200,
+            "batch_size": 200,
+            "query_budget": 80,
+            "audit_count": 0
+          },
+          "student_accuracy": 0.75425,
+          "returned_accuracy": 0.84,
+          "student_accuracy_by_class": {
+            "ABBR": 0.6612903225806451,
+            "DESC": 0.7691428571428571,
+            "ENTY": 0.5588235294117647,
+            "HUM": 0.8186936936936937,
+            "LOC": 0.805,
+            "NUM": 0.882800608828006
+          },
+          "bypass_errors": 330,
+          "warmup_queries": 200,
+          "stream_queries": 1600,
+          "deployment_cost_usd": 0.07868747051369701,
+          "physical_teacher_api_usd_this_replay": 0.0
+        },
+        {
+          "seed": 41,
+          "manifest_sha256": "0506b46482f8754b6467df27cb376d89d6b02b2ce95aadeadb4cae64413309b9",
+          "metrics_sha256": "27943f9784d4eb4beff579b7a952925f70b6c089438eab69bcdd7582e2f346fc",
+          "dataset_sha256": {
+            "warmup.jsonl": "b1a6b02108e98e1be6c9035a5404a3b410f62a698fbe4ae682a14eefa7cf9cb3",
+            "stream.jsonl": "078a1bc5ed5595470998a38a85f67330b3113e0a84ab9e85a282e3e3589b603e",
+            "scorer/truth.jsonl": "c54899910ad7b3bac8d05a219ae0812da8b01323c2ee992f064fb89a060da26f"
+          },
+          "teacher_ledger_sha256": "d888dc8a9d9b47ac935f82c334ccd16f8bb17aa58e18bad6769cdfff7d1eead5",
+          "teacher_mode": "deepseek-replay",
+          "class_weight": "balanced",
+          "config": {
+            "run_id": "confidence-s41-a0",
+            "seed": 41,
+            "warmup_size": 200,
+            "batch_size": 200,
+            "query_budget": 80,
+            "audit_count": 0
+          },
+          "student_accuracy": 0.76125,
+          "returned_accuracy": 0.8475,
+          "student_accuracy_by_class": {
+            "ABBR": 0.6774193548387096,
+            "DESC": 0.7634285714285715,
+            "ENTY": 0.5599128540305011,
+            "HUM": 0.8277027027027027,
+            "LOC": 0.83,
+            "NUM": 0.8949771689497716
+          },
+          "bypass_errors": 305,
+          "warmup_queries": 200,
+          "stream_queries": 1600,
+          "deployment_cost_usd": 0.0787226854809862,
+          "physical_teacher_api_usd_this_replay": 0.0
+        }
+      ],
+      "mean": {
+        "student_accuracy": 0.7558333333333334,
+        "returned_accuracy": 0.84375,
+        "bypass_errors": 322,
+        "deployment_cost_usd": 0.07871718716673871,
+        "student_accuracy_by_class": {
+          "ABBR": 0.6989247311827956,
+          "DESC": 0.7558095238095238,
+          "ENTY": 0.5537400145243282,
+          "HUM": 0.825075075075075,
+          "LOC": 0.8177777777777778,
+          "NUM": 0.893455098934551
+        }
+      }
+    }
+  },
+  "automatic_budget40": {
+    "per_seed": [
+      {
+        "seed": 7,
+        "manifest_sha256": "1923105545885f29da7165b90edfa60994c36fe107ad125e70117d935eedd9e9",
+        "metrics_sha256": "83345742b48d74fc845f120de7b2f33fcc2f4b91b523baf20869d0554e02e103",
+        "dataset_sha256": {
+          "warmup.jsonl": "b1a6b02108e98e1be6c9035a5404a3b410f62a698fbe4ae682a14eefa7cf9cb3",
+          "stream.jsonl": "5304731c0b458de043fa20ecfbef22d0d85c11f144c819245180609c58c0cc30",
+          "scorer/truth.jsonl": "d9d2ed5abcf6aaef765591a153b3592bdc46e44b6db638c04699a1d204ebb04d"
+        },
+        "teacher_ledger_sha256": "d888dc8a9d9b47ac935f82c334ccd16f8bb17aa58e18bad6769cdfff7d1eead5",
+        "teacher_mode": "deepseek-replay",
+        "class_weight": "auto",
+        "config": {
+          "run_id": "confidence-s7-a0",
+          "seed": 7,
+          "warmup_size": 200,
+          "batch_size": 200,
+          "query_budget": 40,
+          "audit_count": 0
+        },
+        "student_accuracy": 0.738,
+        "returned_accuracy": 0.795,
+        "student_accuracy_by_class": {
+          "ABBR": 0.41935483870967744,
+          "DESC": 0.7908571428571428,
+          "ENTY": 0.5555555555555556,
+          "HUM": 0.8029279279279279,
+          "LOC": 0.755,
+          "NUM": 0.8493150684931506
+        },
+        "bypass_errors": 670,
+        "warmup_queries": 200,
+        "stream_queries": 800,
+        "deployment_cost_usd": 0.043863090865829304,
+        "physical_teacher_api_usd_this_replay": 0.0,
+        "validation_teacher_calls": 72,
+        "validation_teacher_cost_usd": 0.003109199999999999,
+        "deployment_cost_including_validation_usd": 0.046972290865829304,
+        "selection_trace_sha256": "c98000960df1788d46158d2071c1c79db46e80d222476f565d66571ffe0e1140",
+        "selection_counts": {
+          "plain": 6,
+          "balanced": 15
+        }
+      },
+      {
+        "seed": 19,
+        "manifest_sha256": "081e07952282677a7e71f7d0071650fba0b96957b0af57db74dbcb648815aa75",
+        "metrics_sha256": "9525a84a27ad5f2554ac6cd0795456337c8beaca23e7284c644c79330d8833d9",
+        "dataset_sha256": {
+          "warmup.jsonl": "b1a6b02108e98e1be6c9035a5404a3b410f62a698fbe4ae682a14eefa7cf9cb3",
+          "stream.jsonl": "bc460b82d9843be76d24b608c48973dd3dd8c4ea564d6e09fe35fb8708628258",
+          "scorer/truth.jsonl": "5edc37d710d800714fca3296963f7ec694eed8b9cd2e61dd5ba2d0048c901812"
+        },
+        "teacher_ledger_sha256": "d888dc8a9d9b47ac935f82c334ccd16f8bb17aa58e18bad6769cdfff7d1eead5",
+        "teacher_mode": "deepseek-replay",
+        "class_weight": "auto",
+        "config": {
+          "run_id": "confidence-s19-a0",
+          "seed": 19,
+          "warmup_size": 200,
+          "batch_size": 200,
+          "query_budget": 40,
+          "audit_count": 0
+        },
+        "student_accuracy": 0.73425,
+        "returned_accuracy": 0.796,
+        "student_accuracy_by_class": {
+          "ABBR": 0.5161290322580645,
+          "DESC": 0.7805714285714286,
+          "ENTY": 0.5620915032679739,
+          "HUM": 0.7972972972972973,
+          "LOC": 0.7366666666666667,
+          "NUM": 0.8462709284627092
+        },
+        "bypass_errors": 664,
+        "warmup_queries": 200,
+        "stream_queries": 800,
+        "deployment_cost_usd": 0.04390040659377166,
+        "physical_teacher_api_usd_this_replay": 0.0,
+        "validation_teacher_calls": 72,
+        "validation_teacher_cost_usd": 0.003109199999999999,
+        "deployment_cost_including_validation_usd": 0.04700960659377166,
+        "selection_trace_sha256": "64a18f9a59e9cca0dfe2cafaf635e7d2c9fabdb429f70b7803e50d21fef33fc3",
+        "selection_counts": {
+          "plain": 4,
+          "balanced": 17
+        }
+      },
+      {
+        "seed": 41,
+        "manifest_sha256": "50405494a3cf3be4338d038f0c0649cf5f35fd66b87fb929c74f627715af41e1",
+        "metrics_sha256": "42ad0470aa58e4b8680a953e34f88582299822716c27908092026f5be98ca6f3",
+        "dataset_sha256": {
+          "warmup.jsonl": "b1a6b02108e98e1be6c9035a5404a3b410f62a698fbe4ae682a14eefa7cf9cb3",
+          "stream.jsonl": "078a1bc5ed5595470998a38a85f67330b3113e0a84ab9e85a282e3e3589b603e",
+          "scorer/truth.jsonl": "c54899910ad7b3bac8d05a219ae0812da8b01323c2ee992f064fb89a060da26f"
+        },
+        "teacher_ledger_sha256": "d888dc8a9d9b47ac935f82c334ccd16f8bb17aa58e18bad6769cdfff7d1eead5",
+        "teacher_mode": "deepseek-replay",
+        "class_weight": "auto",
+        "config": {
+          "run_id": "confidence-s41-a0",
+          "seed": 41,
+          "warmup_size": 200,
+          "batch_size": 200,
+          "query_budget": 40,
+          "audit_count": 0
+        },
+        "student_accuracy": 0.7455,
+        "returned_accuracy": 0.805,
+        "student_accuracy_by_class": {
+          "ABBR": 0.5967741935483871,
+          "DESC": 0.7565714285714286,
+          "ENTY": 0.5631808278867102,
+          "HUM": 0.8198198198198198,
+          "LOC": 0.7833333333333333,
+          "NUM": 0.8645357686453576
+        },
+        "bypass_errors": 618,
+        "warmup_queries": 200,
+        "stream_queries": 800,
+        "deployment_cost_usd": 0.043922850223484924,
+        "physical_teacher_api_usd_this_replay": 0.0,
+        "validation_teacher_calls": 72,
+        "validation_teacher_cost_usd": 0.003109199999999999,
+        "deployment_cost_including_validation_usd": 0.047032050223484924,
+        "selection_trace_sha256": "681e40020ca301ab883e440627010a5e900a1e7c2c55089c25b73227af296f8b",
+        "selection_counts": {
+          "plain": 0,
+          "balanced": 21
+        }
+      }
+    ],
+    "mean": {
+      "student_accuracy": 0.73925,
+      "returned_accuracy": 0.7986666666666667,
+      "bypass_errors": 650.6666666666666,
+      "deployment_cost_usd": 0.043895449227695296,
+      "deployment_cost_including_validation_usd": 0.047004649227695296,
+      "validation_teacher_cost_usd": 0.003109199999999999
+    }
+  },
+  "automatic_bge_budget40": {
+    "per_seed": [
+      {
+        "seed": 7,
+        "manifest_sha256": "1f544bb93d8af2cb3ae60a10cf3aaf83b32d7b9187aa92a0934699bc8694a5a4",
+        "metrics_sha256": "1051af920f7e757d9fa1cbc253e71c577a526e444020538db3535c706031b588",
+        "dataset_sha256": {
+          "warmup.jsonl": "b1a6b02108e98e1be6c9035a5404a3b410f62a698fbe4ae682a14eefa7cf9cb3",
+          "stream.jsonl": "5304731c0b458de043fa20ecfbef22d0d85c11f144c819245180609c58c0cc30",
+          "scorer/truth.jsonl": "d9d2ed5abcf6aaef765591a153b3592bdc46e44b6db638c04699a1d204ebb04d"
+        },
+        "teacher_ledger_sha256": "d888dc8a9d9b47ac935f82c334ccd16f8bb17aa58e18bad6769cdfff7d1eead5",
+        "teacher_mode": "deepseek-replay",
+        "class_weight": "auto",
+        "config": {
+          "run_id": "confidence-s7-a0",
+          "seed": 7,
+          "warmup_size": 200,
+          "batch_size": 200,
+          "query_budget": 40,
+          "audit_count": 0
+        },
+        "student_accuracy": 0.76375,
+        "returned_accuracy": 0.8185,
+        "student_accuracy_by_class": {
+          "ABBR": 0.06451612903225806,
+          "DESC": 0.8342857142857143,
+          "ENTY": 0.6623093681917211,
+          "HUM": 0.8040540540540541,
+          "LOC": 0.715,
+          "NUM": 0.867579908675799
+        },
+        "bypass_errors": 559,
+        "warmup_queries": 200,
+        "stream_queries": 800,
+        "deployment_cost_usd": 0.044157669686661995,
+        "physical_teacher_api_usd_this_replay": 0.0,
+        "validation_teacher_calls": 72,
+        "validation_teacher_cost_usd": 0.003109199999999999,
+        "deployment_cost_including_validation_usd": 0.047266869686661994,
+        "selection_trace_sha256": "5b5b7a27236295aa20cc970a7536027556ddd5535b3bf77d813b853a35b7fc58",
+        "selection_counts": {
+          "plain": 0,
+          "balanced": 0,
+          "bge": 21
+        }
+      },
+      {
+        "seed": 19,
+        "manifest_sha256": "0a0ce5467676e830b822caeedbf944f7e30c922affff4a93a9fc66e53ce26288",
+        "metrics_sha256": "e0cbc9236ce1398d1c65d9bf07934ef5f7bf4d5275967a927c1744382b5f5214",
+        "dataset_sha256": {
+          "warmup.jsonl": "b1a6b02108e98e1be6c9035a5404a3b410f62a698fbe4ae682a14eefa7cf9cb3",
+          "stream.jsonl": "bc460b82d9843be76d24b608c48973dd3dd8c4ea564d6e09fe35fb8708628258",
+          "scorer/truth.jsonl": "5edc37d710d800714fca3296963f7ec694eed8b9cd2e61dd5ba2d0048c901812"
+        },
+        "teacher_ledger_sha256": "d888dc8a9d9b47ac935f82c334ccd16f8bb17aa58e18bad6769cdfff7d1eead5",
+        "teacher_mode": "deepseek-replay",
+        "class_weight": "auto",
+        "config": {
+          "run_id": "confidence-s19-a0",
+          "seed": 19,
+          "warmup_size": 200,
+          "batch_size": 200,
+          "query_budget": 40,
+          "audit_count": 0
+        },
+        "student_accuracy": 0.756,
+        "returned_accuracy": 0.81475,
+        "student_accuracy_by_class": {
+          "ABBR": 0.0967741935483871,
+          "DESC": 0.848,
+          "ENTY": 0.6535947712418301,
+          "HUM": 0.7736486486486487,
+          "LOC": 0.725,
+          "NUM": 0.8432267884322678
+        },
+        "bypass_errors": 594,
+        "warmup_queries": 200,
+        "stream_queries": 800,
+        "deployment_cost_usd": 0.04416626738033505,
+        "physical_teacher_api_usd_this_replay": 0.0,
+        "validation_teacher_calls": 72,
+        "validation_teacher_cost_usd": 0.003109199999999999,
+        "deployment_cost_including_validation_usd": 0.04727546738033505,
+        "selection_trace_sha256": "a42b354eeb798a4b85590429e4f18d342966f962921492d01fb41c322d51bd17",
+        "selection_counts": {
+          "plain": 0,
+          "balanced": 0,
+          "bge": 21
+        }
+      },
+      {
+        "seed": 41,
+        "manifest_sha256": "37d3bcb1809fdb11ea66efe672c87024cf198dbfd2dbcc31f9b41f2c46a2627e",
+        "metrics_sha256": "12eba4a0a5f1e59d815ac52b58f63ff73f7542a7aaa05b0ae5beaa5ad6db59bd",
+        "dataset_sha256": {
+          "warmup.jsonl": "b1a6b02108e98e1be6c9035a5404a3b410f62a698fbe4ae682a14eefa7cf9cb3",
+          "stream.jsonl": "078a1bc5ed5595470998a38a85f67330b3113e0a84ab9e85a282e3e3589b603e",
+          "scorer/truth.jsonl": "c54899910ad7b3bac8d05a219ae0812da8b01323c2ee992f064fb89a060da26f"
+        },
+        "teacher_ledger_sha256": "d888dc8a9d9b47ac935f82c334ccd16f8bb17aa58e18bad6769cdfff7d1eead5",
+        "teacher_mode": "deepseek-replay",
+        "class_weight": "auto",
+        "config": {
+          "run_id": "confidence-s41-a0",
+          "seed": 41,
+          "warmup_size": 200,
+          "batch_size": 200,
+          "query_budget": 40,
+          "audit_count": 0
+        },
+        "student_accuracy": 0.753,
+        "returned_accuracy": 0.81225,
+        "student_accuracy_by_class": {
+          "ABBR": 0.08064516129032258,
+          "DESC": 0.8114285714285714,
+          "ENTY": 0.664488017429194,
+          "HUM": 0.7905405405405406,
+          "LOC": 0.7083333333333334,
+          "NUM": 0.852359208523592
+        },
+        "bypass_errors": 601,
+        "warmup_queries": 200,
+        "stream_queries": 800,
+        "deployment_cost_usd": 0.04412212255992621,
+        "physical_teacher_api_usd_this_replay": 0.0,
+        "validation_teacher_calls": 72,
+        "validation_teacher_cost_usd": 0.003109199999999999,
+        "deployment_cost_including_validation_usd": 0.04723132255992621,
+        "selection_trace_sha256": "3cf32c011cd3c1697040d465a12312927a3a5b24b0d8368a74a89aa1de292fa8",
+        "selection_counts": {
+          "plain": 1,
+          "balanced": 0,
+          "bge": 20
+        }
+      }
+    ],
+    "mean": {
+      "student_accuracy": 0.7575833333333334,
+      "returned_accuracy": 0.8151666666666667,
+      "bypass_errors": 584.6666666666666,
+      "deployment_cost_usd": 0.044148686542307754,
+      "deployment_cost_including_validation_usd": 0.04725788654230775
+    }
+  },
+  "note": "Scorer truth is used only by the existing post-run evaluator. These variants were explored after the frozen B campaign and must not be reported as preregistered results."
+}
