@@ -81,6 +81,8 @@ def read_inputs(path):
 
 
 def prepare(raw, output, profile="full", order_seed=7):
+    if profile not in {"full", "pilot"}:
+        raise ValueError("profile must be full or pilot")
     parts = partition(load_rows(raw), {"development": 200, "calibration": 100,
                                       "warmup": 200, "stream": 4000}, SPLIT_SEED)
     if profile == "pilot":

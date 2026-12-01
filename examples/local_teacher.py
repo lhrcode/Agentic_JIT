@@ -1,4 +1,4 @@
-"""Label a development pilot with local Qwen. Both inputs and the prompt are label-blind."""
+"""Label a TREC request file with frozen local Qwen for API-free experiments."""
 
 import argparse
 import hashlib

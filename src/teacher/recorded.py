@@ -1,5 +1,6 @@
 """Release requested answers from a recorded local teacher or a synthetic fixture."""
 import hashlib
+import math
 from src.contracts import TeacherResult
 
 
@@ -8,8 +9,19 @@ class RecordedTeacher:
         self._records = {}
         self.released_ids = set()
         for row in records:
-            if "teacher_label" not in row or row["id"] in self._records:
-                raise ValueError("teacher annotations require a unique ID and teacher_label")
+            if not isinstance(row.get("id"), str) or not row["id"] or row["id"] in self._records:
+                raise ValueError("teacher annotations require a unique string ID")
+            if not isinstance(row.get("teacher_label"), str) or not row["teacher_label"] or row.get("status", "ok") != "ok":
+                raise ValueError("teacher records require a released teacher_label and successful status")
+            if not any(isinstance(row.get(key), str) and row[key] for key in ("text", "text_sha256")):
+                raise ValueError("teacher records must bind the ID to text or its SHA-256 digest")
+            if any(type(row.get(key, 0)) is not int or row.get(key, 0) < 0
+                   for key in ("input_tokens", "output_tokens")):
+                raise ValueError("teacher token counts must be nonnegative integers")
+            for key in ("cost", "latency_ms"):
+                value = row.get(key, 0.0)
+                if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
+                    raise ValueError("teacher cost and latency must be finite and nonnegative")
             self._records[row["id"]] = dict(row)
 
     def query(self, examples):

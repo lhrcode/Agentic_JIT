@@ -2,11 +2,12 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from examples.make_fixture import make_fixture
 from src.contracts import Example
 from src.teacher.recorded import RecordedTeacher
-from src.data.trec import Row, load_rows, partition, read_inputs
+from src.data.trec import Row, load_rows, partition, prepare, read_inputs
 
 
 class DatasetTests(unittest.TestCase):
@@ -27,6 +28,23 @@ class DatasetTests(unittest.TestCase):
                 load_rows(path)
             self.assertEqual(path.read_bytes(), b"changed")
 
+    def test_order_seed_changes_only_stream_order_and_pilot_is_held_out(self):
+        rows = [Row(Example(str(i), f"question {i}"), "NUM") for i in range(4500)]
+        with tempfile.TemporaryDirectory() as tmp, patch("src.data.trec.load_rows", return_value=rows):
+            root = Path(tmp)
+            for folder, profile, seed in [("first", "full", 7), ("second", "full", 19), ("dev", "pilot", 7)]:
+                prepare(root / "unused", root / folder, profile, seed)
+            def inputs(path):
+                return read_inputs(root / path)
+            self.assertEqual(inputs("first/warmup.jsonl"), inputs("second/warmup.jsonl"))
+            first, second = inputs("first/stream.jsonl"), inputs("second/stream.jsonl")
+            self.assertNotEqual(first, second)
+            self.assertEqual(set(first), set(second))
+            pilot = set(inputs("dev/inputs.jsonl"))
+            self.assertTrue(pilot <= set(inputs("first/development.jsonl")))
+            self.assertTrue(pilot.isdisjoint(inputs("first/inputs.jsonl")))
+            self.assertTrue(pilot.isdisjoint(inputs("first/calibration.jsonl")))
+
     def test_fixture_preserves_teacher_gold_disagreement_and_checks_text(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -39,3 +57,11 @@ class DatasetTests(unittest.TestCase):
             self.assertNotEqual(answer.teacher_label, gold[example.id])
             with self.assertRaisesRegex(ValueError, "invalid annotation"):
                 teacher.query([Example(example.id, "changed")])
+
+    def test_recorded_labels_require_text_binding_and_valid_token_counts(self):
+        row = {"id": "a", "teacher_label": "LOC"}
+        with self.assertRaisesRegex(ValueError, "bind"):
+            RecordedTeacher([row])
+        for invalid in [{"cost": float("nan")}, {"latency_ms": float("inf")}, {"output_tokens": 1.5}]:
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                RecordedTeacher([{**row, "text": "Where?", **invalid}])
