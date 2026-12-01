@@ -1,0 +1,14 @@
+[
+  ["toy-01", "Who founded the city?", "HUM", "HUM"],
+  ["toy-02", "Where is the bridge located?", "LOC", "LOC"],
+  ["toy-03", "How many floors are there?", "NUM", "NUM"],
+  ["toy-04", "What does ATM stand for?", "ABBR", "ABBR"],
+  ["toy-05", "Who discovered the island?", "HUM", "HUM"],
+  ["toy-06", "How tall is the bridge?", "NUM", "NUM"],
+  ["toy-07", "Which city hosts the event?", "LOC", "LOC"],
+  ["toy-08", "What does LED stand for?", "ABBR", "ABBR"],
+  ["toy-09", "What tool is used to measure angles?", "ENTY", "ENTY"],
+  ["toy-10", "Why do the leaves change color?", "DESC", "DESC"],
+  ["toy-11", "What is the name of the river?", "ENTY", "LOC"],
+  ["toy-12", "Who wrote the poem?", "HUM", "HUM"]
+]
