@@ -83,6 +83,11 @@ The [Gemma 3 270M LoRA pilot](report/GEMMA3_LORA_PILOT_ZH.md) adds a
 three-seed, once-compiled student comparison at 200 and 1,000 teacher labels.
 Its fixed 40/200 fallback reaches 83.875% and 85.792% final stream accuracy,
 respectively; training and MPS inference are not yet included in comparable
-deployment dollars. See [B's handoff](docs/B_HANDOFF_ZH.md) for ownership,
+deployment dollars. The separate [online Gemma LoRA experiment](report/GEMMA_ONLINE_ZH.md)
+continues training after each of 20 batches on cumulative teacher labels. At the
+same 40/200 budget, its three-order mean final accuracy is 86.375% with 80%
+student coverage. The repository includes its experiment code, config, compact
+summary and figures; replay ledgers, per-request logs and model adapters remain
+in the separately shared local replay bundle. See [B's handoff](docs/B_HANDOFF_ZH.md) for ownership,
 reproduction, and review, and [future work](report/FUTURE_WORK_ZH.md) for the
 remaining validation and integration experiments.

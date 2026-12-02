@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "scope": "exploratory Gemma 3 270M LoRA causal online JIT; frozen DeepSeek replay",
+  "model_id": "google/gemma-3-270m-it",
+  "model_revision": "ac82b4e820549b854eebf28ce6dedaf9fdfa17b3",
+  "order_seeds": [7, 19, 41],
+  "warmup_size": 200,
+  "warmup_epochs": 5,
+  "stream_size": 4000,
+  "batch_size": 200,
+  "query_budget": 40,
+  "online_epochs_per_batch": 1,
+  "train_on": "all cumulative teacher-revealed labels",
+  "train_batch_size": 8,
+  "predict_batch_size": 16,
+  "max_length": 64,
+  "policies": ["confidence", "audit4", "audit10", "random"],
+  "training_label_source": "frozen DeepSeek teacher ledger; only queried IDs revealed",
+  "scorer": "TREC truth joined after each replay is complete"
+}
