@@ -9,11 +9,19 @@ import unittest
 import numpy as np
 
 from src.contracts import Example
-from src.student import CachedEncoder, FrozenLogisticStudent, HashingEncoder, MiniLMEncoder, MINILM_REVISION
+from src.student import (BGEEncoder, CachedEncoder, FrozenLogisticStudent, HashingEncoder,
+                         MiniLMEncoder, MINILM_REVISION)
 from src.student.usage import usage_record
 
 
 class EmbeddingTests(unittest.TestCase):
+    def test_bge_has_distinct_pinned_encoder_identity(self):
+        mini = MiniLMEncoder(local_files_only=True)
+        bge = BGEEncoder(local_files_only=True)
+        self.assertEqual(mini.dimension, bge.dimension)
+        self.assertNotEqual(mini.fingerprint, bge.fingerprint)
+        self.assertEqual(bge.pooling, "first-token-cls")
+
     def test_cached_subset_charges_full_setup_and_original_cold_io(self):
         class StartupEncoder(HashingEncoder):
             def __init__(self):

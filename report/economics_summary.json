@@ -1,0 +1,1377 @@
+{
+  "config": {
+    "schema_version": 1,
+    "reference": "always DeepSeek",
+    "highlight_methods": [
+      "threshold-0.8",
+      "confidence-a0"
+    ],
+    "error_loss_usd": [
+      0,
+      0.00025,
+      0.0005,
+      0.001,
+      0.002,
+      0.005
+    ],
+    "future_daily_requests": [
+      1000,
+      5000,
+      10000,
+      50000,
+      100000
+    ],
+    "future_horizon_days": 30,
+    "hardware_scenario": {
+      "purchase_usd": 1200,
+      "residual_usd": 200,
+      "useful_life_years": 3,
+      "service_share": 0.1,
+      "incremental_active_watts": 25,
+      "electricity_usd_per_kwh": 0.25
+    },
+    "scenario_note": "Illustrative reserved CPU hardware, not the measured machine price or electricity bill. Replaces the USD 0.10/hour CPU valuation; it must not be added to it. Teacher API rates and per-request behavior are extrapolated from the observed TREC stream."
+  },
+  "source_sha256": {
+    "threshold": "ff505a714885418da58008a49ba0c858766521771d31075d0cfbec39842a7ee7",
+    "budget": "f4efd4f0508ddedaa57b1609b6418999f1c324522b415ade714a6c1806828da5"
+  },
+  "methods": [
+    {
+      "name": "threshold-0.4",
+      "source": "threshold sweep",
+      "returned_accuracy": 0.8123333333333334,
+      "reference_accuracy": 0.86725,
+      "observed_deployment_usd": 0.05024370013191519,
+      "observed_reference_usd": 0.1817652,
+      "student_handled_fraction": 0.7650833333333333,
+      "reference_warmup_teacher_usd": 0.008648099999999999,
+      "reference_stream_teacher_usd_per_request": 4.3279274999999996e-05,
+      "warmup_teacher_usd": 0.008648099999999999,
+      "stream_teacher_usd_per_request": 1.0223e-05,
+      "warmup_student_cpu_seconds": 2.8553009864020473,
+      "stream_student_cpu_seconds_per_request": 0.005618575940636242
+    },
+    {
+      "name": "threshold-0.5",
+      "source": "threshold sweep",
+      "returned_accuracy": 0.8433333333333334,
+      "reference_accuracy": 0.86725,
+      "observed_deployment_usd": 0.07626222365452111,
+      "observed_reference_usd": 0.1817652,
+      "student_handled_fraction": 0.6154999999999999,
+      "reference_warmup_teacher_usd": 0.008648099999999999,
+      "reference_stream_teacher_usd_per_request": 4.3279274999999996e-05,
+      "warmup_teacher_usd": 0.008648099999999999,
+      "stream_teacher_usd_per_request": 1.6719825e-05,
+      "warmup_student_cpu_seconds": 2.853220931060302,
+      "stream_student_cpu_seconds_per_request": 0.005900107657924903
+    },
+    {
+      "name": "threshold-0.6",
+      "source": "threshold sweep",
+      "returned_accuracy": 0.8563333333333333,
+      "reference_accuracy": 0.86725,
+      "observed_deployment_usd": 0.09867316094814955,
+      "observed_reference_usd": 0.1817652,
+      "student_handled_fraction": 0.4865,
+      "reference_warmup_teacher_usd": 0.008648099999999999,
+      "reference_stream_teacher_usd_per_request": 4.3279274999999996e-05,
+      "warmup_teacher_usd": 0.008648099999999999,
+      "stream_teacher_usd_per_request": 2.2314149999999997e-05,
+      "warmup_student_cpu_seconds": 2.85724872276963,
+      "stream_student_cpu_seconds_per_request": 0.006201836352653692
+    },
+    {
+      "name": "threshold-0.7",
+      "source": "threshold sweep",
+      "returned_accuracy": 0.8610833333333333,
+      "reference_accuracy": 0.86725,
+      "observed_deployment_usd": 0.11987623850645239,
+      "observed_reference_usd": 0.1817652,
+      "student_handled_fraction": 0.36425,
+      "reference_warmup_teacher_usd": 0.008648099999999999,
+      "reference_stream_teacher_usd_per_request": 4.3279274999999996e-05,
+      "warmup_teacher_usd": 0.008648099999999999,
+      "stream_teacher_usd_per_request": 2.7612449999999997e-05,
+      "warmup_student_cpu_seconds": 2.8541830004348108,
+      "stream_student_cpu_seconds_per_request": 0.006291500807962915
+    },
+    {
+      "name": "threshold-0.8",
+      "source": "threshold sweep",
+      "returned_accuracy": 0.8649166666666667,
+      "reference_accuracy": 0.86725,
+      "observed_deployment_usd": 0.14134902188020815,
+      "observed_reference_usd": 0.1817652,
+      "student_handled_fraction": 0.24016666666666667,
+      "reference_warmup_teacher_usd": 0.008648099999999999,
+      "reference_stream_teacher_usd_per_request": 4.3279274999999996e-05,
+      "warmup_teacher_usd": 0.008648099999999999,
+      "stream_teacher_usd_per_request": 3.2974675e-05,
+      "warmup_student_cpu_seconds": 2.8533237917969623,
+      "stream_student_cpu_seconds_per_request": 0.006506665973924093
+    },
+    {
+      "name": "threshold-0.9",
+      "source": "threshold sweep",
+      "returned_accuracy": 0.8668333333333333,
+      "reference_accuracy": 0.86725,
+      "observed_deployment_usd": 0.16459117547768629,
+      "observed_reference_usd": 0.1817652,
+      "student_handled_fraction": 0.10525,
+      "reference_warmup_teacher_usd": 0.008648099999999999,
+      "reference_stream_teacher_usd_per_request": 4.3279274999999996e-05,
+      "warmup_teacher_usd": 0.008648099999999999,
+      "stream_teacher_usd_per_request": 3.8780475000000004e-05,
+      "warmup_student_cpu_seconds": 2.853430056090777,
+      "stream_student_cpu_seconds_per_request": 0.006677221785154053
+    },
+    {
+      "name": "threshold-0.95",
+      "source": "threshold sweep",
+      "returned_accuracy": 0.867,
+      "reference_accuracy": 0.86725,
+      "observed_deployment_usd": 0.1765068796637452,
+      "observed_reference_usd": 0.1817652,
+      "student_handled_fraction": 0.03575,
+      "reference_warmup_teacher_usd": 0.008648099999999999,
+      "reference_stream_teacher_usd_per_request": 4.3279274999999996e-05,
+      "warmup_teacher_usd": 0.008648099999999999,
+      "stream_teacher_usd_per_request": 4.1757799999999995e-05,
+      "warmup_student_cpu_seconds": 2.853237708758873,
+      "stream_student_cpu_seconds_per_request": 0.0067349075465172655
+    },
+    {
+      "name": "confidence-a0",
+      "source": "equal-budget campaign",
+      "returned_accuracy": 0.79075,
+      "reference_accuracy": 0.86725,
+      "observed_deployment_usd": 0.04374977026096159,
+      "observed_reference_usd": 0.1817652,
+      "student_handled_fraction": 0.8,
+      "reference_warmup_teacher_usd": 0.008648099999999999,
+      "reference_stream_teacher_usd_per_request": 4.3279274999999996e-05,
+      "warmup_teacher_usd": 0.008648099999999999,
+      "stream_teacher_usd_per_request": 8.7039e-06,
+      "warmup_student_cpu_seconds": 2.781564138674488,
+      "stream_student_cpu_seconds_per_request": 0.0018792413139857185
+    },
+    {
+      "name": "mixed-a4",
+      "source": "equal-budget campaign",
+      "returned_accuracy": 0.7865833333333333,
+      "reference_accuracy": 0.86725,
+      "observed_deployment_usd": 0.04373315001273032,
+      "observed_reference_usd": 0.1817652,
+      "student_handled_fraction": 0.8,
+      "reference_warmup_teacher_usd": 0.008648099999999999,
+      "reference_stream_teacher_usd_per_request": 4.3279274999999996e-05,
+      "warmup_teacher_usd": 0.008648099999999999,
+      "stream_teacher_usd_per_request": 8.699625e-06,
+      "warmup_student_cpu_seconds": 2.7805168333385764,
+      "stream_student_cpu_seconds_per_request": 0.0018838209062382579
+    },
+    {
+      "name": "mixed-a10",
+      "source": "equal-budget campaign",
+      "returned_accuracy": 0.7806666666666666,
+      "reference_accuracy": 0.86725,
+      "observed_deployment_usd": 0.04369662480974751,
+      "observed_reference_usd": 0.1817652,
+      "student_handled_fraction": 0.8,
+      "reference_warmup_teacher_usd": 0.008648099999999999,
+      "reference_stream_teacher_usd_per_request": 4.3279274999999996e-05,
+      "warmup_teacher_usd": 0.008648099999999999,
+      "stream_teacher_usd_per_request": 8.690224999999999e-06,
+      "warmup_student_cpu_seconds": 2.7847704443459707,
+      "stream_student_cpu_seconds_per_request": 0.0018924306766410638
+    },
+    {
+      "name": "random-a0",
+      "source": "equal-budget campaign",
+      "returned_accuracy": 0.7354166666666667,
+      "reference_accuracy": 0.86725,
+      "observed_deployment_usd": 0.04355676234433144,
+      "observed_reference_usd": 0.1817652,
+      "student_handled_fraction": 0.8,
+      "reference_warmup_teacher_usd": 0.008648099999999999,
+      "reference_stream_teacher_usd_per_request": 4.3279274999999996e-05,
+      "warmup_teacher_usd": 0.008648099999999999,
+      "stream_teacher_usd_per_request": 8.6554e-06,
+      "warmup_student_cpu_seconds": 2.7805466667050496,
+      "stream_student_cpu_seconds_per_request": 0.0018884244323066758
+    }
+  ],
+  "observed_error_tradeoff": {
+    "threshold-0.4": [
+      {
+        "assumed_loss_per_additional_error_usd": 0,
+        "additional_errors_per_4000": 219.66666666666646,
+        "deployment_savings_usd": 0.1315214998680848,
+        "net_benefit_after_errors_usd": 0.1315214998680848,
+        "zero_net_error_loss_usd": 0.0005987321693539527
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.00025,
+        "additional_errors_per_4000": 219.66666666666646,
+        "deployment_savings_usd": 0.1315214998680848,
+        "net_benefit_after_errors_usd": 0.0766048332014182,
+        "zero_net_error_loss_usd": 0.0005987321693539527
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.0005,
+        "additional_errors_per_4000": 219.66666666666646,
+        "deployment_savings_usd": 0.1315214998680848,
+        "net_benefit_after_errors_usd": 0.021688166534751585,
+        "zero_net_error_loss_usd": 0.0005987321693539527
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.001,
+        "additional_errors_per_4000": 219.66666666666646,
+        "deployment_savings_usd": 0.1315214998680848,
+        "net_benefit_after_errors_usd": -0.08814516679858164,
+        "zero_net_error_loss_usd": 0.0005987321693539527
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.002,
+        "additional_errors_per_4000": 219.66666666666646,
+        "deployment_savings_usd": 0.1315214998680848,
+        "net_benefit_after_errors_usd": -0.3078118334652481,
+        "zero_net_error_loss_usd": 0.0005987321693539527
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.005,
+        "additional_errors_per_4000": 219.66666666666646,
+        "deployment_savings_usd": 0.1315214998680848,
+        "net_benefit_after_errors_usd": -0.9668118334652475,
+        "zero_net_error_loss_usd": 0.0005987321693539527
+      }
+    ],
+    "threshold-0.5": [
+      {
+        "assumed_loss_per_additional_error_usd": 0,
+        "additional_errors_per_4000": 95.66666666666634,
+        "deployment_savings_usd": 0.10550297634547888,
+        "net_benefit_after_errors_usd": 0.10550297634547888,
+        "zero_net_error_loss_usd": 0.0011028185680712116
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.00025,
+        "additional_errors_per_4000": 95.66666666666634,
+        "deployment_savings_usd": 0.10550297634547888,
+        "net_benefit_after_errors_usd": 0.0815863096788123,
+        "zero_net_error_loss_usd": 0.0011028185680712116
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.0005,
+        "additional_errors_per_4000": 95.66666666666634,
+        "deployment_savings_usd": 0.10550297634547888,
+        "net_benefit_after_errors_usd": 0.05766964301214571,
+        "zero_net_error_loss_usd": 0.0011028185680712116
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.001,
+        "additional_errors_per_4000": 95.66666666666634,
+        "deployment_savings_usd": 0.10550297634547888,
+        "net_benefit_after_errors_usd": 0.009836309678812535,
+        "zero_net_error_loss_usd": 0.0011028185680712116
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.002,
+        "additional_errors_per_4000": 95.66666666666634,
+        "deployment_savings_usd": 0.10550297634547888,
+        "net_benefit_after_errors_usd": -0.08583035698785381,
+        "zero_net_error_loss_usd": 0.0011028185680712116
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.005,
+        "additional_errors_per_4000": 95.66666666666634,
+        "deployment_savings_usd": 0.10550297634547888,
+        "net_benefit_after_errors_usd": -0.37283035698785283,
+        "zero_net_error_loss_usd": 0.0011028185680712116
+      }
+    ],
+    "threshold-0.6": [
+      {
+        "assumed_loss_per_additional_error_usd": 0,
+        "additional_errors_per_4000": 43.66666666666674,
+        "deployment_savings_usd": 0.08309203905185043,
+        "net_benefit_after_errors_usd": 0.08309203905185043,
+        "zero_net_error_loss_usd": 0.0019028711233248158
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.00025,
+        "additional_errors_per_4000": 43.66666666666674,
+        "deployment_savings_usd": 0.08309203905185043,
+        "net_benefit_after_errors_usd": 0.07217537238518375,
+        "zero_net_error_loss_usd": 0.0019028711233248158
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.0005,
+        "additional_errors_per_4000": 43.66666666666674,
+        "deployment_savings_usd": 0.08309203905185043,
+        "net_benefit_after_errors_usd": 0.06125870571851706,
+        "zero_net_error_loss_usd": 0.0019028711233248158
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.001,
+        "additional_errors_per_4000": 43.66666666666674,
+        "deployment_savings_usd": 0.08309203905185043,
+        "net_benefit_after_errors_usd": 0.03942537238518369,
+        "zero_net_error_loss_usd": 0.0019028711233248158
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.002,
+        "additional_errors_per_4000": 43.66666666666674,
+        "deployment_savings_usd": 0.08309203905185043,
+        "net_benefit_after_errors_usd": -0.004241294281483052,
+        "zero_net_error_loss_usd": 0.0019028711233248158
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.005,
+        "additional_errors_per_4000": 43.66666666666674,
+        "deployment_savings_usd": 0.08309203905185043,
+        "net_benefit_after_errors_usd": -0.1352412942814833,
+        "zero_net_error_loss_usd": 0.0019028711233248158
+      }
+    ],
+    "threshold-0.7": [
+      {
+        "assumed_loss_per_additional_error_usd": 0,
+        "additional_errors_per_4000": 24.666666666666615,
+        "deployment_savings_usd": 0.0618889614935476,
+        "net_benefit_after_errors_usd": 0.0618889614935476,
+        "zero_net_error_loss_usd": 0.002509011952441124
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.00025,
+        "additional_errors_per_4000": 24.666666666666615,
+        "deployment_savings_usd": 0.0618889614935476,
+        "net_benefit_after_errors_usd": 0.055722294826880944,
+        "zero_net_error_loss_usd": 0.002509011952441124
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.0005,
+        "additional_errors_per_4000": 24.666666666666615,
+        "deployment_savings_usd": 0.0618889614935476,
+        "net_benefit_after_errors_usd": 0.04955562816021429,
+        "zero_net_error_loss_usd": 0.002509011952441124
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.001,
+        "additional_errors_per_4000": 24.666666666666615,
+        "deployment_savings_usd": 0.0618889614935476,
+        "net_benefit_after_errors_usd": 0.03722229482688098,
+        "zero_net_error_loss_usd": 0.002509011952441124
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.002,
+        "additional_errors_per_4000": 24.666666666666615,
+        "deployment_savings_usd": 0.0618889614935476,
+        "net_benefit_after_errors_usd": 0.012555628160214369,
+        "zero_net_error_loss_usd": 0.002509011952441124
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.005,
+        "additional_errors_per_4000": 24.666666666666615,
+        "deployment_savings_usd": 0.0618889614935476,
+        "net_benefit_after_errors_usd": -0.061444371839785475,
+        "zero_net_error_loss_usd": 0.002509011952441124
+      }
+    ],
+    "threshold-0.8": [
+      {
+        "assumed_loss_per_additional_error_usd": 0,
+        "additional_errors_per_4000": 9.333333333333194,
+        "deployment_savings_usd": 0.04041617811979184,
+        "net_benefit_after_errors_usd": 0.04041617811979184,
+        "zero_net_error_loss_usd": 0.00433030479854919
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.00025,
+        "additional_errors_per_4000": 9.333333333333194,
+        "deployment_savings_usd": 0.04041617811979184,
+        "net_benefit_after_errors_usd": 0.03808284478645854,
+        "zero_net_error_loss_usd": 0.00433030479854919
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.0005,
+        "additional_errors_per_4000": 9.333333333333194,
+        "deployment_savings_usd": 0.04041617811979184,
+        "net_benefit_after_errors_usd": 0.03574951145312524,
+        "zero_net_error_loss_usd": 0.00433030479854919
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.001,
+        "additional_errors_per_4000": 9.333333333333194,
+        "deployment_savings_usd": 0.04041617811979184,
+        "net_benefit_after_errors_usd": 0.031082844786458647,
+        "zero_net_error_loss_usd": 0.00433030479854919
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.002,
+        "additional_errors_per_4000": 9.333333333333194,
+        "deployment_savings_usd": 0.04041617811979184,
+        "net_benefit_after_errors_usd": 0.021749511453125453,
+        "zero_net_error_loss_usd": 0.00433030479854919
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.005,
+        "additional_errors_per_4000": 9.333333333333194,
+        "deployment_savings_usd": 0.04041617811979184,
+        "net_benefit_after_errors_usd": -0.006250488546874128,
+        "zero_net_error_loss_usd": 0.00433030479854919
+      }
+    ],
+    "threshold-0.9": [
+      {
+        "assumed_loss_per_additional_error_usd": 0,
+        "additional_errors_per_4000": 1.666666666666483,
+        "deployment_savings_usd": 0.017174024522313702,
+        "net_benefit_after_errors_usd": 0.017174024522313702,
+        "zero_net_error_loss_usd": 0.010304414713389356
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.00025,
+        "additional_errors_per_4000": 1.666666666666483,
+        "deployment_savings_usd": 0.017174024522313702,
+        "net_benefit_after_errors_usd": 0.01675735785564708,
+        "zero_net_error_loss_usd": 0.010304414713389356
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.0005,
+        "additional_errors_per_4000": 1.666666666666483,
+        "deployment_savings_usd": 0.017174024522313702,
+        "net_benefit_after_errors_usd": 0.01634069118898046,
+        "zero_net_error_loss_usd": 0.010304414713389356
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.001,
+        "additional_errors_per_4000": 1.666666666666483,
+        "deployment_savings_usd": 0.017174024522313702,
+        "net_benefit_after_errors_usd": 0.01550735785564722,
+        "zero_net_error_loss_usd": 0.010304414713389356
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.002,
+        "additional_errors_per_4000": 1.666666666666483,
+        "deployment_savings_usd": 0.017174024522313702,
+        "net_benefit_after_errors_usd": 0.013840691188980736,
+        "zero_net_error_loss_usd": 0.010304414713389356
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.005,
+        "additional_errors_per_4000": 1.666666666666483,
+        "deployment_savings_usd": 0.017174024522313702,
+        "net_benefit_after_errors_usd": 0.008840691188981287,
+        "zero_net_error_loss_usd": 0.010304414713389356
+      }
+    ],
+    "threshold-0.95": [
+      {
+        "assumed_loss_per_additional_error_usd": 0,
+        "additional_errors_per_4000": 0.9999999999998899,
+        "deployment_savings_usd": 0.005258320336254785,
+        "net_benefit_after_errors_usd": 0.005258320336254785,
+        "zero_net_error_loss_usd": 0.005258320336255364
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.00025,
+        "additional_errors_per_4000": 0.9999999999998899,
+        "deployment_savings_usd": 0.005258320336254785,
+        "net_benefit_after_errors_usd": 0.005008320336254812,
+        "zero_net_error_loss_usd": 0.005258320336255364
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.0005,
+        "additional_errors_per_4000": 0.9999999999998899,
+        "deployment_savings_usd": 0.005258320336254785,
+        "net_benefit_after_errors_usd": 0.00475832033625484,
+        "zero_net_error_loss_usd": 0.005258320336255364
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.001,
+        "additional_errors_per_4000": 0.9999999999998899,
+        "deployment_savings_usd": 0.005258320336254785,
+        "net_benefit_after_errors_usd": 0.004258320336254895,
+        "zero_net_error_loss_usd": 0.005258320336255364
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.002,
+        "additional_errors_per_4000": 0.9999999999998899,
+        "deployment_savings_usd": 0.005258320336254785,
+        "net_benefit_after_errors_usd": 0.003258320336255005,
+        "zero_net_error_loss_usd": 0.005258320336255364
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.005,
+        "additional_errors_per_4000": 0.9999999999998899,
+        "deployment_savings_usd": 0.005258320336254785,
+        "net_benefit_after_errors_usd": 0.00025832033625533546,
+        "zero_net_error_loss_usd": 0.005258320336255364
+      }
+    ],
+    "confidence-a0": [
+      {
+        "assumed_loss_per_additional_error_usd": 0,
+        "additional_errors_per_4000": 306.00000000000006,
+        "deployment_savings_usd": 0.1380154297390384,
+        "net_benefit_after_errors_usd": 0.1380154297390384,
+        "zero_net_error_loss_usd": 0.00045103081614064833
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.00025,
+        "additional_errors_per_4000": 306.00000000000006,
+        "deployment_savings_usd": 0.1380154297390384,
+        "net_benefit_after_errors_usd": 0.061515429739038396,
+        "zero_net_error_loss_usd": 0.00045103081614064833
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.0005,
+        "additional_errors_per_4000": 306.00000000000006,
+        "deployment_savings_usd": 0.1380154297390384,
+        "net_benefit_after_errors_usd": -0.014984570260961616,
+        "zero_net_error_loss_usd": 0.00045103081614064833
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.001,
+        "additional_errors_per_4000": 306.00000000000006,
+        "deployment_savings_usd": 0.1380154297390384,
+        "net_benefit_after_errors_usd": -0.16798457026096164,
+        "zero_net_error_loss_usd": 0.00045103081614064833
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.002,
+        "additional_errors_per_4000": 306.00000000000006,
+        "deployment_savings_usd": 0.1380154297390384,
+        "net_benefit_after_errors_usd": -0.4739845702609617,
+        "zero_net_error_loss_usd": 0.00045103081614064833
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.005,
+        "additional_errors_per_4000": 306.00000000000006,
+        "deployment_savings_usd": 0.1380154297390384,
+        "net_benefit_after_errors_usd": -1.391984570260962,
+        "zero_net_error_loss_usd": 0.00045103081614064833
+      }
+    ],
+    "mixed-a4": [
+      {
+        "assumed_loss_per_additional_error_usd": 0,
+        "additional_errors_per_4000": 322.66666666666663,
+        "deployment_savings_usd": 0.13803204998726967,
+        "net_benefit_after_errors_usd": 0.13803204998726967,
+        "zero_net_error_loss_usd": 0.0004277852788861664
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.00025,
+        "additional_errors_per_4000": 322.66666666666663,
+        "deployment_savings_usd": 0.13803204998726967,
+        "net_benefit_after_errors_usd": 0.05736538332060301,
+        "zero_net_error_loss_usd": 0.0004277852788861664
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.0005,
+        "additional_errors_per_4000": 322.66666666666663,
+        "deployment_savings_usd": 0.13803204998726967,
+        "net_benefit_after_errors_usd": -0.023301283346063656,
+        "zero_net_error_loss_usd": 0.0004277852788861664
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.001,
+        "additional_errors_per_4000": 322.66666666666663,
+        "deployment_savings_usd": 0.13803204998726967,
+        "net_benefit_after_errors_usd": -0.18463461667939698,
+        "zero_net_error_loss_usd": 0.0004277852788861664
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.002,
+        "additional_errors_per_4000": 322.66666666666663,
+        "deployment_savings_usd": 0.13803204998726967,
+        "net_benefit_after_errors_usd": -0.5073012833460636,
+        "zero_net_error_loss_usd": 0.0004277852788861664
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.005,
+        "additional_errors_per_4000": 322.66666666666663,
+        "deployment_savings_usd": 0.13803204998726967,
+        "net_benefit_after_errors_usd": -1.4753012833460637,
+        "zero_net_error_loss_usd": 0.0004277852788861664
+      }
+    ],
+    "mixed-a10": [
+      {
+        "assumed_loss_per_additional_error_usd": 0,
+        "additional_errors_per_4000": 346.33333333333337,
+        "deployment_savings_usd": 0.13806857519025248,
+        "net_benefit_after_errors_usd": 0.13806857519025248,
+        "zero_net_error_loss_usd": 0.00039865806118455957
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.00025,
+        "additional_errors_per_4000": 346.33333333333337,
+        "deployment_savings_usd": 0.13806857519025248,
+        "net_benefit_after_errors_usd": 0.051485241856919134,
+        "zero_net_error_loss_usd": 0.00039865806118455957
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.0005,
+        "additional_errors_per_4000": 346.33333333333337,
+        "deployment_savings_usd": 0.13806857519025248,
+        "net_benefit_after_errors_usd": -0.03509809147641421,
+        "zero_net_error_loss_usd": 0.00039865806118455957
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.001,
+        "additional_errors_per_4000": 346.33333333333337,
+        "deployment_savings_usd": 0.13806857519025248,
+        "net_benefit_after_errors_usd": -0.2082647581430809,
+        "zero_net_error_loss_usd": 0.00039865806118455957
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.002,
+        "additional_errors_per_4000": 346.33333333333337,
+        "deployment_savings_usd": 0.13806857519025248,
+        "net_benefit_after_errors_usd": -0.5545980914764143,
+        "zero_net_error_loss_usd": 0.00039865806118455957
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.005,
+        "additional_errors_per_4000": 346.33333333333337,
+        "deployment_savings_usd": 0.13806857519025248,
+        "net_benefit_after_errors_usd": -1.5935980914764145,
+        "zero_net_error_loss_usd": 0.00039865806118455957
+      }
+    ],
+    "random-a0": [
+      {
+        "assumed_loss_per_additional_error_usd": 0,
+        "additional_errors_per_4000": 527.333333333333,
+        "deployment_savings_usd": 0.13820843765566854,
+        "net_benefit_after_errors_usd": 0.13820843765566854,
+        "zero_net_error_loss_usd": 0.0002620893255164386
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.00025,
+        "additional_errors_per_4000": 527.333333333333,
+        "deployment_savings_usd": 0.13820843765566854,
+        "net_benefit_after_errors_usd": 0.00637510432233529,
+        "zero_net_error_loss_usd": 0.0002620893255164386
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.0005,
+        "additional_errors_per_4000": 527.333333333333,
+        "deployment_savings_usd": 0.13820843765566854,
+        "net_benefit_after_errors_usd": -0.12545822901099796,
+        "zero_net_error_loss_usd": 0.0002620893255164386
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.001,
+        "additional_errors_per_4000": 527.333333333333,
+        "deployment_savings_usd": 0.13820843765566854,
+        "net_benefit_after_errors_usd": -0.38912489567766445,
+        "zero_net_error_loss_usd": 0.0002620893255164386
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.002,
+        "additional_errors_per_4000": 527.333333333333,
+        "deployment_savings_usd": 0.13820843765566854,
+        "net_benefit_after_errors_usd": -0.9164582290109975,
+        "zero_net_error_loss_usd": 0.0002620893255164386
+      },
+      {
+        "assumed_loss_per_additional_error_usd": 0.005,
+        "additional_errors_per_4000": 527.333333333333,
+        "deployment_savings_usd": 0.13820843765566854,
+        "net_benefit_after_errors_usd": -2.4984582290109967,
+        "zero_net_error_loss_usd": 0.0002620893255164386
+      }
+    ]
+  },
+  "future_hardware_scenarios": {
+    "threshold-0.4": [
+      {
+        "daily_requests": 1000,
+        "horizon_days": 30,
+        "future_requests": 30000,
+        "reference_api_usd": 1.30702635,
+        "method_api_usd": 0.3153381,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.0002975912833428634,
+        "additional_errors_estimate": 1647.4999999999984,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": -1.7483353686806031
+      },
+      {
+        "daily_requests": 5000,
+        "horizon_days": 30,
+        "future_requests": 150000,
+        "reference_api_usd": 6.5005393499999995,
+        "method_api_usd": 1.5420981,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.0014681279376420806,
+        "additional_errors_estimate": 8237.499999999993,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 2.2172470946650975
+      },
+      {
+        "daily_requests": 10000,
+        "horizon_days": 30,
+        "future_requests": 300000,
+        "reference_api_usd": 12.992430599999999,
+        "method_api_usd": 3.0755481,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.0029312987555161017,
+        "additional_errors_estimate": 16474.999999999985,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 7.174225173847224
+      },
+      {
+        "daily_requests": 50000,
+        "horizon_days": 30,
+        "future_requests": 1500000,
+        "reference_api_usd": 64.92756059999999,
+        "method_api_usd": 15.3431481,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.014636665298508275,
+        "additional_errors_estimate": 82374.99999999993,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 46.83004980730422
+      },
+      {
+        "daily_requests": 100000,
+        "horizon_days": 30,
+        "future_requests": 3000000,
+        "reference_api_usd": 129.84647309999997,
+        "method_api_usd": 30.6776481,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.029268373477248484,
+        "additional_errors_estimate": 164749.99999999985,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 96.39983059912547
+      }
+    ],
+    "threshold-0.5": [
+      {
+        "daily_requests": 1000,
+        "horizon_days": 30,
+        "future_requests": 30000,
+        "reference_api_usd": 1.30702635,
+        "method_api_usd": 0.51024285,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.00031225078241112393,
+        "additional_errors_estimate": 717.4999999999976,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": -1.9432547781796714
+      },
+      {
+        "daily_requests": 5000,
+        "horizon_days": 30,
+        "future_requests": 150000,
+        "reference_api_usd": 6.5005393499999995,
+        "method_api_usd": 2.51662185,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.0015414398778121452,
+        "additional_errors_estimate": 3587.4999999999877,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 1.2426500327249272
+      },
+      {
+        "daily_requests": 10000,
+        "horizon_days": 30,
+        "future_requests": 300000,
+        "reference_api_usd": 12.992430599999999,
+        "method_api_usd": 5.0245956000000005,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.0030779262470634217,
+        "additional_errors_estimate": 7174.999999999975,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 5.225031046355675
+      },
+      {
+        "daily_requests": 50000,
+        "horizon_days": 30,
+        "future_requests": 1500000,
+        "reference_api_usd": 64.92756059999999,
+        "method_api_usd": 25.0883856,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.015369817201073636,
+        "additional_errors_estimate": 35874.999999999876,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 37.08407915540166
+      },
+      {
+        "daily_requests": 100000,
+        "horizon_days": 30,
+        "future_requests": 3000000,
+        "reference_api_usd": 129.84647309999997,
+        "method_api_usd": 50.1681231,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.03073468089358641,
+        "additional_errors_estimate": 71749.99999999975,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 76.90788929170913
+      }
+    ],
+    "threshold-0.6": [
+      {
+        "daily_requests": 1000,
+        "horizon_days": 30,
+        "future_requests": 30000,
+        "reference_api_usd": 1.30702635,
+        "method_api_usd": 0.6780725999999999,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.0003279728112888549,
+        "additional_errors_estimate": 327.50000000000057,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": -2.111100250208549
+      },
+      {
+        "daily_requests": 5000,
+        "horizon_days": 30,
+        "future_requests": 150000,
+        "reference_api_usd": 6.5005393499999995,
+        "method_api_usd": 3.3557705999999996,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.0016200220514250407,
+        "additional_errors_estimate": 1637.5000000000027,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 0.40342270055131474
+      },
+      {
+        "daily_requests": 10000,
+        "horizon_days": 30,
+        "future_requests": 300000,
+        "reference_api_usd": 12.992430599999999,
+        "method_api_usd": 6.7028931,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.003235083601595273,
+        "additional_errors_estimate": 3275.0000000000055,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 3.5465763890011437
+      },
+      {
+        "daily_requests": 50000,
+        "horizon_days": 30,
+        "future_requests": 1500000,
+        "reference_api_usd": 64.92756059999999,
+        "method_api_usd": 33.4798731,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.016155576002957132,
+        "additional_errors_estimate": 16375.00000000003,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 28.691805896599774
+      },
+      {
+        "daily_requests": 100000,
+        "horizon_days": 30,
+        "future_requests": 3000000,
+        "reference_api_usd": 129.84647309999997,
+        "method_api_usd": 66.9510981,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.03230619150465945,
+        "additional_errors_estimate": 32750.00000000006,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 60.12334278109805
+      }
+    ],
+    "threshold-0.7": [
+      {
+        "daily_requests": 1000,
+        "horizon_days": 30,
+        "future_requests": 30000,
+        "reference_api_usd": 1.30702635,
+        "method_api_usd": 0.8370215999999999,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.00033263751256826777,
+        "additional_errors_estimate": 184.9999999999996,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": -2.2700539149098287
+      },
+      {
+        "daily_requests": 5000,
+        "horizon_days": 30,
+        "future_requests": 150000,
+        "reference_api_usd": 6.5005393499999995,
+        "method_api_usd": 4.150515599999999,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.0016433668475605416,
+        "additional_errors_estimate": 924.9999999999981,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": -0.3913456442448206
+      },
+      {
+        "daily_requests": 10000,
+        "horizon_days": 30,
+        "future_requests": 300000,
+        "reference_api_usd": 12.992430599999999,
+        "method_api_usd": 8.292383099999999,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.003281778516300884,
+        "additional_errors_estimate": 1849.9999999999961,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 1.9570396940864392
+      },
+      {
+        "daily_requests": 50000,
+        "horizon_days": 30,
+        "future_requests": 1500000,
+        "reference_api_usd": 64.92756059999999,
+        "method_api_usd": 41.427323099999995,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.016389071866223622,
+        "additional_errors_estimate": 9249.99999999998,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 20.74412240073651
+      },
+      {
+        "daily_requests": 100000,
+        "horizon_days": 30,
+        "future_requests": 3000000,
+        "reference_api_usd": 129.84647309999997,
+        "method_api_usd": 82.84599809999999,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.03277318855362705,
+        "additional_errors_estimate": 18499.99999999996,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 44.22797578404909
+      }
+    ],
+    "threshold-0.8": [
+      {
+        "daily_requests": 1000,
+        "horizon_days": 30,
+        "future_requests": 30000,
+        "reference_api_usd": 1.30702635,
+        "method_api_usd": 0.99788835,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.00034384253994708294,
+        "additional_errors_estimate": 69.99999999999895,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": -2.4309318699372073
+      },
+      {
+        "daily_requests": 5000,
+        "horizon_days": 30,
+        "future_requests": 150000,
+        "reference_api_usd": 6.5005393499999995,
+        "method_api_usd": 4.95484935,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.001699397951181269,
+        "additional_errors_estimate": 349.99999999999477,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": -1.1957354253484418
+      },
+      {
+        "daily_requests": 10000,
+        "horizon_days": 30,
+        "future_requests": 300000,
+        "reference_api_usd": 12.992430599999999,
+        "method_api_usd": 9.9010506,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.003393842215224002,
+        "additional_errors_estimate": 699.9999999999895,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 0.348260130387515
+      },
+      {
+        "daily_requests": 50000,
+        "horizon_days": 30,
+        "future_requests": 1500000,
+        "reference_api_usd": 64.92756059999999,
+        "method_api_usd": 49.4706606,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.016949396327565862,
+        "additional_errors_estimate": 3499.9999999999477,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 12.700224576275163
+      },
+      {
+        "daily_requests": 100000,
+        "horizon_days": 30,
+        "future_requests": 3000000,
+        "reference_api_usd": 129.84647309999997,
+        "method_api_usd": 98.9326731,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.03389383896799319,
+        "additional_errors_estimate": 6999.999999999895,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 28.14018013363471
+      }
+    ],
+    "threshold-0.9": [
+      {
+        "daily_requests": 1000,
+        "horizon_days": 30,
+        "future_requests": 30000,
+        "reference_api_usd": 1.30702635,
+        "method_api_usd": 1.1720623500000003,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.00035272583960193124,
+        "additional_errors_estimate": 12.499999999998623,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": -2.6051147532368626
+      },
+      {
+        "daily_requests": 5000,
+        "horizon_days": 30,
+        "future_requests": 150000,
+        "reference_api_usd": 6.5005393499999995,
+        "method_api_usd": 5.825719350000001,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.0017438137115090258,
+        "additional_errors_estimate": 62.499999999993115,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": -2.0666498411087706
+      },
+      {
+        "daily_requests": 10000,
+        "horizon_days": 30,
+        "future_requests": 300000,
+        "reference_api_usd": 12.992430599999999,
+        "method_api_usd": 11.642790600000001,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.0034826735513928935,
+        "additional_errors_estimate": 124.99999999998623,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": -1.3935687009486557
+      },
+      {
+        "daily_requests": 50000,
+        "horizon_days": 30,
+        "future_requests": 1500000,
+        "reference_api_usd": 64.92756059999999,
+        "method_api_usd": 58.17936060000001,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.01739355227046384,
+        "additional_errors_estimate": 624.9999999999312,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 3.9910804203322585
+      },
+      {
+        "daily_requests": 100000,
+        "horizon_days": 30,
+        "future_requests": 3000000,
+        "reference_api_usd": 129.84647309999997,
+        "method_api_usd": 116.35007310000002,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.034782150669302514,
+        "additional_errors_estimate": 1249.9999999998624,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 10.721891821933388
+      }
+    ],
+    "threshold-0.95": [
+      {
+        "daily_requests": 1000,
+        "horizon_days": 30,
+        "future_requests": 30000,
+        "reference_api_usd": 1.30702635,
+        "method_api_usd": 1.2613820999999998,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.0003557299724032584,
+        "additional_errors_estimate": 7.499999999999174,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": -2.6944375073696634
+      },
+      {
+        "daily_requests": 5000,
+        "horizon_days": 30,
+        "future_requests": 150000,
+        "reference_api_usd": 6.5005393499999995,
+        "method_api_usd": 6.2723181,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.0017588357112610221,
+        "additional_errors_estimate": 37.49999999999587,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": -2.5132636131085215
+      },
+      {
+        "daily_requests": 10000,
+        "horizon_days": 30,
+        "future_requests": 300000,
+        "reference_api_usd": 12.992430599999999,
+        "method_api_usd": 12.535988099999999,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.0035127178848332265,
+        "additional_errors_estimate": 74.99999999999174,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": -2.2867962452820936
+      },
+      {
+        "daily_requests": 50000,
+        "horizon_days": 30,
+        "future_requests": 1500000,
+        "reference_api_usd": 64.92756059999999,
+        "method_api_usd": 62.64534809999999,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.017543775273410864,
+        "additional_errors_estimate": 374.9999999999587,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": -0.47505730267067103
+      },
+      {
+        "daily_requests": 100000,
+        "horizon_days": 30,
+        "future_requests": 3000000,
+        "reference_api_usd": 129.84647309999997,
+        "method_api_usd": 125.28204809999998,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.03508259700913291,
+        "additional_errors_estimate": 749.9999999999173,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 1.7896163755935928
+      }
+    ],
+    "confidence-a0": [
+      {
+        "daily_requests": 1000,
+        "horizon_days": 30,
+        "future_requests": 30000,
+        "reference_api_usd": 1.30702635,
+        "method_api_usd": 0.2697651,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.0001027062561775105,
+        "additional_errors_estimate": 2295.0000000000005,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": -1.702567483653438
+      },
+      {
+        "daily_requests": 5000,
+        "horizon_days": 30,
+        "future_requests": 150000,
+        "reference_api_usd": 6.5005393499999995,
+        "method_api_usd": 1.3142331,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.0004942148632578685,
+        "additional_errors_estimate": 11475.000000000002,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 2.4460860077394813
+      },
+      {
+        "daily_requests": 10000,
+        "horizon_days": 30,
+        "future_requests": 300000,
+        "reference_api_usd": 12.992430599999999,
+        "method_api_usd": 2.6198181,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.000983600622108316,
+        "additional_errors_estimate": 22950.000000000004,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 7.63190287198063
+      },
+      {
+        "daily_requests": 50000,
+        "horizon_days": 30,
+        "future_requests": 1500000,
+        "reference_api_usd": 64.92756059999999,
+        "method_api_usd": 13.0644981,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.004898686692911896,
+        "additional_errors_estimate": 114750.00000000001,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 49.11843778590982
+      },
+      {
+        "daily_requests": 100000,
+        "horizon_days": 30,
+        "future_requests": 3000000,
+        "reference_api_usd": 129.84647309999997,
+        "method_api_usd": 26.120348099999998,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.00979254428141637,
+        "additional_errors_estimate": 229500.00000000003,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 100.9766064283213
+      }
+    ],
+    "mixed-a4": [
+      {
+        "daily_requests": 1000,
+        "horizon_days": 30,
+        "future_requests": 30000,
+        "reference_api_usd": 1.30702635,
+        "method_api_usd": 0.26963685,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.00010294295836889986,
+        "additional_errors_estimate": 2420.0,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": -1.7024394703556291
+      },
+      {
+        "daily_requests": 5000,
+        "horizon_days": 30,
+        "future_requests": 150000,
+        "reference_api_usd": 6.5005393499999995,
+        "method_api_usd": 1.3135918500000001,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.0004954056471685369,
+        "additional_errors_estimate": 12100.0,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 2.446726066955571
+      },
+      {
+        "daily_requests": 10000,
+        "horizon_days": 30,
+        "future_requests": 300000,
+        "reference_api_usd": 12.992430599999999,
+        "method_api_usd": 2.6185356,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.000985984008168083,
+        "additional_errors_estimate": 24200.0,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 7.63318298859457
+      },
+      {
+        "daily_requests": 50000,
+        "horizon_days": 30,
+        "future_requests": 1500000,
+        "reference_api_usd": 64.92756059999999,
+        "method_api_usd": 13.058085600000002,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.0049106108961644536,
+        "additional_errors_estimate": 121000.0,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 49.12483836170657
+      },
+      {
+        "daily_requests": 100000,
+        "horizon_days": 30,
+        "future_requests": 3000000,
+        "reference_api_usd": 129.84647309999997,
+        "method_api_usd": 26.1075231,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.009816394506159917,
+        "additional_errors_estimate": 242000.0,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 100.98940757809655
+      }
+    ],
+    "mixed-a10": [
+      {
+        "daily_requests": 1000,
+        "horizon_days": 30,
+        "future_requests": 30000,
+        "reference_api_usd": 1.30702635,
+        "method_api_usd": 0.2693548499999999,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.00010339876865204494,
+        "additional_errors_estimate": 2597.5000000000005,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": -1.702157926165912
+      },
+      {
+        "daily_requests": 5000,
+        "horizon_days": 30,
+        "future_requests": 150000,
+        "reference_api_usd": 6.5005393499999995,
+        "method_api_usd": 1.3121818499999998,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.0004976551596189333,
+        "additional_errors_estimate": 12987.500000000002,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 2.4481338174431206
+      },
+      {
+        "daily_requests": 10000,
+        "horizon_days": 30,
+        "future_requests": 300000,
+        "reference_api_usd": 12.992430599999999,
+        "method_api_usd": 2.6157155999999993,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.0009904756483275438,
+        "additional_errors_estimate": 25975.000000000004,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 7.635998496954411
+      },
+      {
+        "daily_requests": 50000,
+        "horizon_days": 30,
+        "future_requests": 1500000,
+        "reference_api_usd": 64.92756059999999,
+        "method_api_usd": 13.043985599999997,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.004933039557996426,
+        "additional_errors_estimate": 129875.00000000001,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 49.138915933044736
+      },
+      {
+        "daily_requests": 100000,
+        "horizon_days": 30,
+        "future_requests": 3000000,
+        "reference_api_usd": 129.84647309999997,
+        "method_api_usd": 26.079323099999993,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.009861244445082528,
+        "additional_errors_estimate": 259750.00000000003,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 101.01756272815764
+      }
+    ],
+    "random-a0": [
+      {
+        "daily_requests": 1000,
+        "horizon_days": 30,
+        "future_requests": 30000,
+        "reference_api_usd": 1.30702635,
+        "method_api_usd": 0.2683101,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.00010318277714566896,
+        "additional_errors_estimate": 3954.9999999999973,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": -1.701112960174406
+      },
+      {
+        "daily_requests": 5000,
+        "horizon_days": 30,
+        "future_requests": 150000,
+        "reference_api_usd": 6.5005393499999995,
+        "method_api_usd": 1.3069581000000001,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.0004966045338762264,
+        "additional_errors_estimate": 19774.999999999985,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 2.453358618068863
+      },
+      {
+        "daily_requests": 10000,
+        "horizon_days": 30,
+        "future_requests": 300000,
+        "reference_api_usd": 12.992430599999999,
+        "method_api_usd": 2.6052681,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.000988381729789423,
+        "additional_errors_estimate": 39549.99999999997,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 7.646448090872949
+      },
+      {
+        "daily_requests": 50000,
+        "horizon_days": 30,
+        "future_requests": 1500000,
+        "reference_api_usd": 64.92756059999999,
+        "method_api_usd": 12.9917481,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.004922599297094998,
+        "additional_errors_estimate": 197749.99999999988,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 49.191163873305634
+      },
+      {
+        "daily_requests": 100000,
+        "horizon_days": 30,
+        "future_requests": 3000000,
+        "reference_api_usd": 129.84647309999997,
+        "method_api_usd": 25.9748481,
+        "allocated_depreciation_usd": 2.73972602739726,
+        "incremental_electricity_usd": 0.009840371256226966,
+        "additional_errors_estimate": 395499.99999999977,
+        "assumed_loss_per_additional_error_usd": 0.0,
+        "net_benefit_usd": 101.12205860134648
+      }
+    ]
+  },
+  "limitations": "Future cases assume stationary token mix, routing fraction, accuracy and measured CPU work; no capacity/SLA guarantee. Hardware figures are illustrative assumptions, not bills."
+}

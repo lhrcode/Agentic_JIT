@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "order_seeds": [7, 19, 41],
+  "training_sizes": [50, 100, 200, 500, 1000],
+  "candidate_models": ["minilm_lr", "minilm_lr_balanced", "bge_small_lr", "minilm_lora"],
+  "minilm_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "minilm_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "bge_model": "BAAI/bge-small-en-v1.5",
+  "bge_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "test_url": "https://cogcomp.seas.upenn.edu/Data/QA/QC/TREC_10.label",
+  "test_sha256": "033f22c028c2bbba9ca682f68ffe204dc1aa6e1cf35dd6207f2d4ca67f0d0e8e",
+  "max_length": 256,
+  "batch_size": 16,
+  "lora_epochs": 5,
+  "lora_rank": 8,
+  "lora_alpha": 16,
+  "lora_learning_rate": 0.0005,
+  "head_learning_rate": 0.001,
+  "cpu_threads": 6,
+  "selection_rule": "At each seed and label count, choose highest agreement with the 72 independently collected DeepSeek development labels; tie by macro F1 and then fewer trainable parameters. Neither gold calibration labels nor the official test are used for model selection."
+}
