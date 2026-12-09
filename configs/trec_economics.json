@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "reference": "always DeepSeek",
+  "highlight_methods": ["threshold-0.8", "confidence-a0"],
+  "error_loss_usd": [0, 0.00025, 0.0005, 0.001, 0.002, 0.005],
+  "future_daily_requests": [1000, 5000, 10000, 50000, 100000],
+  "future_horizon_days": 30,
+  "hardware_scenario": {
+    "purchase_usd": 1200,
+    "residual_usd": 200,
+    "useful_life_years": 3,
+    "service_share": 0.10,
+    "incremental_active_watts": 25,
+    "electricity_usd_per_kwh": 0.25
+  },
+  "scenario_note": "Illustrative reserved CPU hardware, not the measured machine price or electricity bill. Replaces the USD 0.10/hour CPU valuation; it must not be added to it. Teacher API rates and per-request behavior are extrapolated from the observed TREC stream."
+}

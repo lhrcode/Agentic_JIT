@@ -1,8 +1,9 @@
 import unittest
+from math import nan
 from dataclasses import dataclass
 
 from src.evaluation import evaluate, risk_coverage
-from src.policies import MixedAuditPolicy
+from src.policies import MixedAuditPolicy, ThresholdCapPolicy
 from src.runner import BatchConfig, run_experiment
 
 
@@ -110,12 +111,54 @@ class RunnerMetricsTests(unittest.TestCase):
         self.assertAlmostEqual(summary["teacher_cost_including_warmup"], .04)
         self.assertEqual(summary["student_accuracy_by_batch"], {1: .5, 2: .5})
         self.assertEqual(risk_coverage(result.events, self.truth)[-1]["risk"], .5)
+        self.assertEqual([timing.batch for timing in result.batch_timings], [0, 1, 2])
+        self.assertTrue(all(timing.total_replay_wall_ms >= 0 for timing in result.batch_timings))
 
     def test_replay_creates_fresh_state(self):
         first, second = self.experiment(), self.experiment()
         self.assertEqual(first.events, second.events)
         self.assertIsNot(self.students[0], self.students[1])
         self.assertIsNot(self.teachers[0], self.teachers[1])
+
+    def test_retraining_can_wait_for_released_feedback(self):
+        observed = []
+
+        def decide(batch, events, pending, remaining):
+            observed.append((batch, tuple((e.example_id, e.teacher_label) for e in events),
+                             pending, remaining))
+            return remaining == 0
+
+        result = run_experiment(
+            self.examples, config=BatchConfig("delayed", 7, 2, 2, 1, 1),
+            student_factory=self.student_factory, teacher_factory=self.teacher_factory,
+            policy=MixedAuditPolicy(expected_batch_size=2), retrain_decider=decide)
+        self.assertEqual(observed, [
+            (1, ((2, None), (3, "ham")), 1, 1),
+            (2, ((4, None), (5, "spam")), 2, 0),
+        ])
+        self.assertEqual(self.students[-1].training_ids, [(0, 1), (0, 1, 3, 5)])
+        self.assertEqual([e.model_version for e in result.events[2:]], ["v1"] * 4)
+        self.assertEqual([e.after_batch for e in result.training_events], [0, 2])
+        self.assertEqual(result.batch_timings[1].fit_ms, 0)
+
+    def test_retraining_decider_must_return_boolean(self):
+        with self.assertRaisesRegex(ValueError, "must return a boolean"):
+            run_experiment(
+                self.examples, config=BatchConfig("invalid-trigger", 7, 2, 2, 1, 1),
+                student_factory=self.student_factory, teacher_factory=self.teacher_factory,
+                policy=MixedAuditPolicy(expected_batch_size=2),
+                retrain_decider=lambda *_: 1)
+
+    def test_threshold_cap_allows_zero_teacher_queries_in_a_batch(self):
+        result = run_experiment(
+            self.examples, config=BatchConfig("cap", 7, 2, 2, 1),
+            student_factory=self.student_factory,
+            teacher_factory=self.teacher_factory,
+            policy=ThresholdCapPolicy(2, threshold=.6))
+        self.assertEqual(self.teachers[-1].queried, [(0, 1), (2,)])
+        self.assertEqual(self.students[-1].training_ids,
+                         [(0, 1), (0, 1, 2), (0, 1, 2)])
+        self.assertEqual(evaluate(result, self.truth)["stream_queries"], 1)
 
     def test_evaluation_labels_are_not_in_runner_interface(self):
         result = self.experiment()
@@ -126,6 +169,36 @@ class RunnerMetricsTests(unittest.TestCase):
                            student_factory=self.student_factory,
                            teacher_factory=self.teacher_factory,
                            policy=MixedAuditPolicy())
+
+    def test_invalid_student_prediction_never_reaches_teacher(self):
+        class InvalidStudent(MockStudent):
+            def predict(self, examples):
+                predictions = super().predict(examples)
+                first = predictions[0]
+                predictions[0] = Prediction(first.id, first.label, first.confidence,
+                                            {"ham": .8, "spam": .4}, first.model_version)
+                return predictions
+
+        with self.assertRaisesRegex(ValueError, "invalid student prediction"):
+            run_experiment(self.examples,
+                           config=BatchConfig("bad", 7, 2, 2, 1),
+                           student_factory=InvalidStudent,
+                           teacher_factory=self.teacher_factory,
+                           policy=MixedAuditPolicy(expected_batch_size=2))
+        self.assertEqual(self.teachers[-1].queried, [(0, 1)])
+
+    def test_nonfinite_teacher_usage_is_rejected(self):
+        class BadTeacher(MockTeacher):
+            def query(self, examples):
+                self.queried.append(tuple(item.id for item in examples))
+                return [TeacherResult(item.id, self.labels[item.id], cost=nan) for item in examples]
+
+        with self.assertRaisesRegex(ValueError, "teacher usage"):
+            run_experiment(self.examples,
+                           config=BatchConfig("bad", 7, 2, 2, 1),
+                           student_factory=self.student_factory,
+                           teacher_factory=lambda: BadTeacher(self.truth),
+                           policy=MixedAuditPolicy(expected_batch_size=2))
 
 
 if __name__ == "__main__":

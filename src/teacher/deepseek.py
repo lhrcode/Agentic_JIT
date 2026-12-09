@@ -92,6 +92,8 @@ class TeacherConfig:
     model: str = "deepseek-flash"
     max_output_tokens: int = 32
     annotation_version: str = "trec6-v1-2026-11-30"
+    repair_on_invalid: bool = False
+    label_aliases: tuple[tuple[str, str], ...] = ()
 
     def __post_init__(self):
         object.__setattr__(self, "labels", tuple(self.labels))
@@ -101,6 +103,13 @@ class TeacherConfig:
             raise ValueError("labels must be distinct, nonempty short strings")
         if not self.task_description.strip() or not self.annotation_version.strip():
             raise ValueError("task_description and annotation_version are required")
+        aliases = tuple(tuple(pair) for pair in self.label_aliases)
+        if (any(len(pair) != 2 or not all(isinstance(value, str) and value for value in pair)
+                or pair[1] not in self.labels for pair in aliases) or
+                len({pair[0] for pair in aliases}) != len(aliases) or
+                any(pair[0] in self.labels for pair in aliases)):
+            raise ValueError("label aliases must map distinct out-of-set strings to permitted labels")
+        object.__setattr__(self, "label_aliases", aliases)
         if self.labels != TREC_LABELS and self.task_description == TREC_TASK_DESCRIPTION:
             object.__setattr__(self, "task_description", "Classify the input into one permitted label.")
         # Changing model requires a deliberately updated price table.
@@ -128,6 +137,23 @@ class TeacherConfig:
     def key(self, text: str) -> str:
         return _digest({"request": self.request(text),
                         "annotation_version": self.annotation_version})
+
+    def repair_request(self, text: str, prior_raw: str) -> dict:
+        if not self.repair_on_invalid:
+            raise ValueError("repair is disabled")
+        payload = self.request(text)
+        payload["messages"].append({"role": "assistant", "content": prior_raw[:1024]})
+        payload["messages"].append({"role": "user", "content": (
+            "That answer is outside the permitted category list. Re-evaluate the original "
+            "banking question and copy exactly one category name from the permitted list. "
+            "Do not create a shortened or synonymous name.")})
+        return payload
+
+    def canonical_label(self, raw: str) -> str | None:
+        label = raw.strip()
+        if label in self.labels:
+            return label
+        return dict(self.label_aliases).get(label)
 
 
 @dataclass(frozen=True)
@@ -384,17 +410,21 @@ class DeepSeekTeacher:
             self.usage_records.append({"id": example.id, "mode": "annotation_cache",
                                        "physical_cost_usd": 0.0, **annotation})
             return _result(example, annotation)
-        payload = config.request(example.text)
-        payload_bytes = len(_json(payload).encode("utf-8"))
-        if payload_bytes > self.limits.max_input_bytes:
-            raise BudgetExceeded("serialized request exceeds max_input_bytes; input was not sent")
         if not self._key:
             raise TeacherError("Set DEEPSEEK_API_KEY before explicit paid annotation")
-        # Byte count plus overhead is conservative for this text-only request.
-        # It is not a tokenizer guarantee; observed excess usage stops the run.
-        input_reservation = payload_bytes + 1024
-        reserve = _price(0, input_reservation, config.max_output_tokens)
         for _ in range(self.limits.max_attempts_per_example):
+            prior_invalid = [row for row in self._store.events
+                             if row.get("kind") == "finish" and row.get("cache_key") == key
+                             and row.get("outcome") == "invalid_label"]
+            payload = (config.repair_request(example.text, str(prior_invalid[-1].get("raw_answer") or ""))
+                       if config.repair_on_invalid and prior_invalid else config.request(example.text))
+            request_kind = "repair" if config.repair_on_invalid and prior_invalid else "primary"
+            payload_bytes = len(_json(payload).encode("utf-8"))
+            if payload_bytes > self.limits.max_input_bytes:
+                raise BudgetExceeded("serialized request exceeds max_input_bytes; input was not sent")
+            # Byte count plus overhead is conservative for this text-only request.
+            input_reservation = payload_bytes + 1024
+            reserve = _price(0, input_reservation, config.max_output_tokens)
             summary = self._store.summary()
             if summary["unknown_billing_attempts"]:
                 raise UnknownBillingError("Prior request billing is unknown; reconcile the ledger before paid calls")
@@ -437,10 +467,10 @@ class DeepSeekTeacher:
                 raw = choice["message"]["content"]
                 finish_reason = choice["finish_reason"]
                 tool_calls = choice["message"].get("tool_calls") or choice["message"].get("server_tool_calls")
-                label = raw.strip() if isinstance(raw, str) else ""
-                valid = label in config.labels and finish_reason == "stop" and not tool_calls
+                label = config.canonical_label(raw) if isinstance(raw, str) else None
+                valid = label is not None and finish_reason == "stop" and not tool_calls
             except (KeyError, IndexError, TypeError):
-                label, valid = "", False
+                label, valid = None, False
             exceeded = usage["prompt_tokens"] > input_reservation or output > config.max_output_tokens
             record = {"kind": "finish", "attempt_id": attempt_id, "cache_key": key,
                       "outcome": "usage_limit_exceeded" if exceeded else ("ok" if valid else "invalid_label"),
@@ -450,7 +480,8 @@ class DeepSeekTeacher:
                       "price_caveat": "completion-time schedule estimate; holidays and invoice not verified",
                       "requested_model": config.model, "returned_model": response.get("model"),
                       "response_id": response.get("id"), "system_fingerprint": response.get("system_fingerprint"),
-                      "finish_reason": finish_reason, "raw_answer": str(raw)[:1024]}
+                      "finish_reason": finish_reason, "raw_answer": str(raw)[:1024],
+                      "request_kind": request_kind, "canonical_answer": label if valid else None}
             if valid and not exceeded:
                 prior = [x for x in self._store.events if x["kind"] == "finish" and x["cache_key"] == key
                          and "usage" in x]
@@ -467,6 +498,8 @@ class DeepSeekTeacher:
                     "requested_model": config.model, "returned_model": response.get("model"),
                     "system_fingerprint": response.get("system_fingerprint"),
                     "annotation_version": config.annotation_version,
+                    "raw_answer": raw, "normalization_applied": isinstance(raw, str) and raw.strip() != label,
+                    "repair_applied": request_kind == "repair",
                     "price_date": PRICE_DATE,
                 }
             self._store.append(record)

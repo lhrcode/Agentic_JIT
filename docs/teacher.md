@@ -1,5 +1,10 @@
 # Teacher annotation and replay
 
+The optional real Strands `@ai_function` teacher uses a separate prompt and
+append-only ledger while implementing the same `teacher.query(...)` interface.
+See the [AI Function integration guide](AI_FUNCTION_ZH.md). Its outputs are
+never presented as results from the frozen replay campaign below.
+
 The teacher classifies each question into one closed-set label. The default is TREC-6: `ABBR`, `DESC`, `ENTY`, `HUM`, `LOC`, `NUM`. The frozen prompt defines each category, including descriptions and numeric dates/times. Every request asks for exactly one label, uses `deepseek-flash`, disables thinking, caps output at 32 tokens, and sends no tools, search, files, prior conversation or student prediction. Responses outside the label set are rejected.
 
 ## Service settings and prices

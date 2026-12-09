@@ -1,0 +1,2137 @@
+{
+  "campaign_config_sha256": "eb09d1f8e4f09a1a2f41133a58dc3990a4b3049efb11dd0d659511271dfa1977",
+  "teacher_ledger_sha256": "d888dc8a9d9b47ac935f82c334ccd16f8bb17aa58e18bad6769cdfff7d1eead5",
+  "environment": {
+    "python": "3.13.2",
+    "packages": {
+      "numpy": "2.2.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.8.0",
+      "torch": "2.9.0",
+      "transformers": "4.57.3",
+      "huggingface-hub": "0.36.0",
+      "matplotlib": "3.10.9"
+    },
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64"
+  },
+  "run_count": 6,
+  "seeds": [
+    7,
+    19,
+    41
+  ],
+  "teacher_stream_accuracy": 0.86725,
+  "always_teacher_cost_usd_mean": 0.1817652,
+  "cost_note": "Independent deployment estimates; source annotation expenditure is separate. Compute valued at USD 0.10 per CPU hour.",
+  "latency_note": "Batch wall timings measure offline replay; teacher latency is historical recorded API latency, not this run's network latency.",
+  "policies": {
+    "confidence-a0": {
+      "name": "Confidence 40",
+      "runs": 3,
+      "metrics": {
+        "student_accuracy_before_feedback": {
+          "mean": 0.72375,
+          "min": 0.7215,
+          "max": 0.727,
+          "per_seed": {
+            "7": 0.7215,
+            "19": 0.72275,
+            "41": 0.727
+          }
+        },
+        "returned_accuracy": {
+          "mean": 0.79075,
+          "min": 0.78975,
+          "max": 0.79225,
+          "per_seed": {
+            "7": 0.79025,
+            "19": 0.78975,
+            "41": 0.79225
+          }
+        },
+        "bypass_errors": {
+          "mean": 687,
+          "min": 673,
+          "max": 694,
+          "per_seed": {
+            "7": 694,
+            "19": 694,
+            "41": 673
+          }
+        },
+        "student_ece": {
+          "mean": 0.23346475256693822,
+          "min": 0.23318160356012144,
+          "max": 0.23365961246594158,
+          "per_seed": {
+            "7": 0.23365961246594158,
+            "19": 0.23355304167475166,
+            "41": 0.23318160356012144
+          }
+        },
+        "deployment_total_usd": {
+          "mean": 0.04375090781630697,
+          "min": 0.04373832181123756,
+          "max": 0.04377266852572393,
+          "per_seed": {
+            "7": 0.04377266852572393,
+            "19": 0.04374173311195942,
+            "41": 0.04373832181123756
+          }
+        },
+        "teacher_cost_including_warmup": {
+          "mean": 0.0434637,
+          "min": 0.0434499,
+          "max": 0.0434865,
+          "per_seed": {
+            "7": 0.0434865,
+            "19": 0.0434547,
+            "41": 0.0434499
+          }
+        }
+      },
+      "student_accuracy_by_class_mean": {
+        "ABBR": 0.005376344086021505,
+        "DESC": 0.812952380952381,
+        "ENTY": 0.6060275962236746,
+        "HUM": 0.771021021021021,
+        "LOC": 0.6794444444444444,
+        "NUM": 0.8138001014713343
+      },
+      "paired_delta_vs_confidence": {
+        "student_accuracy_before_feedback": {
+          "mean": 0.0,
+          "per_seed": {
+            "7": 0.0,
+            "19": 0.0,
+            "41": 0.0
+          }
+        },
+        "returned_accuracy": {
+          "mean": 0.0,
+          "per_seed": {
+            "7": 0.0,
+            "19": 0.0,
+            "41": 0.0
+          }
+        },
+        "bypass_errors": {
+          "mean": 0,
+          "per_seed": {
+            "7": 0,
+            "19": 0,
+            "41": 0
+          }
+        },
+        "student_ece": {
+          "mean": 0.0,
+          "per_seed": {
+            "7": 0.0,
+            "19": 0.0,
+            "41": 0.0
+          }
+        },
+        "deployment_total_usd": {
+          "mean": 0.0,
+          "per_seed": {
+            "7": 0.0,
+            "19": 0.0,
+            "41": 0.0
+          }
+        },
+        "teacher_cost_including_warmup": {
+          "mean": 0.0,
+          "per_seed": {
+            "7": 0.0,
+            "19": 0.0,
+            "41": 0.0
+          }
+        }
+      },
+      "audit_count_total": 0,
+      "audit_student_errors_total": 0,
+      "audit_teacher_disagreements_total": 0,
+      "audit_teacher_errors_total": 0,
+      "audit_student_error_teacher_correct_total": 0,
+      "audit_student_correct_teacher_wrong_total": 0,
+      "audit_both_wrong_total": 0,
+      "audits_at_least_0_8_total": 0,
+      "audit_mean_confidence": null,
+      "break_even_per_seed": {
+        "7": {
+          "first_cheaper_batch_boundary": 400,
+          "sustained_cheaper_batch_boundary_in_observed_horizon": 400,
+          "first_batch_slope_estimate_request": 203,
+          "first_batch_saving_usd_per_request": 3.4633180075290215e-05,
+          "definition": "strictly lower cumulative deployment cost; batches are atomic"
+        },
+        "19": {
+          "first_cheaper_batch_boundary": 400,
+          "sustained_cheaper_batch_boundary_in_observed_horizon": 400,
+          "first_batch_slope_estimate_request": 203,
+          "first_batch_saving_usd_per_request": 3.458951988021047e-05,
+          "definition": "strictly lower cumulative deployment cost; batches are atomic"
+        },
+        "41": {
+          "first_cheaper_batch_boundary": 400,
+          "sustained_cheaper_batch_boundary_in_observed_horizon": 400,
+          "first_batch_slope_estimate_request": 203,
+          "first_batch_saving_usd_per_request": 3.4696972635489505e-05,
+          "definition": "strictly lower cumulative deployment cost; batches are atomic"
+        }
+      },
+      "teacher_recorded_latency_p95_ms_mean": 1198.9796000028339,
+      "batch_replay_wall_median_ms_mean": 155.7176181813702,
+      "teacher_serial_batch_latency_median_ms_mean": 33942.55656678191,
+      "teacher_parallel_batch_max_median_ms_mean": 1280.0663833428796,
+      "reliability_bins": [
+        {
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "count": 711,
+          "mean_confidence": 0.2751582784252255,
+          "accuracy": 0.4191279887482419
+        },
+        {
+          "count": 2961,
+          "mean_confidence": 0.354932368529067,
+          "accuracy": 0.557919621749409
+        },
+        {
+          "count": 3154,
+          "mean_confidence": 0.4494759608279027,
+          "accuracy": 0.7235256816740647
+        },
+        {
+          "count": 2388,
+          "mean_confidence": 0.5466541361017362,
+          "accuracy": 0.8450586264656617
+        },
+        {
+          "count": 1623,
+          "mean_confidence": 0.6472332516043876,
+          "accuracy": 0.8940234134319162
+        },
+        {
+          "count": 869,
+          "mean_confidence": 0.744379844538949,
+          "accuracy": 0.8642117376294591
+        },
+        {
+          "count": 279,
+          "mean_confidence": 0.8363381238778714,
+          "accuracy": 0.7813620071684588
+        },
+        {
+          "count": 15,
+          "mean_confidence": 0.9190744575563661,
+          "accuracy": 1
+        }
+      ],
+      "audit_error_examples": []
+    },
+    "adaptive-a10": {
+      "name": "Adaptive audit (max 10)",
+      "runs": 3,
+      "metrics": {
+        "student_accuracy_before_feedback": {
+          "mean": 0.72275,
+          "min": 0.71825,
+          "max": 0.7285,
+          "per_seed": {
+            "7": 0.7215,
+            "19": 0.71825,
+            "41": 0.7285
+          }
+        },
+        "returned_accuracy": {
+          "mean": 0.7815833333333333,
+          "min": 0.778,
+          "max": 0.7875,
+          "per_seed": {
+            "7": 0.778,
+            "19": 0.77925,
+            "41": 0.7875
+          }
+        },
+        "bypass_errors": {
+          "mean": 727.3333333333334,
+          "min": 701,
+          "max": 741,
+          "per_seed": {
+            "7": 741,
+            "19": 740,
+            "41": 701
+          }
+        },
+        "student_ece": {
+          "mean": 0.2279544898189707,
+          "min": 0.22466358556087976,
+          "max": 0.22992547563895224,
+          "per_seed": {
+            "7": 0.22992547563895224,
+            "19": 0.22466358556087976,
+            "41": 0.2292744082570801
+          }
+        },
+        "deployment_total_usd": {
+          "mean": 0.043714046680330854,
+          "min": 0.043676065464281676,
+          "max": 0.043737670546988135,
+          "per_seed": {
+            "7": 0.04372840402972275,
+            "19": 0.043676065464281676,
+            "41": 0.043737670546988135
+          }
+        },
+        "teacher_cost_including_warmup": {
+          "mean": 0.0434276,
+          "min": 0.0433893,
+          "max": 0.0434514,
+          "per_seed": {
+            "7": 0.0434421,
+            "19": 0.0433893,
+            "41": 0.0434514
+          }
+        }
+      },
+      "student_accuracy_by_class_mean": {
+        "ABBR": 0.005376344086021505,
+        "DESC": 0.8247619047619048,
+        "ENTY": 0.5915032679738562,
+        "HUM": 0.7755255255255256,
+        "LOC": 0.6633333333333333,
+        "NUM": 0.8209030948756976
+      },
+      "paired_delta_vs_confidence": {
+        "student_accuracy_before_feedback": {
+          "mean": -0.0009999999999999638,
+          "per_seed": {
+            "7": 0.0,
+            "19": -0.0044999999999999485,
+            "41": 0.0015000000000000568
+          }
+        },
+        "returned_accuracy": {
+          "mean": -0.009166666666666656,
+          "per_seed": {
+            "7": -0.012249999999999983,
+            "19": -0.010499999999999954,
+            "41": -0.004750000000000032
+          }
+        },
+        "bypass_errors": {
+          "mean": 40.333333333333336,
+          "per_seed": {
+            "7": 47,
+            "19": 46,
+            "41": 28
+          }
+        },
+        "student_ece": {
+          "mean": -0.0055102627479675275,
+          "per_seed": {
+            "7": -0.003734136826989337,
+            "19": -0.008889456113871902,
+            "41": -0.003907195303041344
+          }
+        },
+        "deployment_total_usd": {
+          "mean": -3.686113597611609e-05,
+          "per_seed": {
+            "7": -4.426449600117982e-05,
+            "19": -6.566764767774319e-05,
+            "41": -6.51264249425243e-07
+          }
+        },
+        "teacher_cost_including_warmup": {
+          "mean": -3.6099999999999556e-05,
+          "per_seed": {
+            "7": -4.4399999999999995e-05,
+            "19": -6.540000000000018e-05,
+            "41": 1.5000000000015001e-06
+          }
+        }
+      },
+      "audit_count_total": 448,
+      "audit_student_errors_total": 103,
+      "audit_teacher_disagreements_total": 86,
+      "audit_teacher_errors_total": 65,
+      "audit_student_error_teacher_correct_total": 57,
+      "audit_student_correct_teacher_wrong_total": 19,
+      "audit_both_wrong_total": 46,
+      "audits_at_least_0_8_total": 12,
+      "audit_mean_confidence": 0.5389247936475772,
+      "break_even_per_seed": {
+        "7": {
+          "first_cheaper_batch_boundary": 400,
+          "sustained_cheaper_batch_boundary_in_observed_horizon": 400,
+          "first_batch_slope_estimate_request": 203,
+          "first_batch_saving_usd_per_request": 3.4638103553210795e-05,
+          "definition": "strictly lower cumulative deployment cost; batches are atomic"
+        },
+        "19": {
+          "first_cheaper_batch_boundary": 400,
+          "sustained_cheaper_batch_boundary_in_observed_horizon": 400,
+          "first_batch_slope_estimate_request": 203,
+          "first_batch_saving_usd_per_request": 3.4588255215772305e-05,
+          "definition": "strictly lower cumulative deployment cost; batches are atomic"
+        },
+        "41": {
+          "first_cheaper_batch_boundary": 400,
+          "sustained_cheaper_batch_boundary_in_observed_horizon": 400,
+          "first_batch_slope_estimate_request": 203,
+          "first_batch_saving_usd_per_request": 3.469752861354589e-05,
+          "definition": "strictly lower cumulative deployment cost; batches are atomic"
+        }
+      },
+      "teacher_recorded_latency_p95_ms_mean": 1205.1353666853781,
+      "batch_replay_wall_median_ms_mean": 148.62177769343057,
+      "teacher_serial_batch_latency_median_ms_mean": 34104.341866710456,
+      "teacher_parallel_batch_max_median_ms_mean": 1281.457333350166,
+      "reliability_bins": [
+        {
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "count": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "count": 679,
+          "mean_confidence": 0.2756824210034189,
+          "accuracy": 0.39322533136966126
+        },
+        {
+          "count": 2895,
+          "mean_confidence": 0.35380813692415225,
+          "accuracy": 0.553713298791019
+        },
+        {
+          "count": 3097,
+          "mean_confidence": 0.4478766897545842,
+          "accuracy": 0.7142395866968033
+        },
+        {
+          "count": 2365,
+          "mean_confidence": 0.5475702410724335,
+          "accuracy": 0.8477801268498943
+        },
+        {
+          "count": 1647,
+          "mean_confidence": 0.6470008261862197,
+          "accuracy": 0.891317547055252
+        },
+        {
+          "count": 937,
+          "mean_confidence": 0.7434497395499056,
+          "accuracy": 0.871931696905016
+        },
+        {
+          "count": 348,
+          "mean_confidence": 0.8357188412362927,
+          "accuracy": 0.7873563218390804
+        },
+        {
+          "count": 32,
+          "mean_confidence": 0.9151861450794043,
+          "accuracy": 0.84375
+        }
+      ],
+      "audit_error_examples": [
+        {
+          "id": "trec-train-0688",
+          "text": "What is a fear of parasites ?",
+          "confidence": 0.9038553829658252,
+          "student": "DESC",
+          "teacher": "DESC",
+          "truth": "ENTY"
+        },
+        {
+          "id": "trec-train-2587",
+          "text": "What is a fear of punishment ?",
+          "confidence": 0.881158307927654,
+          "student": "DESC",
+          "teacher": "DESC",
+          "truth": "ENTY"
+        },
+        {
+          "id": "trec-train-4111",
+          "text": "What is a fear of women ?",
+          "confidence": 0.8364662216772933,
+          "student": "DESC",
+          "teacher": "DESC",
+          "truth": "ENTY"
+        },
+        {
+          "id": "trec-train-2587",
+          "text": "What is a fear of punishment ?",
+          "confidence": 0.8188225950832978,
+          "student": "DESC",
+          "teacher": "DESC",
+          "truth": "ENTY"
+        },
+        {
+          "id": "trec-train-0349",
+          "text": "What are the different approaches of systems analysis ?",
+          "confidence": 0.8177433933501419,
+          "student": "DESC",
+          "teacher": "DESC",
+          "truth": "ENTY"
+        },
+        {
+          "id": "trec-train-2579",
+          "text": "Where is former Pro wrestler Johnny `` Rubber Man '' Walker ?",
+          "confidence": 0.7524714415894751,
+          "student": "HUM",
+          "teacher": "LOC",
+          "truth": "LOC"
+        },
+        {
+          "id": "trec-train-2173",
+          "text": "What is a fear of glass ?",
+          "confidence": 0.740543857570143,
+          "student": "DESC",
+          "teacher": "DESC",
+          "truth": "ENTY"
+        },
+        {
+          "id": "trec-train-3266",
+          "text": "What is the procedure called for drilling a hole in your skull to acheive a higher consciousness ?",
+          "confidence": 0.7136441690192512,
+          "student": "DESC",
+          "teacher": "DESC",
+          "truth": "ENTY"
+        }
+      ]
+    }
+  },
+  "run_details": [
+    {
+      "seed": 7,
+      "policy": "confidence-a0",
+      "cost_curve": [
+        {
+          "requests": 200,
+          "batch": 0,
+          "deployment_cost_usd": 0.008725424924748001,
+          "always_teacher_cost_usd": 0.008648099999999999,
+          "teacher_cost_cumulative_usd": 0.008648099999999999,
+          "student_compute_cumulative_usd": 7.732492474800287e-05,
+          "student_accuracy_cumulative": null,
+          "returned_accuracy_cumulative": null,
+          "student_accuracy_batch": null,
+          "returned_accuracy_batch": null
+        },
+        {
+          "requests": 400,
+          "batch": 1,
+          "deployment_cost_usd": 0.010463088909689958,
+          "always_teacher_cost_usd": 0.0173124,
+          "teacher_cost_cumulative_usd": 0.010376999999999999,
+          "student_compute_cumulative_usd": 8.60889096899579e-05,
+          "student_accuracy_cumulative": 0.63,
+          "returned_accuracy_cumulative": 0.685,
+          "student_accuracy_batch": 0.63,
+          "returned_accuracy_batch": 0.685
+        },
+        {
+          "requests": 600,
+          "batch": 2,
+          "deployment_cost_usd": 0.012207196690942832,
+          "always_teacher_cost_usd": 0.0259596,
+          "teacher_cost_cumulative_usd": 0.012112499999999998,
+          "student_compute_cumulative_usd": 9.469669094283341e-05,
+          "student_accuracy_cumulative": 0.62,
+          "returned_accuracy_cumulative": 0.6925,
+          "student_accuracy_batch": 0.61,
+          "returned_accuracy_batch": 0.7
+        },
+        {
+          "requests": 800,
+          "batch": 3,
+          "deployment_cost_usd": 0.013948443675882771,
+          "always_teacher_cost_usd": 0.0345957,
+          "teacher_cost_cumulative_usd": 0.013844699999999998,
+          "student_compute_cumulative_usd": 0.00010374367588277286,
+          "student_accuracy_cumulative": 0.6533333333333333,
+          "returned_accuracy_cumulative": 0.7183333333333334,
+          "student_accuracy_batch": 0.72,
+          "returned_accuracy_batch": 0.77
+        },
+        {
+          "requests": 1000,
+          "batch": 4,
+          "deployment_cost_usd": 0.015695521868377145,
+          "always_teacher_cost_usd": 0.043239599999999996,
+          "teacher_cost_cumulative_usd": 0.015582599999999999,
+          "student_compute_cumulative_usd": 0.00011292186837714528,
+          "student_accuracy_cumulative": 0.6775,
+          "returned_accuracy_cumulative": 0.74625,
+          "student_accuracy_batch": 0.75,
+          "returned_accuracy_batch": 0.83
+        },
+        {
+          "requests": 1200,
+          "batch": 5,
+          "deployment_cost_usd": 0.01744620261090332,
+          "always_teacher_cost_usd": 0.051878099999999996,
+          "teacher_cost_cumulative_usd": 0.0173241,
+          "student_compute_cumulative_usd": 0.00012210261090331997,
+          "student_accuracy_cumulative": 0.69,
+          "returned_accuracy_cumulative": 0.757,
+          "student_accuracy_batch": 0.74,
+          "returned_accuracy_batch": 0.8
+        },
+        {
+          "requests": 1400,
+          "batch": 6,
+          "deployment_cost_usd": 0.019204124017566142,
+          "always_teacher_cost_usd": 0.0605253,
+          "teacher_cost_cumulative_usd": 0.0190725,
+          "student_compute_cumulative_usd": 0.000131624017566145,
+          "student_accuracy_cumulative": 0.6958333333333333,
+          "returned_accuracy_cumulative": 0.7633333333333333,
+          "student_accuracy_batch": 0.725,
+          "returned_accuracy_batch": 0.795
+        },
+        {
+          "requests": 1600,
+          "batch": 7,
+          "deployment_cost_usd": 0.020953103141084204,
+          "always_teacher_cost_usd": 0.0691905,
+          "teacher_cost_cumulative_usd": 0.020811299999999998,
+          "student_compute_cumulative_usd": 0.00014180314108420538,
+          "student_accuracy_cumulative": 0.7028571428571428,
+          "returned_accuracy_cumulative": 0.7742857142857142,
+          "student_accuracy_batch": 0.745,
+          "returned_accuracy_batch": 0.84
+        },
+        {
+          "requests": 1800,
+          "batch": 8,
+          "deployment_cost_usd": 0.022710880943516754,
+          "always_teacher_cost_usd": 0.0778929,
+          "teacher_cost_cumulative_usd": 0.0225591,
+          "student_compute_cumulative_usd": 0.00015178094351675503,
+          "student_accuracy_cumulative": 0.705625,
+          "returned_accuracy_cumulative": 0.77625,
+          "student_accuracy_batch": 0.725,
+          "returned_accuracy_batch": 0.79
+        },
+        {
+          "requests": 2000,
+          "batch": 9,
+          "deployment_cost_usd": 0.02446919579053783,
+          "always_teacher_cost_usd": 0.086577,
+          "teacher_cost_cumulative_usd": 0.024307199999999998,
+          "student_compute_cumulative_usd": 0.00016199579053783155,
+          "student_accuracy_cumulative": 0.6977777777777778,
+          "returned_accuracy_cumulative": 0.7722222222222223,
+          "student_accuracy_batch": 0.635,
+          "returned_accuracy_batch": 0.74
+        },
+        {
+          "requests": 2200,
+          "batch": 10,
+          "deployment_cost_usd": 0.02624009877182691,
+          "always_teacher_cost_usd": 0.095262,
+          "teacher_cost_cumulative_usd": 0.026067299999999998,
+          "student_compute_cumulative_usd": 0.00017279877182691254,
+          "student_accuracy_cumulative": 0.699,
+          "returned_accuracy_cumulative": 0.771,
+          "student_accuracy_batch": 0.71,
+          "returned_accuracy_batch": 0.76
+        },
+        {
+          "requests": 2400,
+          "batch": 11,
+          "deployment_cost_usd": 0.028000336859592807,
+          "always_teacher_cost_usd": 0.1039119,
+          "teacher_cost_cumulative_usd": 0.027817199999999997,
+          "student_compute_cumulative_usd": 0.00018313685959281024,
+          "student_accuracy_cumulative": 0.7040909090909091,
+          "returned_accuracy_cumulative": 0.7745454545454545,
+          "student_accuracy_batch": 0.755,
+          "returned_accuracy_batch": 0.81
+        },
+        {
+          "requests": 2600,
+          "batch": 12,
+          "deployment_cost_usd": 0.029755855636480404,
+          "always_teacher_cost_usd": 0.11256959999999999,
+          "teacher_cost_cumulative_usd": 0.029561999999999998,
+          "student_compute_cumulative_usd": 0.00019385563648040665,
+          "student_accuracy_cumulative": 0.7079166666666666,
+          "returned_accuracy_cumulative": 0.7775,
+          "student_accuracy_batch": 0.75,
+          "returned_accuracy_batch": 0.81
+        },
+        {
+          "requests": 2800,
+          "batch": 13,
+          "deployment_cost_usd": 0.0315070371532977,
+          "always_teacher_cost_usd": 0.1212273,
+          "teacher_cost_cumulative_usd": 0.0313023,
+          "student_compute_cumulative_usd": 0.00020473715329770735,
+          "student_accuracy_cumulative": 0.7123076923076923,
+          "returned_accuracy_cumulative": 0.7807692307692308,
+          "student_accuracy_batch": 0.765,
+          "returned_accuracy_batch": 0.82
+        },
+        {
+          "requests": 3000,
+          "batch": 14,
+          "deployment_cost_usd": 0.03324875534066963,
+          "always_teacher_cost_usd": 0.1298595,
+          "teacher_cost_cumulative_usd": 0.033033,
+          "student_compute_cumulative_usd": 0.00021575534066963073,
+          "student_accuracy_cumulative": 0.7142857142857143,
+          "returned_accuracy_cumulative": 0.7832142857142858,
+          "student_accuracy_batch": 0.74,
+          "returned_accuracy_batch": 0.815
+        },
+        {
+          "requests": 3200,
+          "batch": 15,
+          "deployment_cost_usd": 0.03500160771590167,
+          "always_teacher_cost_usd": 0.1384959,
+          "teacher_cost_cumulative_usd": 0.0347748,
+          "student_compute_cumulative_usd": 0.0002268077159016684,
+          "student_accuracy_cumulative": 0.714,
+          "returned_accuracy_cumulative": 0.786,
+          "student_accuracy_batch": 0.71,
+          "returned_accuracy_batch": 0.825
+        },
+        {
+          "requests": 3400,
+          "batch": 16,
+          "deployment_cost_usd": 0.03676042938362246,
+          "always_teacher_cost_usd": 0.147147,
+          "teacher_cost_cumulative_usd": 0.036522,
+          "student_compute_cumulative_usd": 0.00023842938362245652,
+          "student_accuracy_cumulative": 0.715,
+          "returned_accuracy_cumulative": 0.7859375,
+          "student_accuracy_batch": 0.73,
+          "returned_accuracy_batch": 0.785
+        },
+        {
+          "requests": 3600,
+          "batch": 17,
+          "deployment_cost_usd": 0.0385046550462931,
+          "always_teacher_cost_usd": 0.1557651,
+          "teacher_cost_cumulative_usd": 0.0382548,
+          "student_compute_cumulative_usd": 0.0002498550462931032,
+          "student_accuracy_cumulative": 0.7152941176470589,
+          "returned_accuracy_cumulative": 0.7867647058823529,
+          "student_accuracy_batch": 0.72,
+          "returned_accuracy_batch": 0.8
+        },
+        {
+          "requests": 3800,
+          "batch": 18,
+          "deployment_cost_usd": 0.04024461985260637,
+          "always_teacher_cost_usd": 0.164412,
+          "teacher_cost_cumulative_usd": 0.0399831,
+          "student_compute_cumulative_usd": 0.00026151985260636945,
+          "student_accuracy_cumulative": 0.7191666666666666,
+          "returned_accuracy_cumulative": 0.7888888888888889,
+          "student_accuracy_batch": 0.785,
+          "returned_accuracy_batch": 0.825
+        },
+        {
+          "requests": 4000,
+          "batch": 19,
+          "deployment_cost_usd": 0.0419936340823655,
+          "always_teacher_cost_usd": 0.1730775,
+          "teacher_cost_cumulative_usd": 0.0417201,
+          "student_compute_cumulative_usd": 0.0002735340823654971,
+          "student_accuracy_cumulative": 0.7197368421052631,
+          "returned_accuracy_cumulative": 0.7897368421052632,
+          "student_accuracy_batch": 0.73,
+          "returned_accuracy_batch": 0.805
+        },
+        {
+          "requests": 4200,
+          "batch": 20,
+          "deployment_cost_usd": 0.04377266852572394,
+          "always_teacher_cost_usd": 0.1817652,
+          "teacher_cost_cumulative_usd": 0.043486500000000004,
+          "student_compute_cumulative_usd": 0.0002861685257239312,
+          "student_accuracy_cumulative": 0.7215,
+          "returned_accuracy_cumulative": 0.79025,
+          "student_accuracy_batch": 0.755,
+          "returned_accuracy_batch": 0.8
+        }
+      ],
+      "break_even": {
+        "first_cheaper_batch_boundary": 400,
+        "sustained_cheaper_batch_boundary_in_observed_horizon": 400,
+        "first_batch_slope_estimate_request": 203,
+        "first_batch_saving_usd_per_request": 3.4633180075290215e-05,
+        "definition": "strictly lower cumulative deployment cost; batches are atomic"
+      },
+      "audit_mean_confidence": null,
+      "audit_median_confidence": null,
+      "batch_replay_wall_median_ms": 159.2249789973721,
+      "batch_replay_wall_p95_ms": 210.96008399035782
+    },
+    {
+      "seed": 7,
+      "policy": "adaptive-a10",
+      "cost_curve": [
+        {
+          "requests": 200,
+          "batch": 0,
+          "deployment_cost_usd": 0.008725334454863677,
+          "always_teacher_cost_usd": 0.008648099999999999,
+          "teacher_cost_cumulative_usd": 0.008648099999999999,
+          "student_compute_cumulative_usd": 7.723445486367888e-05,
+          "student_accuracy_cumulative": null,
+          "returned_accuracy_cumulative": null,
+          "student_accuracy_batch": null,
+          "returned_accuracy_batch": null
+        },
+        {
+          "requests": 400,
+          "batch": 1,
+          "deployment_cost_usd": 0.010462013744221519,
+          "always_teacher_cost_usd": 0.0173124,
+          "teacher_cost_cumulative_usd": 0.0103761,
+          "student_compute_cumulative_usd": 8.591374422151906e-05,
+          "student_accuracy_cumulative": 0.63,
+          "returned_accuracy_cumulative": 0.685,
+          "student_accuracy_batch": 0.63,
+          "returned_accuracy_batch": 0.685
+        },
+        {
+          "requests": 600,
+          "batch": 2,
+          "deployment_cost_usd": 0.012200724763922284,
+          "always_teacher_cost_usd": 0.0259596,
+          "teacher_cost_cumulative_usd": 0.0121062,
+          "student_compute_cumulative_usd": 9.452476392228467e-05,
+          "student_accuracy_cumulative": 0.6225,
+          "returned_accuracy_cumulative": 0.6875,
+          "student_accuracy_batch": 0.615,
+          "returned_accuracy_batch": 0.69
+        },
+        {
+          "requests": 800,
+          "batch": 3,
+          "deployment_cost_usd": 0.01393297029400701,
+          "always_teacher_cost_usd": 0.0345957,
+          "teacher_cost_cumulative_usd": 0.013829399999999999,
+          "student_compute_cumulative_usd": 0.00010357029400701222,
+          "student_accuracy_cumulative": 0.6616666666666666,
+          "returned_accuracy_cumulative": 0.7166666666666667,
+          "student_accuracy_batch": 0.74,
+          "returned_accuracy_batch": 0.775
+        },
+        {
+          "requests": 1000,
+          "batch": 4,
+          "deployment_cost_usd": 0.01567853590607659,
+          "always_teacher_cost_usd": 0.043239599999999996,
+          "teacher_cost_cumulative_usd": 0.015565799999999998,
+          "student_compute_cumulative_usd": 0.00011273590607659168,
+          "student_accuracy_cumulative": 0.6825,
+          "returned_accuracy_cumulative": 0.73625,
+          "student_accuracy_batch": 0.745,
+          "returned_accuracy_batch": 0.795
+        },
+        {
+          "requests": 1200,
+          "batch": 5,
+          "deployment_cost_usd": 0.017435819612433085,
+          "always_teacher_cost_usd": 0.051878099999999996,
+          "teacher_cost_cumulative_usd": 0.017313899999999997,
+          "student_compute_cumulative_usd": 0.00012191961243308875,
+          "student_accuracy_cumulative": 0.69,
+          "returned_accuracy_cumulative": 0.743,
+          "student_accuracy_batch": 0.72,
+          "returned_accuracy_batch": 0.77
+        },
+        {
+          "requests": 1400,
+          "batch": 6,
+          "deployment_cost_usd": 0.019186559832136456,
+          "always_teacher_cost_usd": 0.0605253,
+          "teacher_cost_cumulative_usd": 0.019055099999999995,
+          "student_compute_cumulative_usd": 0.00013145983213646106,
+          "student_accuracy_cumulative": 0.6958333333333333,
+          "returned_accuracy_cumulative": 0.7491666666666666,
+          "student_accuracy_batch": 0.725,
+          "returned_accuracy_batch": 0.78
+        },
+        {
+          "requests": 1600,
+          "batch": 7,
+          "deployment_cost_usd": 0.020936437863491045,
+          "always_teacher_cost_usd": 0.0691905,
+          "teacher_cost_cumulative_usd": 0.020794799999999995,
+          "student_compute_cumulative_usd": 0.00014163786349105067,
+          "student_accuracy_cumulative": 0.7,
+          "returned_accuracy_cumulative": 0.7514285714285714,
+          "student_accuracy_batch": 0.725,
+          "returned_accuracy_batch": 0.765
+        },
+        {
+          "requests": 1800,
+          "batch": 8,
+          "deployment_cost_usd": 0.022694492581361258,
+          "always_teacher_cost_usd": 0.0778929,
+          "teacher_cost_cumulative_usd": 0.022542899999999994,
+          "student_compute_cumulative_usd": 0.00015159258136126383,
+          "student_accuracy_cumulative": 0.7025,
+          "returned_accuracy_cumulative": 0.756875,
+          "student_accuracy_batch": 0.72,
+          "returned_accuracy_batch": 0.795
+        },
+        {
+          "requests": 2000,
+          "batch": 9,
+          "deployment_cost_usd": 0.024442718373280346,
+          "always_teacher_cost_usd": 0.086577,
+          "teacher_cost_cumulative_usd": 0.024280799999999995,
+          "student_compute_cumulative_usd": 0.00016191837328035036,
+          "student_accuracy_cumulative": 0.6966666666666667,
+          "returned_accuracy_cumulative": 0.7538888888888889,
+          "student_accuracy_batch": 0.65,
+          "returned_accuracy_batch": 0.73
+        },
+        {
+          "requests": 2200,
+          "batch": 10,
+          "deployment_cost_usd": 0.026209200404410368,
+          "always_teacher_cost_usd": 0.095262,
+          "teacher_cost_cumulative_usd": 0.026036399999999994,
+          "student_compute_cumulative_usd": 0.00017280040441037273,
+          "student_accuracy_cumulative": 0.7,
+          "returned_accuracy_cumulative": 0.7565,
+          "student_accuracy_batch": 0.73,
+          "returned_accuracy_batch": 0.78
+        },
+        {
+          "requests": 2400,
+          "batch": 11,
+          "deployment_cost_usd": 0.027954691817205498,
+          "always_teacher_cost_usd": 0.1039119,
+          "teacher_cost_cumulative_usd": 0.027771599999999994,
+          "student_compute_cumulative_usd": 0.0001830918172055034,
+          "student_accuracy_cumulative": 0.7027272727272728,
+          "returned_accuracy_cumulative": 0.76,
+          "student_accuracy_batch": 0.73,
+          "returned_accuracy_batch": 0.795
+        },
+        {
+          "requests": 2600,
+          "batch": 12,
+          "deployment_cost_usd": 0.029715927313945213,
+          "always_teacher_cost_usd": 0.11256959999999999,
+          "teacher_cost_cumulative_usd": 0.029522099999999992,
+          "student_compute_cumulative_usd": 0.00019382731394522126,
+          "student_accuracy_cumulative": 0.7066666666666667,
+          "returned_accuracy_cumulative": 0.7641666666666667,
+          "student_accuracy_batch": 0.75,
+          "returned_accuracy_batch": 0.81
+        },
+        {
+          "requests": 2800,
+          "batch": 13,
+          "deployment_cost_usd": 0.03147814628771593,
+          "always_teacher_cost_usd": 0.1212273,
+          "teacher_cost_cumulative_usd": 0.03127349999999999,
+          "student_compute_cumulative_usd": 0.0002046462877159421,
+          "student_accuracy_cumulative": 0.7107692307692308,
+          "returned_accuracy_cumulative": 0.7684615384615384,
+          "student_accuracy_batch": 0.76,
+          "returned_accuracy_batch": 0.82
+        },
+        {
+          "requests": 3000,
+          "batch": 14,
+          "deployment_cost_usd": 0.033221106921730394,
+          "always_teacher_cost_usd": 0.1298595,
+          "teacher_cost_cumulative_usd": 0.03300539999999999,
+          "student_compute_cumulative_usd": 0.00021570692173040394,
+          "student_accuracy_cumulative": 0.7153571428571428,
+          "returned_accuracy_cumulative": 0.7732142857142857,
+          "student_accuracy_batch": 0.775,
+          "returned_accuracy_batch": 0.835
+        },
+        {
+          "requests": 3200,
+          "batch": 15,
+          "deployment_cost_usd": 0.03496941111344536,
+          "always_teacher_cost_usd": 0.1384959,
+          "teacher_cost_cumulative_usd": 0.03474269999999999,
+          "student_compute_cumulative_usd": 0.00022671111344537673,
+          "student_accuracy_cumulative": 0.7163333333333334,
+          "returned_accuracy_cumulative": 0.775,
+          "student_accuracy_batch": 0.73,
+          "returned_accuracy_batch": 0.8
+        },
+        {
+          "requests": 3400,
+          "batch": 16,
+          "deployment_cost_usd": 0.03672522007646506,
+          "always_teacher_cost_usd": 0.147147,
+          "teacher_cost_cumulative_usd": 0.03648689999999999,
+          "student_compute_cumulative_usd": 0.00023832007646507313,
+          "student_accuracy_cumulative": 0.7178125,
+          "returned_accuracy_cumulative": 0.775,
+          "student_accuracy_batch": 0.74,
+          "returned_accuracy_batch": 0.775
+        },
+        {
+          "requests": 3600,
+          "batch": 17,
+          "deployment_cost_usd": 0.038463610009428446,
+          "always_teacher_cost_usd": 0.1557651,
+          "teacher_cost_cumulative_usd": 0.03821369999999999,
+          "student_compute_cumulative_usd": 0.00024991000942845454,
+          "student_accuracy_cumulative": 0.7176470588235294,
+          "returned_accuracy_cumulative": 0.7752941176470588,
+          "student_accuracy_batch": 0.715,
+          "returned_accuracy_batch": 0.78
+        },
+        {
+          "requests": 3800,
+          "batch": 18,
+          "deployment_cost_usd": 0.040212334300501584,
+          "always_teacher_cost_usd": 0.164412,
+          "teacher_cost_cumulative_usd": 0.03995069999999999,
+          "student_compute_cumulative_usd": 0.0002616343005015935,
+          "student_accuracy_cumulative": 0.7227777777777777,
+          "returned_accuracy_cumulative": 0.7797222222222222,
+          "student_accuracy_batch": 0.81,
+          "returned_accuracy_batch": 0.855
+        },
+        {
+          "requests": 4000,
+          "batch": 19,
+          "deployment_cost_usd": 0.04196769919286733,
+          "always_teacher_cost_usd": 0.1730775,
+          "teacher_cost_cumulative_usd": 0.041693999999999995,
+          "student_compute_cumulative_usd": 0.0002736991928673362,
+          "student_accuracy_cumulative": 0.7215789473684211,
+          "returned_accuracy_cumulative": 0.7784210526315789,
+          "student_accuracy_batch": 0.7,
+          "returned_accuracy_batch": 0.755
+        },
+        {
+          "requests": 4200,
+          "batch": 20,
+          "deployment_cost_usd": 0.04372840402972275,
+          "always_teacher_cost_usd": 0.1817652,
+          "teacher_cost_cumulative_usd": 0.0434421,
+          "student_compute_cumulative_usd": 0.0002863040297227498,
+          "student_accuracy_cumulative": 0.7215,
+          "returned_accuracy_cumulative": 0.778,
+          "student_accuracy_batch": 0.72,
+          "returned_accuracy_batch": 0.77
+        }
+      ],
+      "break_even": {
+        "first_cheaper_batch_boundary": 400,
+        "sustained_cheaper_batch_boundary_in_observed_horizon": 400,
+        "first_batch_slope_estimate_request": 203,
+        "first_batch_saving_usd_per_request": 3.4638103553210795e-05,
+        "definition": "strictly lower cumulative deployment cost; batches are atomic"
+      },
+      "audit_mean_confidence": 0.5381062836603078,
+      "audit_median_confidence": 0.5182987239774356,
+      "batch_replay_wall_median_ms": 148.408500070218,
+      "batch_replay_wall_p95_ms": 205.04912501201034
+    },
+    {
+      "seed": 19,
+      "policy": "confidence-a0",
+      "cost_curve": [
+        {
+          "requests": 200,
+          "batch": 0,
+          "deployment_cost_usd": 0.008725332005776345,
+          "always_teacher_cost_usd": 0.008648099999999999,
+          "teacher_cost_cumulative_usd": 0.008648099999999999,
+          "student_compute_cumulative_usd": 7.723200577634594e-05,
+          "student_accuracy_cumulative": null,
+          "returned_accuracy_cumulative": null,
+          "student_accuracy_batch": null,
+          "returned_accuracy_batch": null
+        },
+        {
+          "requests": 400,
+          "batch": 1,
+          "deployment_cost_usd": 0.010457928029734253,
+          "always_teacher_cost_usd": 0.0172986,
+          "teacher_cost_cumulative_usd": 0.010371899999999998,
+          "student_compute_cumulative_usd": 8.602802973425463e-05,
+          "student_accuracy_cumulative": 0.67,
+          "returned_accuracy_cumulative": 0.73,
+          "student_accuracy_batch": 0.67,
+          "returned_accuracy_batch": 0.73
+        },
+        {
+          "requests": 600,
+          "batch": 2,
+          "deployment_cost_usd": 0.012199034744143912,
+          "always_teacher_cost_usd": 0.0259299,
+          "teacher_cost_cumulative_usd": 0.012104099999999998,
+          "student_compute_cumulative_usd": 9.493474414391386e-05,
+          "student_accuracy_cumulative": 0.645,
+          "returned_accuracy_cumulative": 0.7275,
+          "student_accuracy_batch": 0.62,
+          "returned_accuracy_batch": 0.725
+        },
+        {
+          "requests": 800,
+          "batch": 3,
+          "deployment_cost_usd": 0.013955322371523618,
+          "always_teacher_cost_usd": 0.0346014,
+          "teacher_cost_cumulative_usd": 0.013851299999999997,
+          "student_compute_cumulative_usd": 0.00010402237152362204,
+          "student_accuracy_cumulative": 0.6716666666666666,
+          "returned_accuracy_cumulative": 0.75,
+          "student_accuracy_batch": 0.725,
+          "returned_accuracy_batch": 0.795
+        },
+        {
+          "requests": 1000,
+          "batch": 4,
+          "deployment_cost_usd": 0.015698305797966095,
+          "always_teacher_cost_usd": 0.0432501,
+          "teacher_cost_cumulative_usd": 0.015584999999999996,
+          "student_compute_cumulative_usd": 0.00011330579796609825,
+          "student_accuracy_cumulative": 0.68,
+          "returned_accuracy_cumulative": 0.755,
+          "student_accuracy_batch": 0.705,
+          "returned_accuracy_batch": 0.77
+        },
+        {
+          "requests": 1200,
+          "batch": 5,
+          "deployment_cost_usd": 0.017469625049073473,
+          "always_teacher_cost_usd": 0.0519201,
+          "teacher_cost_cumulative_usd": 0.017346899999999995,
+          "student_compute_cumulative_usd": 0.00012272504907347872,
+          "student_accuracy_cumulative": 0.697,
+          "returned_accuracy_cumulative": 0.77,
+          "student_accuracy_batch": 0.765,
+          "returned_accuracy_batch": 0.83
+        },
+        {
+          "requests": 1400,
+          "batch": 6,
+          "deployment_cost_usd": 0.019224575326191227,
+          "always_teacher_cost_usd": 0.0605676,
+          "teacher_cost_cumulative_usd": 0.019091999999999994,
+          "student_compute_cumulative_usd": 0.0001325753261912319,
+          "student_accuracy_cumulative": 0.7033333333333334,
+          "returned_accuracy_cumulative": 0.7783333333333333,
+          "student_accuracy_batch": 0.735,
+          "returned_accuracy_batch": 0.82
+        },
+        {
+          "requests": 1600,
+          "batch": 7,
+          "deployment_cost_usd": 0.020972923101294394,
+          "always_teacher_cost_usd": 0.0692013,
+          "teacher_cost_cumulative_usd": 0.020830499999999995,
+          "student_compute_cumulative_usd": 0.00014242310129439995,
+          "student_accuracy_cumulative": 0.7071428571428572,
+          "returned_accuracy_cumulative": 0.78,
+          "student_accuracy_batch": 0.73,
+          "returned_accuracy_batch": 0.79
+        },
+        {
+          "requests": 1800,
+          "batch": 8,
+          "deployment_cost_usd": 0.02272180480120075,
+          "always_teacher_cost_usd": 0.0778365,
+          "teacher_cost_cumulative_usd": 0.022569299999999994,
+          "student_compute_cumulative_usd": 0.0001525048012007558,
+          "student_accuracy_cumulative": 0.70625,
+          "returned_accuracy_cumulative": 0.78,
+          "student_accuracy_batch": 0.7,
+          "returned_accuracy_batch": 0.78
+        },
+        {
+          "requests": 2000,
+          "batch": 9,
+          "deployment_cost_usd": 0.02447171131658923,
+          "always_teacher_cost_usd": 0.08648399999999999,
+          "teacher_cost_cumulative_usd": 0.024308999999999994,
+          "student_compute_cumulative_usd": 0.000162711316589236,
+          "student_accuracy_cumulative": 0.71,
+          "returned_accuracy_cumulative": 0.7827777777777778,
+          "student_accuracy_batch": 0.74,
+          "returned_accuracy_batch": 0.805
+        },
+        {
+          "requests": 2200,
+          "batch": 10,
+          "deployment_cost_usd": 0.026224196435076383,
+          "always_teacher_cost_usd": 0.0951924,
+          "teacher_cost_cumulative_usd": 0.026051099999999994,
+          "student_compute_cumulative_usd": 0.0001730964350763906,
+          "student_accuracy_cumulative": 0.7105,
+          "returned_accuracy_cumulative": 0.784,
+          "student_accuracy_batch": 0.715,
+          "returned_accuracy_batch": 0.795
+        },
+        {
+          "requests": 2400,
+          "batch": 11,
+          "deployment_cost_usd": 0.027987209332402372,
+          "always_teacher_cost_usd": 0.1038654,
+          "teacher_cost_cumulative_usd": 0.027803399999999992,
+          "student_compute_cumulative_usd": 0.00018380933240237947,
+          "student_accuracy_cumulative": 0.7118181818181818,
+          "returned_accuracy_cumulative": 0.7827272727272727,
+          "student_accuracy_batch": 0.725,
+          "returned_accuracy_batch": 0.77
+        },
+        {
+          "requests": 2600,
+          "batch": 12,
+          "deployment_cost_usd": 0.029742228921268907,
+          "always_teacher_cost_usd": 0.11251109999999999,
+          "teacher_cost_cumulative_usd": 0.029547599999999993,
+          "student_compute_cumulative_usd": 0.0001946289212689138,
+          "student_accuracy_cumulative": 0.7133333333333334,
+          "returned_accuracy_cumulative": 0.7820833333333334,
+          "student_accuracy_batch": 0.73,
+          "returned_accuracy_batch": 0.775
+        },
+        {
+          "requests": 2800,
+          "batch": 13,
+          "deployment_cost_usd": 0.031488624586077874,
+          "always_teacher_cost_usd": 0.1211799,
+          "teacher_cost_cumulative_usd": 0.031283099999999994,
+          "student_compute_cumulative_usd": 0.00020552458607787816,
+          "student_accuracy_cumulative": 0.713076923076923,
+          "returned_accuracy_cumulative": 0.7830769230769231,
+          "student_accuracy_batch": 0.71,
+          "returned_accuracy_batch": 0.795
+        },
+        {
+          "requests": 3000,
+          "batch": 14,
+          "deployment_cost_usd": 0.03324667613953115,
+          "always_teacher_cost_usd": 0.1298412,
+          "teacher_cost_cumulative_usd": 0.03303,
+          "student_compute_cumulative_usd": 0.00021667613953115463,
+          "student_accuracy_cumulative": 0.7139285714285715,
+          "returned_accuracy_cumulative": 0.7825,
+          "student_accuracy_batch": 0.725,
+          "returned_accuracy_batch": 0.775
+        },
+        {
+          "requests": 3200,
+          "batch": 15,
+          "deployment_cost_usd": 0.03500438926703005,
+          "always_teacher_cost_usd": 0.1385187,
+          "teacher_cost_cumulative_usd": 0.0347766,
+          "student_compute_cumulative_usd": 0.00022778926703004727,
+          "student_accuracy_cumulative": 0.7133333333333334,
+          "returned_accuracy_cumulative": 0.7813333333333333,
+          "student_accuracy_batch": 0.705,
+          "returned_accuracy_batch": 0.765
+        },
+        {
+          "requests": 3400,
+          "batch": 16,
+          "deployment_cost_usd": 0.03675070093926789,
+          "always_teacher_cost_usd": 0.1471842,
+          "teacher_cost_cumulative_usd": 0.036511499999999995,
+          "student_compute_cumulative_usd": 0.00023920093926789725,
+          "student_accuracy_cumulative": 0.7165625,
+          "returned_accuracy_cumulative": 0.785,
+          "student_accuracy_batch": 0.765,
+          "returned_accuracy_batch": 0.84
+        },
+        {
+          "requests": 3600,
+          "batch": 17,
+          "deployment_cost_usd": 0.03850222928002141,
+          "always_teacher_cost_usd": 0.1558332,
+          "teacher_cost_cumulative_usd": 0.03825119999999999,
+          "student_compute_cumulative_usd": 0.0002510292800214186,
+          "student_accuracy_cumulative": 0.7179411764705882,
+          "returned_accuracy_cumulative": 0.7873529411764706,
+          "student_accuracy_batch": 0.74,
+          "returned_accuracy_batch": 0.825
+        },
+        {
+          "requests": 3800,
+          "batch": 18,
+          "deployment_cost_usd": 0.04025310639175378,
+          "always_teacher_cost_usd": 0.1644834,
+          "teacher_cost_cumulative_usd": 0.03999029999999999,
+          "student_compute_cumulative_usd": 0.0002628063917537877,
+          "student_accuracy_cumulative": 0.7172222222222222,
+          "returned_accuracy_cumulative": 0.785,
+          "student_accuracy_batch": 0.705,
+          "returned_accuracy_batch": 0.745
+        },
+        {
+          "requests": 4000,
+          "batch": 19,
+          "deployment_cost_usd": 0.04199550124385203,
+          "always_teacher_cost_usd": 0.173121,
+          "teacher_cost_cumulative_usd": 0.04172069999999999,
+          "student_compute_cumulative_usd": 0.0002748012438520381,
+          "student_accuracy_cumulative": 0.7197368421052631,
+          "returned_accuracy_cumulative": 0.7873684210526316,
+          "student_accuracy_batch": 0.765,
+          "returned_accuracy_batch": 0.83
+        },
+        {
+          "requests": 4200,
+          "batch": 20,
+          "deployment_cost_usd": 0.04374173311195941,
+          "always_teacher_cost_usd": 0.1817652,
+          "teacher_cost_cumulative_usd": 0.04345469999999999,
+          "student_compute_cumulative_usd": 0.00028703311195942064,
+          "student_accuracy_cumulative": 0.72275,
+          "returned_accuracy_cumulative": 0.78975,
+          "student_accuracy_batch": 0.78,
+          "returned_accuracy_batch": 0.835
+        }
+      ],
+      "break_even": {
+        "first_cheaper_batch_boundary": 400,
+        "sustained_cheaper_batch_boundary_in_observed_horizon": 400,
+        "first_batch_slope_estimate_request": 203,
+        "first_batch_saving_usd_per_request": 3.458951988021047e-05,
+        "definition": "strictly lower cumulative deployment cost; batches are atomic"
+      },
+      "audit_mean_confidence": null,
+      "audit_median_confidence": null,
+      "batch_replay_wall_median_ms": 150.98247898276895,
+      "batch_replay_wall_p95_ms": 210.12825006619096
+    },
+    {
+      "seed": 19,
+      "policy": "adaptive-a10",
+      "cost_curve": [
+        {
+          "requests": 200,
+          "batch": 0,
+          "deployment_cost_usd": 0.008725331370362115,
+          "always_teacher_cost_usd": 0.008648099999999999,
+          "teacher_cost_cumulative_usd": 0.008648099999999999,
+          "student_compute_cumulative_usd": 7.723137036211685e-05,
+          "student_accuracy_cumulative": null,
+          "returned_accuracy_cumulative": null,
+          "student_accuracy_batch": null,
+          "returned_accuracy_batch": null
+        },
+        {
+          "requests": 400,
+          "batch": 1,
+          "deployment_cost_usd": 0.010458180327207656,
+          "always_teacher_cost_usd": 0.0172986,
+          "teacher_cost_cumulative_usd": 0.010372199999999998,
+          "student_compute_cumulative_usd": 8.598032720765856e-05,
+          "student_accuracy_cumulative": 0.67,
+          "returned_accuracy_cumulative": 0.715,
+          "student_accuracy_batch": 0.67,
+          "returned_accuracy_batch": 0.715
+        },
+        {
+          "requests": 600,
+          "batch": 2,
+          "deployment_cost_usd": 0.012189983403065324,
+          "always_teacher_cost_usd": 0.0259299,
+          "teacher_cost_cumulative_usd": 0.012095099999999998,
+          "student_compute_cumulative_usd": 9.488340306532693e-05,
+          "student_accuracy_cumulative": 0.645,
+          "returned_accuracy_cumulative": 0.71,
+          "student_accuracy_batch": 0.62,
+          "returned_accuracy_batch": 0.705
+        },
+        {
+          "requests": 800,
+          "batch": 3,
+          "deployment_cost_usd": 0.013944248353359504,
+          "always_teacher_cost_usd": 0.0346014,
+          "teacher_cost_cumulative_usd": 0.013840199999999997,
+          "student_compute_cumulative_usd": 0.00010404835335950717,
+          "student_accuracy_cumulative": 0.6766666666666666,
+          "returned_accuracy_cumulative": 0.7416666666666667,
+          "student_accuracy_batch": 0.74,
+          "returned_accuracy_batch": 0.805
+        },
+        {
+          "requests": 1000,
+          "batch": 4,
+          "deployment_cost_usd": 0.015683359132800972,
+          "always_teacher_cost_usd": 0.0432501,
+          "teacher_cost_cumulative_usd": 0.015569999999999997,
+          "student_compute_cumulative_usd": 0.00011335913280097375,
+          "student_accuracy_cumulative": 0.6775,
+          "returned_accuracy_cumulative": 0.74375,
+          "student_accuracy_batch": 0.68,
+          "returned_accuracy_batch": 0.75
+        },
+        {
+          "requests": 1200,
+          "batch": 5,
+          "deployment_cost_usd": 0.01744565815507406,
+          "always_teacher_cost_usd": 0.0519201,
+          "teacher_cost_cumulative_usd": 0.017322599999999997,
+          "student_compute_cumulative_usd": 0.00012305815507406307,
+          "student_accuracy_cumulative": 0.691,
+          "returned_accuracy_cumulative": 0.759,
+          "student_accuracy_batch": 0.745,
+          "returned_accuracy_batch": 0.82
+        },
+        {
+          "requests": 1400,
+          "batch": 6,
+          "deployment_cost_usd": 0.019203175139329107,
+          "always_teacher_cost_usd": 0.0605676,
+          "teacher_cost_cumulative_usd": 0.019070399999999998,
+          "student_compute_cumulative_usd": 0.0001327751393291106,
+          "student_accuracy_cumulative": 0.7,
+          "returned_accuracy_cumulative": 0.7641666666666667,
+          "student_accuracy_batch": 0.745,
+          "returned_accuracy_batch": 0.79
+        },
+        {
+          "requests": 1600,
+          "batch": 7,
+          "deployment_cost_usd": 0.020954139069532293,
+          "always_teacher_cost_usd": 0.0692013,
+          "teacher_cost_cumulative_usd": 0.020811599999999996,
+          "student_compute_cumulative_usd": 0.0001425390695322955,
+          "student_accuracy_cumulative": 0.7,
+          "returned_accuracy_cumulative": 0.765,
+          "student_accuracy_batch": 0.7,
+          "returned_accuracy_batch": 0.77
+        },
+        {
+          "requests": 1800,
+          "batch": 8,
+          "deployment_cost_usd": 0.022689441506685965,
+          "always_teacher_cost_usd": 0.0778365,
+          "teacher_cost_cumulative_usd": 0.022536899999999995,
+          "student_compute_cumulative_usd": 0.0001525415066859704,
+          "student_accuracy_cumulative": 0.7,
+          "returned_accuracy_cumulative": 0.763125,
+          "student_accuracy_batch": 0.7,
+          "returned_accuracy_batch": 0.75
+        },
+        {
+          "requests": 2000,
+          "batch": 9,
+          "deployment_cost_usd": 0.024442540489256228,
+          "always_teacher_cost_usd": 0.08648399999999999,
+          "teacher_cost_cumulative_usd": 0.024279899999999997,
+          "student_compute_cumulative_usd": 0.000162640489256231,
+          "student_accuracy_cumulative": 0.7022222222222222,
+          "returned_accuracy_cumulative": 0.7661111111111111,
+          "student_accuracy_batch": 0.72,
+          "returned_accuracy_batch": 0.79
+        },
+        {
+          "requests": 2200,
+          "batch": 10,
+          "deployment_cost_usd": 0.026193980592292,
+          "always_teacher_cost_usd": 0.0951924,
+          "teacher_cost_cumulative_usd": 0.026020799999999997,
+          "student_compute_cumulative_usd": 0.00017318059229200357,
+          "student_accuracy_cumulative": 0.7055,
+          "returned_accuracy_cumulative": 0.769,
+          "student_accuracy_batch": 0.735,
+          "returned_accuracy_batch": 0.795
+        },
+        {
+          "requests": 2400,
+          "batch": 11,
+          "deployment_cost_usd": 0.027947494657579695,
+          "always_teacher_cost_usd": 0.1038654,
+          "teacher_cost_cumulative_usd": 0.027763799999999998,
+          "student_compute_cumulative_usd": 0.00018369465757969722,
+          "student_accuracy_cumulative": 0.7059090909090909,
+          "returned_accuracy_cumulative": 0.7681818181818182,
+          "student_accuracy_batch": 0.71,
+          "returned_accuracy_batch": 0.76
+        },
+        {
+          "requests": 2600,
+          "batch": 12,
+          "deployment_cost_usd": 0.029687811693265294,
+          "always_teacher_cost_usd": 0.11251109999999999,
+          "teacher_cost_cumulative_usd": 0.029493299999999997,
+          "student_compute_cumulative_usd": 0.00019451169326529784,
+          "student_accuracy_cumulative": 0.7075,
+          "returned_accuracy_cumulative": 0.7691666666666667,
+          "student_accuracy_batch": 0.725,
+          "returned_accuracy_batch": 0.78
+        },
+        {
+          "requests": 2800,
+          "batch": 13,
+          "deployment_cost_usd": 0.03142093143889147,
+          "always_teacher_cost_usd": 0.1211799,
+          "teacher_cost_cumulative_usd": 0.031215599999999996,
+          "student_compute_cumulative_usd": 0.00020533143889147216,
+          "student_accuracy_cumulative": 0.71,
+          "returned_accuracy_cumulative": 0.7715384615384615,
+          "student_accuracy_batch": 0.74,
+          "returned_accuracy_batch": 0.8
+        },
+        {
+          "requests": 3000,
+          "batch": 14,
+          "deployment_cost_usd": 0.0331729782854669,
+          "always_teacher_cost_usd": 0.1298412,
+          "teacher_cost_cumulative_usd": 0.03295649999999999,
+          "student_compute_cumulative_usd": 0.0002164782854669087,
+          "student_accuracy_cumulative": 0.7085714285714285,
+          "returned_accuracy_cumulative": 0.7707142857142857,
+          "student_accuracy_batch": 0.69,
+          "returned_accuracy_batch": 0.76
+        },
+        {
+          "requests": 3200,
+          "batch": 15,
+          "deployment_cost_usd": 0.03492440874785348,
+          "always_teacher_cost_usd": 0.1385187,
+          "teacher_cost_cumulative_usd": 0.03469679999999999,
+          "student_compute_cumulative_usd": 0.0002276087478534881,
+          "student_accuracy_cumulative": 0.7073333333333334,
+          "returned_accuracy_cumulative": 0.77,
+          "student_accuracy_batch": 0.69,
+          "returned_accuracy_batch": 0.76
+        },
+        {
+          "requests": 3400,
+          "batch": 16,
+          "deployment_cost_usd": 0.03667188371685215,
+          "always_teacher_cost_usd": 0.1471842,
+          "teacher_cost_cumulative_usd": 0.03643289999999999,
+          "student_compute_cumulative_usd": 0.00023898371685215594,
+          "student_accuracy_cumulative": 0.7096875,
+          "returned_accuracy_cumulative": 0.7734375,
+          "student_accuracy_batch": 0.745,
+          "returned_accuracy_batch": 0.825
+        },
+        {
+          "requests": 3600,
+          "batch": 17,
+          "deployment_cost_usd": 0.03842865932110843,
+          "always_teacher_cost_usd": 0.1558332,
+          "teacher_cost_cumulative_usd": 0.03817799999999999,
+          "student_compute_cumulative_usd": 0.0002506593211084363,
+          "student_accuracy_cumulative": 0.7120588235294117,
+          "returned_accuracy_cumulative": 0.7755882352941177,
+          "student_accuracy_batch": 0.75,
+          "returned_accuracy_batch": 0.81
+        },
+        {
+          "requests": 3800,
+          "batch": 18,
+          "deployment_cost_usd": 0.040178920545509075,
+          "always_teacher_cost_usd": 0.1644834,
+          "teacher_cost_cumulative_usd": 0.03991649999999999,
+          "student_compute_cumulative_usd": 0.0002624205455090899,
+          "student_accuracy_cumulative": 0.7141666666666666,
+          "returned_accuracy_cumulative": 0.775,
+          "student_accuracy_batch": 0.75,
+          "returned_accuracy_batch": 0.765
+        },
+        {
+          "requests": 4000,
+          "batch": 19,
+          "deployment_cost_usd": 0.04193013984077178,
+          "always_teacher_cost_usd": 0.173121,
+          "teacher_cost_cumulative_usd": 0.04165559999999999,
+          "student_compute_cumulative_usd": 0.0002745398407717913,
+          "student_accuracy_cumulative": 0.7160526315789474,
+          "returned_accuracy_cumulative": 0.7773684210526316,
+          "student_accuracy_batch": 0.75,
+          "returned_accuracy_batch": 0.82
+        },
+        {
+          "requests": 4200,
+          "batch": 20,
+          "deployment_cost_usd": 0.04367606546428166,
+          "always_teacher_cost_usd": 0.1817652,
+          "teacher_cost_cumulative_usd": 0.043389299999999985,
+          "student_compute_cumulative_usd": 0.00028676546428167975,
+          "student_accuracy_cumulative": 0.71825,
+          "returned_accuracy_cumulative": 0.77925,
+          "student_accuracy_batch": 0.76,
+          "returned_accuracy_batch": 0.815
+        }
+      ],
+      "break_even": {
+        "first_cheaper_batch_boundary": 400,
+        "sustained_cheaper_batch_boundary_in_observed_horizon": 400,
+        "first_batch_slope_estimate_request": 203,
+        "first_batch_saving_usd_per_request": 3.4588255215772305e-05,
+        "definition": "strictly lower cumulative deployment cost; batches are atomic"
+      },
+      "audit_mean_confidence": 0.5351895322214444,
+      "audit_median_confidence": 0.519833712672978,
+      "batch_replay_wall_median_ms": 149.89587501622736,
+      "batch_replay_wall_p95_ms": 211.7049579974264
+    },
+    {
+      "seed": 41,
+      "policy": "confidence-a0",
+      "cost_curve": [
+        {
+          "requests": 200,
+          "batch": 0,
+          "deployment_cost_usd": 0.008725352313666071,
+          "always_teacher_cost_usd": 0.008648099999999999,
+          "teacher_cost_cumulative_usd": 0.008648099999999999,
+          "student_compute_cumulative_usd": 7.725231366607154e-05,
+          "student_accuracy_cumulative": null,
+          "returned_accuracy_cumulative": null,
+          "student_accuracy_batch": null,
+          "returned_accuracy_batch": null
+        },
+        {
+          "requests": 400,
+          "batch": 1,
+          "deployment_cost_usd": 0.01045355778656817,
+          "always_teacher_cost_usd": 0.0173157,
+          "teacher_cost_cumulative_usd": 0.010367399999999999,
+          "student_compute_cumulative_usd": 8.615778656817138e-05,
+          "student_accuracy_cumulative": 0.605,
+          "returned_accuracy_cumulative": 0.705,
+          "student_accuracy_batch": 0.605,
+          "returned_accuracy_batch": 0.705
+        },
+        {
+          "requests": 600,
+          "batch": 2,
+          "deployment_cost_usd": 0.012200862952970525,
+          "always_teacher_cost_usd": 0.0259776,
+          "teacher_cost_cumulative_usd": 0.0121056,
+          "student_compute_cumulative_usd": 9.526295297052612e-05,
+          "student_accuracy_cumulative": 0.64,
+          "returned_accuracy_cumulative": 0.725,
+          "student_accuracy_batch": 0.675,
+          "returned_accuracy_batch": 0.745
+        },
+        {
+          "requests": 800,
+          "batch": 3,
+          "deployment_cost_usd": 0.013956580307797223,
+          "always_teacher_cost_usd": 0.0346434,
+          "teacher_cost_cumulative_usd": 0.013851599999999999,
+          "student_compute_cumulative_usd": 0.00010498030779722479,
+          "student_accuracy_cumulative": 0.675,
+          "returned_accuracy_cumulative": 0.7583333333333333,
+          "student_accuracy_batch": 0.745,
+          "returned_accuracy_batch": 0.825
+        },
+        {
+          "requests": 1000,
+          "batch": 4,
+          "deployment_cost_usd": 0.015700504634725193,
+          "always_teacher_cost_usd": 0.0433005,
+          "teacher_cost_cumulative_usd": 0.015584999999999998,
+          "student_compute_cumulative_usd": 0.00011550463472519429,
+          "student_accuracy_cumulative": 0.68125,
+          "returned_accuracy_cumulative": 0.7625,
+          "student_accuracy_batch": 0.7,
+          "returned_accuracy_batch": 0.775
+        },
+        {
+          "requests": 1200,
+          "batch": 5,
+          "deployment_cost_usd": 0.017450408378382874,
+          "always_teacher_cost_usd": 0.0519711,
+          "teacher_cost_cumulative_usd": 0.0173253,
+          "student_compute_cumulative_usd": 0.0001251083783828756,
+          "student_accuracy_cumulative": 0.686,
+          "returned_accuracy_cumulative": 0.764,
+          "student_accuracy_batch": 0.705,
+          "returned_accuracy_batch": 0.77
+        },
+        {
+          "requests": 1400,
+          "batch": 6,
+          "deployment_cost_usd": 0.019216716948635318,
+          "always_teacher_cost_usd": 0.0606351,
+          "teacher_cost_cumulative_usd": 0.019082099999999998,
+          "student_compute_cumulative_usd": 0.00013461694863532042,
+          "student_accuracy_cumulative": 0.69,
+          "returned_accuracy_cumulative": 0.7716666666666666,
+          "student_accuracy_batch": 0.71,
+          "returned_accuracy_batch": 0.81
+        },
+        {
+          "requests": 1600,
+          "batch": 7,
+          "deployment_cost_usd": 0.020952163006409362,
+          "always_teacher_cost_usd": 0.06928619999999999,
+          "teacher_cost_cumulative_usd": 0.0208077,
+          "student_compute_cumulative_usd": 0.00014446300640936208,
+          "student_accuracy_cumulative": 0.6964285714285714,
+          "returned_accuracy_cumulative": 0.7714285714285715,
+          "student_accuracy_batch": 0.735,
+          "returned_accuracy_batch": 0.77
+        },
+        {
+          "requests": 1800,
+          "batch": 8,
+          "deployment_cost_usd": 0.02270683932257919,
+          "always_teacher_cost_usd": 0.0779184,
+          "teacher_cost_cumulative_usd": 0.0225525,
+          "student_compute_cumulative_usd": 0.00015433932257918968,
+          "student_accuracy_cumulative": 0.699375,
+          "returned_accuracy_cumulative": 0.775625,
+          "student_accuracy_batch": 0.72,
+          "returned_accuracy_batch": 0.805
+        },
+        {
+          "requests": 2000,
+          "batch": 9,
+          "deployment_cost_usd": 0.024451208355823168,
+          "always_teacher_cost_usd": 0.0865494,
+          "teacher_cost_cumulative_usd": 0.0242868,
+          "student_compute_cumulative_usd": 0.0001644083558231676,
+          "student_accuracy_cumulative": 0.7033333333333334,
+          "returned_accuracy_cumulative": 0.7805555555555556,
+          "student_accuracy_batch": 0.735,
+          "returned_accuracy_batch": 0.82
+        },
+        {
+          "requests": 2200,
+          "batch": 10,
+          "deployment_cost_usd": 0.02620610044879442,
+          "always_teacher_cost_usd": 0.095208,
+          "teacher_cost_cumulative_usd": 0.0260313,
+          "student_compute_cumulative_usd": 0.00017480044879441962,
+          "student_accuracy_cumulative": 0.714,
+          "returned_accuracy_cumulative": 0.7875,
+          "student_accuracy_batch": 0.81,
+          "returned_accuracy_batch": 0.85
+        },
+        {
+          "requests": 2400,
+          "batch": 11,
+          "deployment_cost_usd": 0.02795543356087619,
+          "always_teacher_cost_usd": 0.103875,
+          "teacher_cost_cumulative_usd": 0.0277701,
+          "student_compute_cumulative_usd": 0.00018533356087619253,
+          "student_accuracy_cumulative": 0.7163636363636363,
+          "returned_accuracy_cumulative": 0.7859090909090909,
+          "student_accuracy_batch": 0.74,
+          "returned_accuracy_batch": 0.77
+        },
+        {
+          "requests": 2600,
+          "batch": 12,
+          "deployment_cost_usd": 0.029694431469062293,
+          "always_teacher_cost_usd": 0.1125354,
+          "teacher_cost_cumulative_usd": 0.029498399999999998,
+          "student_compute_cumulative_usd": 0.0001960314690622967,
+          "student_accuracy_cumulative": 0.7195833333333334,
+          "returned_accuracy_cumulative": 0.7883333333333333,
+          "student_accuracy_batch": 0.755,
+          "returned_accuracy_batch": 0.815
+        },
+        {
+          "requests": 2800,
+          "batch": 13,
+          "deployment_cost_usd": 0.03146629350341157,
+          "always_teacher_cost_usd": 0.1212042,
+          "teacher_cost_cumulative_usd": 0.0312594,
+          "student_compute_cumulative_usd": 0.0002068935034115704,
+          "student_accuracy_cumulative": 0.72,
+          "returned_accuracy_cumulative": 0.79,
+          "student_accuracy_batch": 0.725,
+          "returned_accuracy_batch": 0.81
+        },
+        {
+          "requests": 3000,
+          "batch": 14,
+          "deployment_cost_usd": 0.03322281399811653,
+          "always_teacher_cost_usd": 0.12986219999999998,
+          "teacher_cost_cumulative_usd": 0.0330048,
+          "student_compute_cumulative_usd": 0.00021801399811652948,
+          "student_accuracy_cumulative": 0.7207142857142858,
+          "returned_accuracy_cumulative": 0.7917857142857143,
+          "student_accuracy_batch": 0.73,
+          "returned_accuracy_batch": 0.815
+        },
+        {
+          "requests": 3200,
+          "batch": 15,
+          "deployment_cost_usd": 0.034984614688163246,
+          "always_teacher_cost_usd": 0.1385112,
+          "teacher_cost_cumulative_usd": 0.0347553,
+          "student_compute_cumulative_usd": 0.00022931468816324345,
+          "student_accuracy_cumulative": 0.7223333333333334,
+          "returned_accuracy_cumulative": 0.7923333333333333,
+          "student_accuracy_batch": 0.745,
+          "returned_accuracy_batch": 0.8
+        },
+        {
+          "requests": 3400,
+          "batch": 16,
+          "deployment_cost_usd": 0.036726991343276214,
+          "always_teacher_cost_usd": 0.1471902,
+          "teacher_cost_cumulative_usd": 0.0364863,
+          "student_compute_cumulative_usd": 0.0002406913432762143,
+          "student_accuracy_cumulative": 0.7228125,
+          "returned_accuracy_cumulative": 0.79125,
+          "student_accuracy_batch": 0.73,
+          "returned_accuracy_batch": 0.775
+        },
+        {
+          "requests": 3600,
+          "batch": 17,
+          "deployment_cost_usd": 0.038464856607545284,
+          "always_teacher_cost_usd": 0.1558398,
+          "teacher_cost_cumulative_usd": 0.038212499999999996,
+          "student_compute_cumulative_usd": 0.000252356607545284,
+          "student_accuracy_cumulative": 0.7220588235294118,
+          "returned_accuracy_cumulative": 0.7911764705882353,
+          "student_accuracy_batch": 0.71,
+          "returned_accuracy_batch": 0.79
+        },
+        {
+          "requests": 3800,
+          "batch": 18,
+          "deployment_cost_usd": 0.04022843955113498,
+          "always_teacher_cost_usd": 0.1644993,
+          "teacher_cost_cumulative_usd": 0.0399642,
+          "student_compute_cumulative_usd": 0.00026423955113498665,
+          "student_accuracy_cumulative": 0.7258333333333333,
+          "returned_accuracy_cumulative": 0.7936111111111112,
+          "student_accuracy_batch": 0.79,
+          "returned_accuracy_batch": 0.835
+        },
+        {
+          "requests": 4000,
+          "batch": 19,
+          "deployment_cost_usd": 0.04198310184265864,
+          "always_teacher_cost_usd": 0.17311379999999998,
+          "teacher_cost_cumulative_usd": 0.0417069,
+          "student_compute_cumulative_usd": 0.0002762018426586439,
+          "student_accuracy_cumulative": 0.7263157894736842,
+          "returned_accuracy_cumulative": 0.7926315789473685,
+          "student_accuracy_batch": 0.735,
+          "returned_accuracy_batch": 0.775
+        },
+        {
+          "requests": 4200,
+          "batch": 20,
+          "deployment_cost_usd": 0.04373832181123756,
+          "always_teacher_cost_usd": 0.1817652,
+          "teacher_cost_cumulative_usd": 0.0434499,
+          "student_compute_cumulative_usd": 0.00028842181123755876,
+          "student_accuracy_cumulative": 0.727,
+          "returned_accuracy_cumulative": 0.79225,
+          "student_accuracy_batch": 0.74,
+          "returned_accuracy_batch": 0.785
+        }
+      ],
+      "break_even": {
+        "first_cheaper_batch_boundary": 400,
+        "sustained_cheaper_batch_boundary_in_observed_horizon": 400,
+        "first_batch_slope_estimate_request": 203,
+        "first_batch_saving_usd_per_request": 3.4696972635489505e-05,
+        "definition": "strictly lower cumulative deployment cost; batches are atomic"
+      },
+      "audit_mean_confidence": null,
+      "audit_median_confidence": null,
+      "batch_replay_wall_median_ms": 156.94539656396955,
+      "batch_replay_wall_p95_ms": 208.57779204379767
+    },
+    {
+      "seed": 41,
+      "policy": "adaptive-a10",
+      "cost_curve": [
+        {
+          "requests": 200,
+          "batch": 0,
+          "deployment_cost_usd": 0.008725334446750176,
+          "always_teacher_cost_usd": 0.008648099999999999,
+          "teacher_cost_cumulative_usd": 0.008648099999999999,
+          "student_compute_cumulative_usd": 7.723444675017769e-05,
+          "student_accuracy_cumulative": null,
+          "returned_accuracy_cumulative": null,
+          "student_accuracy_batch": null,
+          "returned_accuracy_batch": null
+        },
+        {
+          "requests": 400,
+          "batch": 1,
+          "deployment_cost_usd": 0.010453428724041,
+          "always_teacher_cost_usd": 0.0173157,
+          "teacher_cost_cumulative_usd": 0.010367399999999999,
+          "student_compute_cumulative_usd": 8.602872404100159e-05,
+          "student_accuracy_cumulative": 0.605,
+          "returned_accuracy_cumulative": 0.7,
+          "student_accuracy_batch": 0.605,
+          "returned_accuracy_batch": 0.7
+        },
+        {
+          "requests": 600,
+          "batch": 2,
+          "deployment_cost_usd": 0.012203894465665506,
+          "always_teacher_cost_usd": 0.0259776,
+          "teacher_cost_cumulative_usd": 0.012108899999999999,
+          "student_compute_cumulative_usd": 9.49944656655079e-05,
+          "student_accuracy_cumulative": 0.6275,
+          "returned_accuracy_cumulative": 0.7125,
+          "student_accuracy_batch": 0.65,
+          "returned_accuracy_batch": 0.725
+        },
+        {
+          "requests": 800,
+          "batch": 3,
+          "deployment_cost_usd": 0.013956052937407884,
+          "always_teacher_cost_usd": 0.0346434,
+          "teacher_cost_cumulative_usd": 0.013851899999999999,
+          "student_compute_cumulative_usd": 0.00010415293740788599,
+          "student_accuracy_cumulative": 0.665,
+          "returned_accuracy_cumulative": 0.745,
+          "student_accuracy_batch": 0.74,
+          "returned_accuracy_batch": 0.81
+        },
+        {
+          "requests": 1000,
+          "batch": 4,
+          "deployment_cost_usd": 0.01571518566198724,
+          "always_teacher_cost_usd": 0.0433005,
+          "teacher_cost_cumulative_usd": 0.015601799999999999,
+          "student_compute_cumulative_usd": 0.00011338566198724098,
+          "student_accuracy_cumulative": 0.67125,
+          "returned_accuracy_cumulative": 0.74875,
+          "student_accuracy_batch": 0.69,
+          "returned_accuracy_batch": 0.76
+        },
+        {
+          "requests": 1200,
+          "batch": 5,
+          "deployment_cost_usd": 0.017464139921808678,
+          "always_teacher_cost_usd": 0.0519711,
+          "teacher_cost_cumulative_usd": 0.017341199999999998,
+          "student_compute_cumulative_usd": 0.00012293992180868185,
+          "student_accuracy_cumulative": 0.684,
+          "returned_accuracy_cumulative": 0.755,
+          "student_accuracy_batch": 0.735,
+          "returned_accuracy_batch": 0.78
+        },
+        {
+          "requests": 1400,
+          "batch": 6,
+          "deployment_cost_usd": 0.01922501777018559,
+          "always_teacher_cost_usd": 0.0606351,
+          "teacher_cost_cumulative_usd": 0.019092599999999998,
+          "student_compute_cumulative_usd": 0.00013241777018559172,
+          "student_accuracy_cumulative": 0.6875,
+          "returned_accuracy_cumulative": 0.7625,
+          "student_accuracy_batch": 0.705,
+          "returned_accuracy_batch": 0.8
+        },
+        {
+          "requests": 1600,
+          "batch": 7,
+          "deployment_cost_usd": 0.02096801189347782,
+          "always_teacher_cost_usd": 0.06928619999999999,
+          "teacher_cost_cumulative_usd": 0.0208257,
+          "student_compute_cumulative_usd": 0.00014231189347782086,
+          "student_accuracy_cumulative": 0.6921428571428572,
+          "returned_accuracy_cumulative": 0.7642857142857142,
+          "student_accuracy_batch": 0.72,
+          "returned_accuracy_batch": 0.775
+        },
+        {
+          "requests": 1800,
+          "batch": 8,
+          "deployment_cost_usd": 0.022711588724324702,
+          "always_teacher_cost_usd": 0.0779184,
+          "teacher_cost_cumulative_usd": 0.0225594,
+          "student_compute_cumulative_usd": 0.00015218872432470158,
+          "student_accuracy_cumulative": 0.695625,
+          "returned_accuracy_cumulative": 0.769375,
+          "student_accuracy_batch": 0.72,
+          "returned_accuracy_batch": 0.805
+        },
+        {
+          "requests": 2000,
+          "batch": 9,
+          "deployment_cost_usd": 0.024453610281377852,
+          "always_teacher_cost_usd": 0.0865494,
+          "teacher_cost_cumulative_usd": 0.024291300000000002,
+          "student_compute_cumulative_usd": 0.00016231028137784885,
+          "student_accuracy_cumulative": 0.6994444444444444,
+          "returned_accuracy_cumulative": 0.775,
+          "student_accuracy_batch": 0.73,
+          "returned_accuracy_batch": 0.82
+        },
+        {
+          "requests": 2200,
+          "batch": 10,
+          "deployment_cost_usd": 0.02620253438706861,
+          "always_teacher_cost_usd": 0.095208,
+          "teacher_cost_cumulative_usd": 0.026029800000000002,
+          "student_compute_cumulative_usd": 0.00017273438706860665,
+          "student_accuracy_cumulative": 0.7085,
+          "returned_accuracy_cumulative": 0.7805,
+          "student_accuracy_batch": 0.79,
+          "returned_accuracy_batch": 0.83
+        },
+        {
+          "requests": 2400,
+          "batch": 11,
+          "deployment_cost_usd": 0.02794463783119354,
+          "always_teacher_cost_usd": 0.103875,
+          "teacher_cost_cumulative_usd": 0.027761400000000002,
+          "student_compute_cumulative_usd": 0.00018323783119353581,
+          "student_accuracy_cumulative": 0.7113636363636363,
+          "returned_accuracy_cumulative": 0.7790909090909091,
+          "student_accuracy_batch": 0.74,
+          "returned_accuracy_batch": 0.765
+        },
+        {
+          "requests": 2600,
+          "batch": 12,
+          "deployment_cost_usd": 0.029701657918501972,
+          "always_teacher_cost_usd": 0.1125354,
+          "teacher_cost_cumulative_usd": 0.0295077,
+          "student_compute_cumulative_usd": 0.00019395791850197188,
+          "student_accuracy_cumulative": 0.715,
+          "returned_accuracy_cumulative": 0.7808333333333334,
+          "student_accuracy_batch": 0.755,
+          "returned_accuracy_batch": 0.8
+        },
+        {
+          "requests": 2800,
+          "batch": 13,
+          "deployment_cost_usd": 0.03147139359249767,
+          "always_teacher_cost_usd": 0.1212042,
+          "teacher_cost_cumulative_usd": 0.0312666,
+          "student_compute_cumulative_usd": 0.00020479359249766773,
+          "student_accuracy_cumulative": 0.7180769230769231,
+          "returned_accuracy_cumulative": 0.7842307692307692,
+          "student_accuracy_batch": 0.755,
+          "returned_accuracy_batch": 0.825
+        },
+        {
+          "requests": 3000,
+          "batch": 14,
+          "deployment_cost_usd": 0.03322761529427038,
+          "always_teacher_cost_usd": 0.12986219999999998,
+          "teacher_cost_cumulative_usd": 0.0330117,
+          "student_compute_cumulative_usd": 0.00021591529427038089,
+          "student_accuracy_cumulative": 0.7185714285714285,
+          "returned_accuracy_cumulative": 0.7853571428571429,
+          "student_accuracy_batch": 0.725,
+          "returned_accuracy_batch": 0.8
+        },
+        {
+          "requests": 3200,
+          "batch": 15,
+          "deployment_cost_usd": 0.03498133962221995,
+          "always_teacher_cost_usd": 0.1385112,
+          "teacher_cost_cumulative_usd": 0.034754099999999996,
+          "student_compute_cumulative_usd": 0.0002272396222199531,
+          "student_accuracy_cumulative": 0.721,
+          "returned_accuracy_cumulative": 0.7866666666666666,
+          "student_accuracy_batch": 0.755,
+          "returned_accuracy_batch": 0.805
+        },
+        {
+          "requests": 3400,
+          "batch": 16,
+          "deployment_cost_usd": 0.03672753470893457,
+          "always_teacher_cost_usd": 0.1471902,
+          "teacher_cost_cumulative_usd": 0.036488999999999994,
+          "student_compute_cumulative_usd": 0.00023853470893457537,
+          "student_accuracy_cumulative": 0.7215625,
+          "returned_accuracy_cumulative": 0.7853125,
+          "student_accuracy_batch": 0.73,
+          "returned_accuracy_batch": 0.765
+        },
+        {
+          "requests": 3600,
+          "batch": 17,
+          "deployment_cost_usd": 0.038481900857097705,
+          "always_teacher_cost_usd": 0.1558398,
+          "teacher_cost_cumulative_usd": 0.03823169999999999,
+          "student_compute_cumulative_usd": 0.00025020085709771215,
+          "student_accuracy_cumulative": 0.7223529411764706,
+          "returned_accuracy_cumulative": 0.7852941176470588,
+          "student_accuracy_batch": 0.735,
+          "returned_accuracy_batch": 0.785
+        },
+        {
+          "requests": 3800,
+          "batch": 18,
+          "deployment_cost_usd": 0.0402479514966457,
+          "always_teacher_cost_usd": 0.1644993,
+          "teacher_cost_cumulative_usd": 0.039985799999999995,
+          "student_compute_cumulative_usd": 0.0002621514966457089,
+          "student_accuracy_cumulative": 0.7258333333333333,
+          "returned_accuracy_cumulative": 0.7880555555555555,
+          "student_accuracy_batch": 0.785,
+          "returned_accuracy_batch": 0.835
+        },
+        {
+          "requests": 4000,
+          "batch": 19,
+          "deployment_cost_usd": 0.04199625835751247,
+          "always_teacher_cost_usd": 0.17311379999999998,
+          "teacher_cost_cumulative_usd": 0.041722199999999994,
+          "student_compute_cumulative_usd": 0.0002740583575124783,
+          "student_accuracy_cumulative": 0.7273684210526316,
+          "returned_accuracy_cumulative": 0.7878947368421053,
+          "student_accuracy_batch": 0.755,
+          "returned_accuracy_batch": 0.785
+        },
+        {
+          "requests": 4200,
+          "batch": 20,
+          "deployment_cost_usd": 0.04373767054698813,
+          "always_teacher_cost_usd": 0.1817652,
+          "teacher_cost_cumulative_usd": 0.043451399999999994,
+          "student_compute_cumulative_usd": 0.0002862705469881324,
+          "student_accuracy_cumulative": 0.7285,
+          "returned_accuracy_cumulative": 0.7875,
+          "student_accuracy_batch": 0.75,
+          "returned_accuracy_batch": 0.78
+        }
+      ],
+      "break_even": {
+        "first_cheaper_batch_boundary": 400,
+        "sustained_cheaper_batch_boundary_in_observed_horizon": 400,
+        "first_batch_slope_estimate_request": 203,
+        "first_batch_saving_usd_per_request": 3.469752861354589e-05,
+        "definition": "strictly lower cumulative deployment cost; batches are atomic"
+      },
+      "audit_mean_confidence": 0.5434785650609794,
+      "audit_median_confidence": 0.5359728051205215,
+      "batch_replay_wall_median_ms": 147.5609579938464,
+      "batch_replay_wall_p95_ms": 206.52445789892226
+    }
+  ]
+}

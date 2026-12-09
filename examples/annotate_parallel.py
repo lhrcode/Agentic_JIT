@@ -157,6 +157,9 @@ class _CoordinatedTeacher(DeepSeekTeacher):
         if self.config.key(example.text) in self._store.annotations:
             return super()._one(example)
         payload_bytes = len(_json(self.config.request(example.text)).encode("utf-8"))
+        if self.config.repair_on_invalid:
+            payload_bytes = max(payload_bytes, len(_json(
+                self.config.repair_request(example.text, "X" * 1024)).encode("utf-8")))
         if payload_bytes > self.limits.max_input_bytes:
             raise BudgetExceeded("serialized request exceeds max_input_bytes")
         per_attempt = _price(0, payload_bytes + 1024, self.config.max_output_tokens)

@@ -1,0 +1,1472 @@
+{
+  "schema_version": 1,
+  "reference": "always DeepSeek on the same 200 warmup and 4000 scored requests",
+  "reference_api_usd": 0.1817652,
+  "reference_accuracy": 0.86725,
+  "source_sha256": {
+    "baseline_summary": "f4efd4f0508ddedaa57b1609b6418999f1c324522b415ade714a6c1806828da5",
+    "economics_config": "7bfe68ba079f21c1096ec3f63b0971d13a8a5b6778e377a67c2ae42f780d17b4"
+  },
+  "hardware_scenario": {
+    "purchase_usd": 1200,
+    "residual_usd": 200,
+    "useful_life_years": 3,
+    "service_share": 0.1,
+    "incremental_active_watts": 25,
+    "electricity_usd_per_kwh": 0.25
+  },
+  "horizon_days": 30,
+  "allocated_depreciation_30_days_usd": 2.73972602739726,
+  "methods": {
+    "fixed_cap40": {
+      "per_seed": [
+        {
+          "seed": 7,
+          "stream_teacher_calls": 800,
+          "student_accuracy": 0.76375,
+          "returned_accuracy": 0.8185,
+          "warmup_teacher_usd": 0.008648099999999999,
+          "stream_teacher_usd": 0.0348684,
+          "validation_teacher_usd": 0.003109199999999999,
+          "warmup_cpu_seconds": 6.394085374078713,
+          "stream_cpu_seconds": 16.68802334575316,
+          "observed_deployment_usd_including_validation": 0.047266869686661994,
+          "batch_cost_curve_cpu_proxy": [
+            {
+              "requests": 200,
+              "method_usd": 0.011934913482613297,
+              "always_teacher_usd": 0.008648099999999999
+            },
+            {
+              "requests": 400,
+              "method_usd": 0.013675093814754779,
+              "always_teacher_usd": 0.0173124
+            },
+            {
+              "requests": 600,
+              "method_usd": 0.01542905733351242,
+              "always_teacher_usd": 0.0259596
+            },
+            {
+              "requests": 800,
+              "method_usd": 0.017180185509402614,
+              "always_teacher_usd": 0.0345957
+            },
+            {
+              "requests": 1000,
+              "method_usd": 0.01894346154750214,
+              "always_teacher_usd": 0.043239599999999996
+            },
+            {
+              "requests": 1200,
+              "method_usd": 0.020707497728571618,
+              "always_teacher_usd": 0.051878099999999996
+            },
+            {
+              "requests": 1400,
+              "method_usd": 0.02246567302528178,
+              "always_teacher_usd": 0.0605253
+            },
+            {
+              "requests": 1600,
+              "method_usd": 0.0242400068692541,
+              "always_teacher_usd": 0.0691905
+            },
+            {
+              "requests": 1800,
+              "method_usd": 0.026017321767372,
+              "always_teacher_usd": 0.0778929
+            },
+            {
+              "requests": 2000,
+              "method_usd": 0.027780677744789973,
+              "always_teacher_usd": 0.086577
+            },
+            {
+              "requests": 2200,
+              "method_usd": 0.02955860187264422,
+              "always_teacher_usd": 0.095262
+            },
+            {
+              "requests": 2400,
+              "method_usd": 0.03132168281936877,
+              "always_teacher_usd": 0.1039119
+            },
+            {
+              "requests": 2600,
+              "method_usd": 0.03309991294221487,
+              "always_teacher_usd": 0.11256959999999999
+            },
+            {
+              "requests": 2800,
+              "method_usd": 0.03487035246496233,
+              "always_teacher_usd": 0.1212273
+            },
+            {
+              "requests": 3000,
+              "method_usd": 0.03662758012971626,
+              "always_teacher_usd": 0.1298595
+            },
+            {
+              "requests": 3200,
+              "method_usd": 0.03839965521139048,
+              "always_teacher_usd": 0.1384959
+            },
+            {
+              "requests": 3400,
+              "method_usd": 0.04018229915434701,
+              "always_teacher_usd": 0.147147
+            },
+            {
+              "requests": 3600,
+              "method_usd": 0.04194308109400688,
+              "always_teacher_usd": 0.1557651
+            },
+            {
+              "requests": 3800,
+              "method_usd": 0.0437119858380814,
+              "always_teacher_usd": 0.164412
+            },
+            {
+              "requests": 4000,
+              "method_usd": 0.045493087980874675,
+              "always_teacher_usd": 0.1730775
+            },
+            {
+              "requests": 4200,
+              "method_usd": 0.047266869686661994,
+              "always_teacher_usd": 0.1817652
+            }
+          ],
+          "first_cheaper_request_cpu_proxy": 400,
+          "sustained_cheaper_request_cpu_proxy": 400,
+          "manifest_sha256": "1f544bb93d8af2cb3ae60a10cf3aaf83b32d7b9187aa92a0934699bc8694a5a4",
+          "metrics_sha256": "1051af920f7e757d9fa1cbc253e71c577a526e444020538db3535c706031b588",
+          "usage_sha256": "22e07d2a684d6c609ecb0f0667979023fafedcf099612fd1a8bf4b6c321a0cb9"
+        },
+        {
+          "seed": 19,
+          "stream_teacher_calls": 800,
+          "student_accuracy": 0.756,
+          "returned_accuracy": 0.81475,
+          "warmup_teacher_usd": 0.008648099999999999,
+          "stream_teacher_usd": 0.0348846,
+          "validation_teacher_usd": 0.003109199999999999,
+          "warmup_cpu_seconds": 6.397435789112933,
+          "stream_cpu_seconds": 16.410989902948884,
+          "observed_deployment_usd_including_validation": 0.04727546738033505,
+          "batch_cost_curve_cpu_proxy": [
+            {
+              "requests": 200,
+              "method_usd": 0.01193500654969758,
+              "always_teacher_usd": 0.008648099999999999
+            },
+            {
+              "requests": 400,
+              "method_usd": 0.013685478213355542,
+              "always_teacher_usd": 0.0172986
+            },
+            {
+              "requests": 600,
+              "method_usd": 0.015439711115595587,
+              "always_teacher_usd": 0.0259299
+            },
+            {
+              "requests": 800,
+              "method_usd": 0.017213013412277534,
+              "always_teacher_usd": 0.0346014
+            },
+            {
+              "requests": 1000,
+              "method_usd": 0.018965882113378733,
+              "always_teacher_usd": 0.0432501
+            },
+            {
+              "requests": 1200,
+              "method_usd": 0.020742768763622473,
+              "always_teacher_usd": 0.0519201
+            },
+            {
+              "requests": 1400,
+              "method_usd": 0.02250560207211669,
+              "always_teacher_usd": 0.0605676
+            },
+            {
+              "requests": 1600,
+              "method_usd": 0.024271394427707163,
+              "always_teacher_usd": 0.0692013
+            },
+            {
+              "requests": 1800,
+              "method_usd": 0.026018471251825447,
+              "always_teacher_usd": 0.0778365
+            },
+            {
+              "requests": 2000,
+              "method_usd": 0.02778775122126228,
+              "always_teacher_usd": 0.08648399999999999
+            },
+            {
+              "requests": 2200,
+              "method_usd": 0.029564878990126314,
+              "always_teacher_usd": 0.0951924
+            },
+            {
+              "requests": 2400,
+              "method_usd": 0.031341678941579715,
+              "always_teacher_usd": 0.1038654
+            },
+            {
+              "requests": 2600,
+              "method_usd": 0.033097906095409385,
+              "always_teacher_usd": 0.11251109999999999
+            },
+            {
+              "requests": 2800,
+              "method_usd": 0.03487229076680301,
+              "always_teacher_usd": 0.1211799
+            },
+            {
+              "requests": 3000,
+              "method_usd": 0.03664160435563966,
+              "always_teacher_usd": 0.1298412
+            },
+            {
+              "requests": 3200,
+              "method_usd": 0.03841618180865674,
+              "always_teacher_usd": 0.1385187
+            },
+            {
+              "requests": 3400,
+              "method_usd": 0.04018827487220146,
+              "always_teacher_usd": 0.1471842
+            },
+            {
+              "requests": 3600,
+              "method_usd": 0.04196263589784596,
+              "always_teacher_usd": 0.1558332
+            },
+            {
+              "requests": 3800,
+              "method_usd": 0.04374580196172486,
+              "always_teacher_usd": 0.1644834
+            },
+            {
+              "requests": 4000,
+              "method_usd": 0.04550809680197969,
+              "always_teacher_usd": 0.173121
+            },
+            {
+              "requests": 4200,
+              "method_usd": 0.04727546738033505,
+              "always_teacher_usd": 0.1817652
+            }
+          ],
+          "first_cheaper_request_cpu_proxy": 400,
+          "sustained_cheaper_request_cpu_proxy": 400,
+          "manifest_sha256": "0a0ce5467676e830b822caeedbf944f7e30c922affff4a93a9fc66e53ce26288",
+          "metrics_sha256": "e0cbc9236ce1398d1c65d9bf07934ef5f7bf4d5275967a927c1744382b5f5214",
+          "usage_sha256": "4e807ad8b7db0cf062259c6b405ba642a05a61c6db76b382685ba0db99bf5d03"
+        },
+        {
+          "seed": 41,
+          "stream_teacher_calls": 800,
+          "student_accuracy": 0.753,
+          "returned_accuracy": 0.81225,
+          "warmup_teacher_usd": 0.008648099999999999,
+          "stream_teacher_usd": 0.0348402,
+          "validation_teacher_usd": 0.003109199999999999,
+          "warmup_cpu_seconds": 6.400136914104223,
+          "stream_cpu_seconds": 16.41747524323931,
+          "observed_deployment_usd_including_validation": 0.04723132255992621,
+          "batch_cost_curve_cpu_proxy": [
+            {
+              "requests": 200,
+              "method_usd": 0.011935081580947337,
+              "always_teacher_usd": 0.008648099999999999
+            },
+            {
+              "requests": 400,
+              "method_usd": 0.013694622069747732,
+              "always_teacher_usd": 0.0173157
+            },
+            {
+              "requests": 600,
+              "method_usd": 0.015447371794978782,
+              "always_teacher_usd": 0.0259776
+            },
+            {
+              "requests": 800,
+              "method_usd": 0.017214892622051003,
+              "always_teacher_usd": 0.0346434
+            },
+            {
+              "requests": 1000,
+              "method_usd": 0.018985496764406303,
+              "always_teacher_usd": 0.0433005
+            },
+            {
+              "requests": 1200,
+              "method_usd": 0.020740854394730494,
+              "always_teacher_usd": 0.0519711
+            },
+            {
+              "requests": 1400,
+              "method_usd": 0.022517088581786252,
+              "always_teacher_usd": 0.0606351
+            },
+            {
+              "requests": 1600,
+              "method_usd": 0.024282042064566033,
+              "always_teacher_usd": 0.06928619999999999
+            },
+            {
+              "requests": 1800,
+              "method_usd": 0.02603893665061776,
+              "always_teacher_usd": 0.0779184
+            },
+            {
+              "requests": 2000,
+              "method_usd": 0.02779229173481358,
+              "always_teacher_usd": 0.0865494
+            },
+            {
+              "requests": 2200,
+              "method_usd": 0.029552296144954217,
+              "always_teacher_usd": 0.095208
+            },
+            {
+              "requests": 2400,
+              "method_usd": 0.03132231390692557,
+              "always_teacher_usd": 0.103875
+            },
+            {
+              "requests": 2600,
+              "method_usd": 0.033087033159682804,
+              "always_teacher_usd": 0.1125354
+            },
+            {
+              "requests": 2800,
+              "method_usd": 0.03487580518213672,
+              "always_teacher_usd": 0.1212042
+            },
+            {
+              "requests": 3000,
+              "method_usd": 0.03663909237364747,
+              "always_teacher_usd": 0.12986219999999998
+            },
+            {
+              "requests": 3200,
+              "method_usd": 0.038406133552107646,
+              "always_teacher_usd": 0.1385112
+            },
+            {
+              "requests": 3400,
+              "method_usd": 0.04016945083954674,
+              "always_teacher_usd": 0.1471902
+            },
+            {
+              "requests": 3600,
+              "method_usd": 0.04192783328408683,
+              "always_teacher_usd": 0.1558398
+            },
+            {
+              "requests": 3800,
+              "method_usd": 0.043700294731074805,
+              "always_teacher_usd": 0.1644993
+            },
+            {
+              "requests": 4000,
+              "method_usd": 0.04546610205661235,
+              "always_teacher_usd": 0.17311379999999998
+            },
+            {
+              "requests": 4200,
+              "method_usd": 0.04723132255992621,
+              "always_teacher_usd": 0.1817652
+            }
+          ],
+          "first_cheaper_request_cpu_proxy": 400,
+          "sustained_cheaper_request_cpu_proxy": 400,
+          "manifest_sha256": "37d3bcb1809fdb11ea66efe672c87024cf198dbfd2dbcc31f9b41f2c46a2627e",
+          "metrics_sha256": "12eba4a0a5f1e59d815ac52b58f63ff73f7542a7aaa05b0ae5beaa5ad6db59bd",
+          "usage_sha256": "7b5c180557b297d71666f16bd25479f53e5870d23551a0c8be11bdcf1c9d5642"
+        }
+      ],
+      "mean": {
+        "stream_teacher_calls": 800,
+        "student_accuracy": 0.7575833333333334,
+        "returned_accuracy": 0.8151666666666667,
+        "warmup_teacher_usd": 0.008648099999999999,
+        "stream_teacher_usd": 0.034864400000000004,
+        "validation_teacher_usd": 0.003109199999999999,
+        "warmup_cpu_seconds": 6.3972193590986235,
+        "stream_cpu_seconds": 16.50549616398045,
+        "observed_deployment_usd_including_validation": 0.04725788654230775
+      },
+      "scenario_model": {
+        "returned_accuracy": 0.8151666666666667,
+        "reference_accuracy": 0.86725,
+        "reference_warmup_teacher_usd": 0.008648099999999999,
+        "reference_stream_teacher_usd_per_request": 4.3279274999999996e-05,
+        "warmup_teacher_usd": 0.011757299999999998,
+        "stream_teacher_usd_per_request": 8.716100000000001e-06,
+        "warmup_student_cpu_seconds": 6.3972193590986235,
+        "stream_student_cpu_seconds_per_request": 0.004126374040995112
+      },
+      "student_handled_fraction": 0.8,
+      "teacher_api_savings_observed_usd": 0.1351435,
+      "error_loss_break_even_observed_usd": 0.0006456351045969237,
+      "modeled_hardware_scenarios": {
+        "0.0": {
+          "break_even_daily_requests": 2646,
+          "at_1000_per_day": {
+            "daily_requests": 1000,
+            "horizon_days": 30,
+            "future_requests": 30000,
+            "reference_api_usd": 1.30702635,
+            "method_api_usd": 0.2732403,
+            "allocated_depreciation_usd": 2.73972602739726,
+            "incremental_electricity_usd": 0.0002260215982447083,
+            "additional_errors_estimate": 1562.4999999999977,
+            "assumed_loss_per_additional_error_usd": 0.0,
+            "net_benefit_usd": -1.7061659989955051
+          },
+          "at_10000_per_day": {
+            "daily_requests": 10000,
+            "horizon_days": 30,
+            "future_requests": 300000,
+            "reference_api_usd": 12.992430599999999,
+            "method_api_usd": 2.6265873000000006,
+            "allocated_depreciation_usd": 2.73972602739726,
+            "incremental_electricity_usd": 0.0021602594299611672,
+            "additional_errors_estimate": 15624.999999999978,
+            "assumed_loss_per_additional_error_usd": 0.0,
+            "net_benefit_usd": 7.6239570131727765
+          }
+        },
+        "0.0005": {
+          "break_even_daily_requests": 10739,
+          "at_1000_per_day": {
+            "daily_requests": 1000,
+            "horizon_days": 30,
+            "future_requests": 30000,
+            "reference_api_usd": 1.30702635,
+            "method_api_usd": 0.2732403,
+            "allocated_depreciation_usd": 2.73972602739726,
+            "incremental_electricity_usd": 0.0002260215982447083,
+            "additional_errors_estimate": 1562.4999999999977,
+            "assumed_loss_per_additional_error_usd": 0.0005,
+            "net_benefit_usd": -2.487415998995504
+          },
+          "at_10000_per_day": {
+            "daily_requests": 10000,
+            "horizon_days": 30,
+            "future_requests": 300000,
+            "reference_api_usd": 12.992430599999999,
+            "method_api_usd": 2.6265873000000006,
+            "allocated_depreciation_usd": 2.73972602739726,
+            "incremental_electricity_usd": 0.0021602594299611672,
+            "additional_errors_estimate": 15624.999999999978,
+            "assumed_loss_per_additional_error_usd": 0.0005,
+            "net_benefit_usd": -0.18854298682721282
+          }
+        },
+        "0.001": {
+          "break_even_daily_requests": null,
+          "at_1000_per_day": {
+            "daily_requests": 1000,
+            "horizon_days": 30,
+            "future_requests": 30000,
+            "reference_api_usd": 1.30702635,
+            "method_api_usd": 0.2732403,
+            "allocated_depreciation_usd": 2.73972602739726,
+            "incremental_electricity_usd": 0.0002260215982447083,
+            "additional_errors_estimate": 1562.4999999999977,
+            "assumed_loss_per_additional_error_usd": 0.001,
+            "net_benefit_usd": -3.2686659989955027
+          },
+          "at_10000_per_day": {
+            "daily_requests": 10000,
+            "horizon_days": 30,
+            "future_requests": 300000,
+            "reference_api_usd": 12.992430599999999,
+            "method_api_usd": 2.6265873000000006,
+            "allocated_depreciation_usd": 2.73972602739726,
+            "incremental_electricity_usd": 0.0021602594299611672,
+            "additional_errors_estimate": 15624.999999999978,
+            "assumed_loss_per_additional_error_usd": 0.001,
+            "net_benefit_usd": -8.001042986827201
+          }
+        }
+      }
+    },
+    "threshold_095_cap40": {
+      "per_seed": [
+        {
+          "seed": 7,
+          "stream_teacher_calls": 800,
+          "student_accuracy": 0.76375,
+          "returned_accuracy": 0.8185,
+          "warmup_teacher_usd": 0.008648099999999999,
+          "stream_teacher_usd": 0.0348684,
+          "validation_teacher_usd": 0.003109199999999999,
+          "warmup_cpu_seconds": 6.395540833007544,
+          "stream_cpu_seconds": 16.185928706862715,
+          "observed_deployment_usd_including_validation": 0.047252963042774175,
+          "batch_cost_curve_cpu_proxy": [
+            {
+              "requests": 200,
+              "method_usd": 0.011934953912027986,
+              "always_teacher_usd": 0.008648099999999999
+            },
+            {
+              "requests": 400,
+              "method_usd": 0.01367479284846521,
+              "always_teacher_usd": 0.0173124
+            },
+            {
+              "requests": 600,
+              "method_usd": 0.015428306793988837,
+              "always_teacher_usd": 0.0259596
+            },
+            {
+              "requests": 800,
+              "method_usd": 0.01717900261861217,
+              "always_teacher_usd": 0.0345957
+            },
+            {
+              "requests": 1000,
+              "method_usd": 0.018941661913535926,
+              "always_teacher_usd": 0.043239599999999996
+            },
+            {
+              "requests": 1200,
+              "method_usd": 0.020705013567687433,
+              "always_teacher_usd": 0.051878099999999996
+            },
+            {
+              "requests": 1400,
+              "method_usd": 0.022462072474271927,
+              "always_teacher_usd": 0.0605253
+            },
+            {
+              "requests": 1600,
+              "method_usd": 0.0242359360802762,
+              "always_teacher_usd": 0.0691905
+            },
+            {
+              "requests": 1800,
+              "method_usd": 0.026012689636170743,
+              "always_teacher_usd": 0.0778929
+            },
+            {
+              "requests": 2000,
+              "method_usd": 0.02777528395148945,
+              "always_teacher_usd": 0.086577
+            },
+            {
+              "requests": 2200,
+              "method_usd": 0.029552703609775563,
+              "always_teacher_usd": 0.095262
+            },
+            {
+              "requests": 2400,
+              "method_usd": 0.03131596202848958,
+              "always_teacher_usd": 0.1039119
+            },
+            {
+              "requests": 2600,
+              "method_usd": 0.033094360551342565,
+              "always_teacher_usd": 0.11256959999999999
+            },
+            {
+              "requests": 2800,
+              "method_usd": 0.034864077195608495,
+              "always_teacher_usd": 0.1212273
+            },
+            {
+              "requests": 3000,
+              "method_usd": 0.03662058167548594,
+              "always_teacher_usd": 0.1298595
+            },
+            {
+              "requests": 3200,
+              "method_usd": 0.038389209046085435,
+              "always_teacher_usd": 0.1384959
+            },
+            {
+              "requests": 3400,
+              "method_usd": 0.040171105614286516,
+              "always_teacher_usd": 0.147147
+            },
+            {
+              "requests": 3600,
+              "method_usd": 0.041930853623162324,
+              "always_teacher_usd": 0.1557651
+            },
+            {
+              "requests": 3800,
+              "method_usd": 0.043699738168652455,
+              "always_teacher_usd": 0.164412
+            },
+            {
+              "requests": 4000,
+              "method_usd": 0.04548031335882834,
+              "always_teacher_usd": 0.1730775
+            },
+            {
+              "requests": 4200,
+              "method_usd": 0.047252963042774175,
+              "always_teacher_usd": 0.1817652
+            }
+          ],
+          "first_cheaper_request_cpu_proxy": 400,
+          "sustained_cheaper_request_cpu_proxy": 400,
+          "manifest_sha256": "1c7c493bfd1be8f3ab3692b1d93d0b88cd4bd7f37b7a23a1ce09f03db86075c0",
+          "metrics_sha256": "a9834c52a3f44622e1b998b3528cc924c63e449b55a720577b5fb316abd13084",
+          "usage_sha256": "f4da2d217877a7f92d58e90cccba672d2d54528d1ce57cbfa47067728f65eeb0"
+        },
+        {
+          "seed": 19,
+          "stream_teacher_calls": 800,
+          "student_accuracy": 0.756,
+          "returned_accuracy": 0.81475,
+          "warmup_teacher_usd": 0.008648099999999999,
+          "stream_teacher_usd": 0.0348846,
+          "validation_teacher_usd": 0.003109199999999999,
+          "warmup_cpu_seconds": 6.390334540163167,
+          "stream_cpu_seconds": 16.070855090923352,
+          "observed_deployment_usd_including_validation": 0.047265821934196844,
+          "batch_cost_curve_cpu_proxy": [
+            {
+              "requests": 200,
+              "method_usd": 0.011934809292782308,
+              "always_teacher_usd": 0.008648099999999999
+            },
+            {
+              "requests": 400,
+              "method_usd": 0.013684530931366266,
+              "always_teacher_usd": 0.0172986
+            },
+            {
+              "requests": 600,
+              "method_usd": 0.015438392623045876,
+              "always_teacher_usd": 0.0259299
+            },
+            {
+              "requests": 800,
+              "method_usd": 0.017211320180377795,
+              "always_teacher_usd": 0.0346014
+            },
+            {
+              "requests": 1000,
+              "method_usd": 0.018964015168826853,
+              "always_teacher_usd": 0.0432501
+            },
+            {
+              "requests": 1200,
+              "method_usd": 0.020740635615150983,
+              "always_teacher_usd": 0.0519201
+            },
+            {
+              "requests": 1400,
+              "method_usd": 0.02250389391856566,
+              "always_teacher_usd": 0.0605676
+            },
+            {
+              "requests": 1600,
+              "method_usd": 0.024269545542686472,
+              "always_teacher_usd": 0.0692013
+            },
+            {
+              "requests": 1800,
+              "method_usd": 0.0260163681214518,
+              "always_teacher_usd": 0.0778365
+            },
+            {
+              "requests": 2000,
+              "method_usd": 0.027784996672024033,
+              "always_teacher_usd": 0.08648399999999999
+            },
+            {
+              "requests": 2200,
+              "method_usd": 0.02956163790305933,
+              "always_teacher_usd": 0.0951924
+            },
+            {
+              "requests": 2400,
+              "method_usd": 0.03133813206921873,
+              "always_teacher_usd": 0.1038654
+            },
+            {
+              "requests": 2600,
+              "method_usd": 0.03309400545268632,
+              "always_teacher_usd": 0.11251109999999999
+            },
+            {
+              "requests": 2800,
+              "method_usd": 0.03486757894023001,
+              "always_teacher_usd": 0.1211799
+            },
+            {
+              "requests": 3000,
+              "method_usd": 0.03663503065885744,
+              "always_teacher_usd": 0.1298412
+            },
+            {
+              "requests": 3200,
+              "method_usd": 0.03840940797730756,
+              "always_teacher_usd": 0.1385187
+            },
+            {
+              "requests": 3400,
+              "method_usd": 0.0401811360384023,
+              "always_teacher_usd": 0.1471842
+            },
+            {
+              "requests": 3600,
+              "method_usd": 0.04195551402286467,
+              "always_teacher_usd": 0.1558332
+            },
+            {
+              "requests": 3800,
+              "method_usd": 0.043738032486044805,
+              "always_teacher_usd": 0.1644834
+            },
+            {
+              "requests": 4000,
+              "method_usd": 0.045500024303768344,
+              "always_teacher_usd": 0.173121
+            },
+            {
+              "requests": 4200,
+              "method_usd": 0.047265821934196844,
+              "always_teacher_usd": 0.1817652
+            }
+          ],
+          "first_cheaper_request_cpu_proxy": 400,
+          "sustained_cheaper_request_cpu_proxy": 400,
+          "manifest_sha256": "559ff7374d44bbf61db9726b644f6370382b420ef97353decf2fbf753fd163fe",
+          "metrics_sha256": "5d391e605786b90d1aeb7e2a749107aca22a59ceed1b862bc83383166064d3a4",
+          "usage_sha256": "a06eb9e7213f6efc5da850aa196118efdbb02eee41ad735bb7cc5b763be3bdb5"
+        },
+        {
+          "seed": 41,
+          "stream_teacher_calls": 800,
+          "student_accuracy": 0.753,
+          "returned_accuracy": 0.81225,
+          "warmup_teacher_usd": 0.008648099999999999,
+          "stream_teacher_usd": 0.0348402,
+          "validation_teacher_usd": 0.003109199999999999,
+          "warmup_cpu_seconds": 6.3893022070406005,
+          "stream_cpu_seconds": 16.06678610644812,
+          "observed_deployment_usd_including_validation": 0.047221280230930245,
+          "batch_cost_curve_cpu_proxy": [
+            {
+              "requests": 200,
+              "method_usd": 0.011934780616862237,
+              "always_teacher_usd": 0.008648099999999999
+            },
+            {
+              "requests": 400,
+              "method_usd": 0.013694361090393865,
+              "always_teacher_usd": 0.0173157
+            },
+            {
+              "requests": 600,
+              "method_usd": 0.015446991834689002,
+              "always_teacher_usd": 0.0259776
+            },
+            {
+              "requests": 800,
+              "method_usd": 0.01721421027467204,
+              "always_teacher_usd": 0.0346434
+            },
+            {
+              "requests": 1000,
+              "method_usd": 0.018985709830603114,
+              "always_teacher_usd": 0.0433005
+            },
+            {
+              "requests": 1200,
+              "method_usd": 0.020741051120120358,
+              "always_teacher_usd": 0.0519711
+            },
+            {
+              "requests": 1400,
+              "method_usd": 0.022517463656420874,
+              "always_teacher_usd": 0.0606351
+            },
+            {
+              "requests": 1600,
+              "method_usd": 0.024282163757846996,
+              "always_teacher_usd": 0.06928619999999999
+            },
+            {
+              "requests": 1800,
+              "method_usd": 0.02603903877428086,
+              "always_teacher_usd": 0.0779184
+            },
+            {
+              "requests": 2000,
+              "method_usd": 0.027791866833328734,
+              "always_teacher_usd": 0.0865494
+            },
+            {
+              "requests": 2200,
+              "method_usd": 0.029551174170255896,
+              "always_teacher_usd": 0.095208
+            },
+            {
+              "requests": 2400,
+              "method_usd": 0.03132023466091467,
+              "always_teacher_usd": 0.103875
+            },
+            {
+              "requests": 2600,
+              "method_usd": 0.03308450300745796,
+              "always_teacher_usd": 0.1125354
+            },
+            {
+              "requests": 2800,
+              "method_usd": 0.03487064795443035,
+              "always_teacher_usd": 0.1212042
+            },
+            {
+              "requests": 3000,
+              "method_usd": 0.03663337919211744,
+              "always_teacher_usd": 0.12986219999999998
+            },
+            {
+              "requests": 3200,
+              "method_usd": 0.03840001313156352,
+              "always_teacher_usd": 0.1385112
+            },
+            {
+              "requests": 3400,
+              "method_usd": 0.04016191680096326,
+              "always_teacher_usd": 0.1471902
+            },
+            {
+              "requests": 3600,
+              "method_usd": 0.04191937220770376,
+              "always_teacher_usd": 0.1558398
+            },
+            {
+              "requests": 3800,
+              "method_usd": 0.04369115568007245,
+              "always_teacher_usd": 0.1644993
+            },
+            {
+              "requests": 4000,
+              "method_usd": 0.045456373447093114,
+              "always_teacher_usd": 0.17311379999999998
+            },
+            {
+              "requests": 4200,
+              "method_usd": 0.047221280230930245,
+              "always_teacher_usd": 0.1817652
+            }
+          ],
+          "first_cheaper_request_cpu_proxy": 400,
+          "sustained_cheaper_request_cpu_proxy": 400,
+          "manifest_sha256": "41504243f033a907cbaefa60e33a2eaab637846d6c3a09d1c1d1637387400765",
+          "metrics_sha256": "8d0d190b261c4fb34b72980edf72f7e7d76bdf4ed7b458263bf3a4b21fa7754c",
+          "usage_sha256": "7bba6300122649310d213b94cf0cffb3049ed66635680bdd5a6fd0f1dffb866d"
+        }
+      ],
+      "mean": {
+        "stream_teacher_calls": 800,
+        "student_accuracy": 0.7575833333333334,
+        "returned_accuracy": 0.8151666666666667,
+        "warmup_teacher_usd": 0.008648099999999999,
+        "stream_teacher_usd": 0.034864400000000004,
+        "validation_teacher_usd": 0.003109199999999999,
+        "warmup_cpu_seconds": 6.391725860070437,
+        "stream_cpu_seconds": 16.107856634744728,
+        "observed_deployment_usd_including_validation": 0.047246688402633755
+      },
+      "scenario_model": {
+        "returned_accuracy": 0.8151666666666667,
+        "reference_accuracy": 0.86725,
+        "reference_warmup_teacher_usd": 0.008648099999999999,
+        "reference_stream_teacher_usd_per_request": 4.3279274999999996e-05,
+        "warmup_teacher_usd": 0.011757299999999998,
+        "stream_teacher_usd_per_request": 8.716100000000001e-06,
+        "warmup_student_cpu_seconds": 6.391725860070437,
+        "stream_student_cpu_seconds_per_request": 0.004026964158686182
+      },
+      "student_handled_fraction": 0.8,
+      "teacher_api_savings_observed_usd": 0.1351435,
+      "error_loss_break_even_observed_usd": 0.0006456888556673587,
+      "modeled_hardware_scenarios": {
+        "0.0": {
+          "break_even_daily_requests": 2646,
+          "at_1000_per_day": {
+            "daily_requests": 1000,
+            "horizon_days": 30,
+            "future_requests": 30000,
+            "reference_api_usd": 1.30702635,
+            "method_api_usd": 0.2732403,
+            "allocated_depreciation_usd": 2.73972602739726,
+            "incremental_electricity_usd": 0.00022083446288308317,
+            "additional_errors_estimate": 1562.4999999999977,
+            "assumed_loss_per_additional_error_usd": 0.0,
+            "net_benefit_usd": -1.7061608118601435
+          },
+          "at_10000_per_day": {
+            "daily_requests": 10000,
+            "horizon_days": 30,
+            "future_requests": 300000,
+            "reference_api_usd": 12.992430599999999,
+            "method_api_usd": 2.6265873000000006,
+            "allocated_depreciation_usd": 2.73972602739726,
+            "incremental_electricity_usd": 0.0021084739122672314,
+            "additional_errors_estimate": 15624.999999999978,
+            "assumed_loss_per_additional_error_usd": 0.0,
+            "net_benefit_usd": 7.62400879869047
+          }
+        },
+        "0.0005": {
+          "break_even_daily_requests": 10738,
+          "at_1000_per_day": {
+            "daily_requests": 1000,
+            "horizon_days": 30,
+            "future_requests": 30000,
+            "reference_api_usd": 1.30702635,
+            "method_api_usd": 0.2732403,
+            "allocated_depreciation_usd": 2.73972602739726,
+            "incremental_electricity_usd": 0.00022083446288308317,
+            "additional_errors_estimate": 1562.4999999999977,
+            "assumed_loss_per_additional_error_usd": 0.0005,
+            "net_benefit_usd": -2.4874108118601423
+          },
+          "at_10000_per_day": {
+            "daily_requests": 10000,
+            "horizon_days": 30,
+            "future_requests": 300000,
+            "reference_api_usd": 12.992430599999999,
+            "method_api_usd": 2.6265873000000006,
+            "allocated_depreciation_usd": 2.73972602739726,
+            "incremental_electricity_usd": 0.0021084739122672314,
+            "additional_errors_estimate": 15624.999999999978,
+            "assumed_loss_per_additional_error_usd": 0.0005,
+            "net_benefit_usd": -0.18849120130951924
+          }
+        },
+        "0.001": {
+          "break_even_daily_requests": null,
+          "at_1000_per_day": {
+            "daily_requests": 1000,
+            "horizon_days": 30,
+            "future_requests": 30000,
+            "reference_api_usd": 1.30702635,
+            "method_api_usd": 0.2732403,
+            "allocated_depreciation_usd": 2.73972602739726,
+            "incremental_electricity_usd": 0.00022083446288308317,
+            "additional_errors_estimate": 1562.4999999999977,
+            "assumed_loss_per_additional_error_usd": 0.001,
+            "net_benefit_usd": -3.2686608118601415
+          },
+          "at_10000_per_day": {
+            "daily_requests": 10000,
+            "horizon_days": 30,
+            "future_requests": 300000,
+            "reference_api_usd": 12.992430599999999,
+            "method_api_usd": 2.6265873000000006,
+            "allocated_depreciation_usd": 2.73972602739726,
+            "incremental_electricity_usd": 0.0021084739122672314,
+            "additional_errors_estimate": 15624.999999999978,
+            "assumed_loss_per_additional_error_usd": 0.001,
+            "net_benefit_usd": -8.000991201309509
+          }
+        }
+      }
+    },
+    "threshold_035_cap40": {
+      "per_seed": [
+        {
+          "seed": 7,
+          "stream_teacher_calls": 599,
+          "student_accuracy": 0.75675,
+          "returned_accuracy": 0.80075,
+          "warmup_teacher_usd": 0.008648099999999999,
+          "stream_teacher_usd": 0.026114699999999998,
+          "validation_teacher_usd": 0.003109199999999999,
+          "warmup_cpu_seconds": 6.386442539980635,
+          "stream_cpu_seconds": 14.868157711044757,
+          "observed_deployment_usd_including_validation": 0.03846240556252848,
+          "batch_cost_curve_cpu_proxy": [
+            {
+              "requests": 200,
+              "method_usd": 0.011934701181666127,
+              "always_teacher_usd": 0.008648099999999999
+            },
+            {
+              "requests": 400,
+              "method_usd": 0.013674324352836711,
+              "always_teacher_usd": 0.0173124
+            },
+            {
+              "requests": 600,
+              "method_usd": 0.015427651737977218,
+              "always_teacher_usd": 0.0259596
+            },
+            {
+              "requests": 800,
+              "method_usd": 0.017178262687163656,
+              "always_teacher_usd": 0.0345957
+            },
+            {
+              "requests": 1000,
+              "method_usd": 0.01894077505214736,
+              "always_teacher_usd": 0.043239599999999996
+            },
+            {
+              "requests": 1200,
+              "method_usd": 0.02031621246601714,
+              "always_teacher_usd": 0.051878099999999996
+            },
+            {
+              "requests": 1400,
+              "method_usd": 0.021685360713099115,
+              "always_teacher_usd": 0.0605253
+            },
+            {
+              "requests": 1600,
+              "method_usd": 0.023191145372866016,
+              "always_teacher_usd": 0.0691905
+            },
+            {
+              "requests": 1800,
+              "method_usd": 0.02474431433171315,
+              "always_teacher_usd": 0.0778929
+            },
+            {
+              "requests": 2000,
+              "method_usd": 0.026107437975105917,
+              "always_teacher_usd": 0.086577
+            },
+            {
+              "requests": 2200,
+              "method_usd": 0.02709075804833437,
+              "always_teacher_usd": 0.095262
+            },
+            {
+              "requests": 2400,
+              "method_usd": 0.0285547967983892,
+              "always_teacher_usd": 0.1039119
+            },
+            {
+              "requests": 2600,
+              "method_usd": 0.03006633894821468,
+              "always_teacher_usd": 0.11256959999999999
+            },
+            {
+              "requests": 2800,
+              "method_usd": 0.0307783976154951,
+              "always_teacher_usd": 0.1212273
+            },
+            {
+              "requests": 3000,
+              "method_usd": 0.03171892090239329,
+              "always_teacher_usd": 0.1298595
+            },
+            {
+              "requests": 3200,
+              "method_usd": 0.033007545239244526,
+              "always_teacher_usd": 0.1384959
+            },
+            {
+              "requests": 3400,
+              "method_usd": 0.03404381612937448,
+              "always_teacher_usd": 0.147147
+            },
+            {
+              "requests": 3600,
+              "method_usd": 0.03580561563397578,
+              "always_teacher_usd": 0.1557651
+            },
+            {
+              "requests": 3800,
+              "method_usd": 0.03652876980119923,
+              "always_teacher_usd": 0.164412
+            },
+            {
+              "requests": 4000,
+              "method_usd": 0.03734148591147189,
+              "always_teacher_usd": 0.1730775
+            },
+            {
+              "requests": 4200,
+              "method_usd": 0.03846240556252848,
+              "always_teacher_usd": 0.1817652
+            }
+          ],
+          "first_cheaper_request_cpu_proxy": 400,
+          "sustained_cheaper_request_cpu_proxy": 400,
+          "manifest_sha256": "4a3dbc73384a911e86633493a1d42b472cd9cc9c55e0afd78239cfe52a52afdb",
+          "metrics_sha256": "74b94726bd5f4d5a96ed372a23f28b21737f2ffba933e3061af372e1b9c05068",
+          "usage_sha256": "b22b0de3157402d636972d9d3e0294637fade67c37d04067aadcdd4366a2920c"
+        },
+        {
+          "seed": 19,
+          "stream_teacher_calls": 605,
+          "student_accuracy": 0.75,
+          "returned_accuracy": 0.801,
+          "warmup_teacher_usd": 0.008648099999999999,
+          "stream_teacher_usd": 0.0263907,
+          "validation_teacher_usd": 0.003109199999999999,
+          "warmup_cpu_seconds": 6.38773416436743,
+          "stream_cpu_seconds": 15.052113183699309,
+          "observed_deployment_usd_including_validation": 0.03874355131522408,
+          "batch_cost_curve_cpu_proxy": [
+            {
+              "requests": 200,
+              "method_usd": 0.011934737060121315,
+              "always_teacher_usd": 0.008648099999999999
+            },
+            {
+              "requests": 400,
+              "method_usd": 0.013684306334752292,
+              "always_teacher_usd": 0.0172986
+            },
+            {
+              "requests": 600,
+              "method_usd": 0.01543803128466226,
+              "always_teacher_usd": 0.0259299
+            },
+            {
+              "requests": 800,
+              "method_usd": 0.01721085409701496,
+              "always_teacher_usd": 0.0346014
+            },
+            {
+              "requests": 1000,
+              "method_usd": 0.01883541781092105,
+              "always_teacher_usd": 0.0432501
+            },
+            {
+              "requests": 1200,
+              "method_usd": 0.02060959991291212,
+              "always_teacher_usd": 0.0519201
+            },
+            {
+              "requests": 1400,
+              "method_usd": 0.022367450344876964,
+              "always_teacher_usd": 0.0605676
+            },
+            {
+              "requests": 1600,
+              "method_usd": 0.02373530857622936,
+              "always_teacher_usd": 0.0692013
+            },
+            {
+              "requests": 1800,
+              "method_usd": 0.024790380730486918,
+              "always_teacher_usd": 0.0778365
+            },
+            {
+              "requests": 2000,
+              "method_usd": 0.02633574128007146,
+              "always_teacher_usd": 0.08648399999999999
+            },
+            {
+              "requests": 2200,
+              "method_usd": 0.02762947199683443,
+              "always_teacher_usd": 0.0951924
+            },
+            {
+              "requests": 2400,
+              "method_usd": 0.02918895004917562,
+              "always_teacher_usd": 0.1038654
+            },
+            {
+              "requests": 2600,
+              "method_usd": 0.030468036845629227,
+              "always_teacher_usd": 0.11251109999999999
+            },
+            {
+              "requests": 2800,
+              "method_usd": 0.03205993235475501,
+              "always_teacher_usd": 0.1211799
+            },
+            {
+              "requests": 3000,
+              "method_usd": 0.033003276786476465,
+              "always_teacher_usd": 0.1298412
+            },
+            {
+              "requests": 3200,
+              "method_usd": 0.03424415054569442,
+              "always_teacher_usd": 0.1385187
+            },
+            {
+              "requests": 3400,
+              "method_usd": 0.03514412098336862,
+              "always_teacher_usd": 0.1471842
+            },
+            {
+              "requests": 3600,
+              "method_usd": 0.03592084439708945,
+              "always_teacher_usd": 0.1558332
+            },
+            {
+              "requests": 3800,
+              "method_usd": 0.037130623397289876,
+              "always_teacher_usd": 0.1644834
+            },
+            {
+              "requests": 4000,
+              "method_usd": 0.037976283148645436,
+              "always_teacher_usd": 0.173121
+            },
+            {
+              "requests": 4200,
+              "method_usd": 0.03874355131522408,
+              "always_teacher_usd": 0.1817652
+            }
+          ],
+          "first_cheaper_request_cpu_proxy": 400,
+          "sustained_cheaper_request_cpu_proxy": 400,
+          "manifest_sha256": "0a5d81876f978662b42e7e7c13138c35494e40cf7bcdef73697a4d83c7aad520",
+          "metrics_sha256": "51ae2c793eda106a036fc9af4bf901f32be61ec0278a92a638bb8a15dd7246ab",
+          "usage_sha256": "19e4c1905bf9eeccdc227096133dc427dfb280aeda9dc004b40e665c39941805"
+        },
+        {
+          "seed": 41,
+          "stream_teacher_calls": 574,
+          "student_accuracy": 0.74825,
+          "returned_accuracy": 0.79525,
+          "warmup_teacher_usd": 0.008648099999999999,
+          "stream_teacher_usd": 0.025035599999999998,
+          "validation_teacher_usd": 0.003109199999999999,
+          "warmup_cpu_seconds": 6.388083498808555,
+          "stream_cpu_seconds": 14.971228730980464,
+          "observed_deployment_usd_including_validation": 0.03738621422860525,
+          "batch_cost_curve_cpu_proxy": [
+            {
+              "requests": 200,
+              "method_usd": 0.01193474676385579,
+              "always_teacher_usd": 0.008648099999999999
+            },
+            {
+              "requests": 400,
+              "method_usd": 0.013694050971652886,
+              "always_teacher_usd": 0.0173157
+            },
+            {
+              "requests": 600,
+              "method_usd": 0.015446639772283985,
+              "always_teacher_usd": 0.0259776
+            },
+            {
+              "requests": 800,
+              "method_usd": 0.017213597456063632,
+              "always_teacher_usd": 0.0346434
+            },
+            {
+              "requests": 1000,
+              "method_usd": 0.018983905987681335,
+              "always_teacher_usd": 0.0433005
+            },
+            {
+              "requests": 1200,
+              "method_usd": 0.020738796558124564,
+              "always_teacher_usd": 0.0519711
+            },
+            {
+              "requests": 1400,
+              "method_usd": 0.02229414588180947,
+              "always_teacher_usd": 0.0606351
+            },
+            {
+              "requests": 1600,
+              "method_usd": 0.023492837443404704,
+              "always_teacher_usd": 0.06928619999999999
+            },
+            {
+              "requests": 1800,
+              "method_usd": 0.02477016442580974,
+              "always_teacher_usd": 0.0779184
+            },
+            {
+              "requests": 2000,
+              "method_usd": 0.025959767756933223,
+              "always_teacher_usd": 0.0865494
+            },
+            {
+              "requests": 2200,
+              "method_usd": 0.02703091793875766,
+              "always_teacher_usd": 0.095208
+            },
+            {
+              "requests": 2400,
+              "method_usd": 0.027876262499682152,
+              "always_teacher_usd": 0.103875
+            },
+            {
+              "requests": 2600,
+              "method_usd": 0.029162174467416275,
+              "always_teacher_usd": 0.1125354
+            },
+            {
+              "requests": 2800,
+              "method_usd": 0.03015532121512142,
+              "always_teacher_usd": 0.1212042
+            },
+            {
+              "requests": 3000,
+              "method_usd": 0.03113877232357881,
+              "always_teacher_usd": 0.12986219999999998
+            },
+            {
+              "requests": 3200,
+              "method_usd": 0.03199418870531329,
+              "always_teacher_usd": 0.1385112
+            },
+            {
+              "requests": 3400,
+              "method_usd": 0.03323057370027011,
+              "always_teacher_usd": 0.1471902
+            },
+            {
+              "requests": 3600,
+              "method_usd": 0.034376582734711336,
+              "always_teacher_usd": 0.1558398
+            },
+            {
+              "requests": 3800,
+              "method_usd": 0.03553717024448552,
+              "always_teacher_usd": 0.1644993
+            },
+            {
+              "requests": 4000,
+              "method_usd": 0.03648422081521858,
+              "always_teacher_usd": 0.17311379999999998
+            },
+            {
+              "requests": 4200,
+              "method_usd": 0.03738621422860525,
+              "always_teacher_usd": 0.1817652
+            }
+          ],
+          "first_cheaper_request_cpu_proxy": 400,
+          "sustained_cheaper_request_cpu_proxy": 400,
+          "manifest_sha256": "d469d67f4e9127604dbc3ec459d49fa46b73862502c44970ebf0af24221dcc12",
+          "metrics_sha256": "66ef89a70aba7c7a948a2124037c752e6110674f5f4c102a2253c42970174737",
+          "usage_sha256": "5412004c1a984fad13537fcfc227ef0f0ada2054ac72843f9e6d2eab795321ad"
+        }
+      ],
+      "mean": {
+        "stream_teacher_calls": 592.6666666666666,
+        "student_accuracy": 0.7516666666666667,
+        "returned_accuracy": 0.799,
+        "warmup_teacher_usd": 0.008648099999999999,
+        "stream_teacher_usd": 0.025847,
+        "validation_teacher_usd": 0.003109199999999999,
+        "warmup_cpu_seconds": 6.387420067718874,
+        "stream_cpu_seconds": 14.963833208574844,
+        "observed_deployment_usd_including_validation": 0.03819739036878594
+      },
+      "scenario_model": {
+        "returned_accuracy": 0.799,
+        "reference_accuracy": 0.86725,
+        "reference_warmup_teacher_usd": 0.008648099999999999,
+        "reference_stream_teacher_usd_per_request": 4.3279274999999996e-05,
+        "warmup_teacher_usd": 0.011757299999999998,
+        "stream_teacher_usd_per_request": 6.46175e-06,
+        "warmup_student_cpu_seconds": 6.387420067718874,
+        "stream_student_cpu_seconds_per_request": 0.003740958302143711
+      },
+      "student_handled_fraction": 0.8518333333333333,
+      "teacher_api_savings_observed_usd": 0.14416089999999998,
+      "error_loss_break_even_observed_usd": 0.0005258894125685503,
+      "modeled_hardware_scenarios": {
+        "0.0": {
+          "break_even_daily_requests": 2484,
+          "at_1000_per_day": {
+            "daily_requests": 1000,
+            "horizon_days": 30,
+            "future_requests": 30000,
+            "reference_api_usd": 1.30702635,
+            "method_api_usd": 0.20560979999999998,
+            "allocated_depreciation_usd": 2.73972602739726,
+            "incremental_electricity_usd": 0.00020593084918755245,
+            "additional_errors_estimate": 2047.4999999999977,
+            "assumed_loss_per_additional_error_usd": 0.0,
+            "net_benefit_usd": -1.6385154082464477
+          },
+          "at_10000_per_day": {
+            "daily_requests": 10000,
+            "horizon_days": 30,
+            "future_requests": 300000,
+            "reference_api_usd": 12.992430599999999,
+            "method_api_usd": 1.9502822999999998,
+            "allocated_depreciation_usd": 2.73972602739726,
+            "incremental_electricity_usd": 0.001959505053317417,
+            "additional_errors_estimate": 20474.999999999978,
+            "assumed_loss_per_additional_error_usd": 0.0,
+            "net_benefit_usd": 8.300462767549421
+          }
+        },
+        "0.0005": {
+          "break_even_daily_requests": 34039,
+          "at_1000_per_day": {
+            "daily_requests": 1000,
+            "horizon_days": 30,
+            "future_requests": 30000,
+            "reference_api_usd": 1.30702635,
+            "method_api_usd": 0.20560979999999998,
+            "allocated_depreciation_usd": 2.73972602739726,
+            "incremental_electricity_usd": 0.00020593084918755245,
+            "additional_errors_estimate": 2047.4999999999977,
+            "assumed_loss_per_additional_error_usd": 0.0005,
+            "net_benefit_usd": -2.6622654082464465
+          },
+          "at_10000_per_day": {
+            "daily_requests": 10000,
+            "horizon_days": 30,
+            "future_requests": 300000,
+            "reference_api_usd": 12.992430599999999,
+            "method_api_usd": 1.9502822999999998,
+            "allocated_depreciation_usd": 2.73972602739726,
+            "incremental_electricity_usd": 0.001959505053317417,
+            "additional_errors_estimate": 20474.999999999978,
+            "assumed_loss_per_additional_error_usd": 0.0005,
+            "net_benefit_usd": -1.9370372324505691
+          }
+        },
+        "0.001": {
+          "break_even_daily_requests": null,
+          "at_1000_per_day": {
+            "daily_requests": 1000,
+            "horizon_days": 30,
+            "future_requests": 30000,
+            "reference_api_usd": 1.30702635,
+            "method_api_usd": 0.20560979999999998,
+            "allocated_depreciation_usd": 2.73972602739726,
+            "incremental_electricity_usd": 0.00020593084918755245,
+            "additional_errors_estimate": 2047.4999999999977,
+            "assumed_loss_per_additional_error_usd": 0.001,
+            "net_benefit_usd": -3.6860154082464454
+          },
+          "at_10000_per_day": {
+            "daily_requests": 10000,
+            "horizon_days": 30,
+            "future_requests": 300000,
+            "reference_api_usd": 12.992430599999999,
+            "method_api_usd": 1.9502822999999998,
+            "allocated_depreciation_usd": 2.73972602739726,
+            "incremental_electricity_usd": 0.001959505053317417,
+            "additional_errors_estimate": 20474.999999999978,
+            "assumed_loss_per_additional_error_usd": 0.001,
+            "net_benefit_usd": -12.17453723245056
+          }
+        }
+      }
+    }
+  },
+  "caveat": "Illustrative owned CPU, not actual Mac depreciation. Future request mix, routing, quality and training compute are linearly extrapolated from 4000 observed TREC requests; no capacity or latency guarantee. The CPU $0.10/hour proxy is removed before adding depreciation and power."
+}

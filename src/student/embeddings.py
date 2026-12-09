@@ -19,6 +19,8 @@ from .usage import UsageRecord, usage_record, validate_rate
 
 MINILM_MODEL_ID = "sentence-transformers/all-MiniLM-L6-v2"
 MINILM_REVISION = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+BGE_MODEL_ID = "BAAI/bge-small-en-v1.5"
+BGE_REVISION = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
 
 
 class Encoder(Protocol):
@@ -107,6 +109,9 @@ class HashingEncoder:
 class MiniLMEncoder:
     """Pinned MiniLM with masked mean pooling and L2 normalization on frozen weights."""
 
+    model_id = MINILM_MODEL_ID
+    kind = "minilm-transformers-float32-v1"
+    pooling = "attention-mask-mean"
     dimension = 384
 
     def __init__(self, *, revision: str = MINILM_REVISION, batch_size: int = 32,
@@ -124,9 +129,9 @@ class MiniLMEncoder:
         self.device, self.local_files_only = device, local_files_only
         self.model_cache_dir = str(model_cache_dir) if model_cache_dir is not None else None
         self.compute_cost_per_hour = validate_rate(compute_cost_per_hour)
-        self.fingerprint = _fingerprint({"kind": "minilm-transformers-float32-v1", "model": MINILM_MODEL_ID,
+        self.fingerprint = _fingerprint({"kind": self.kind, "model": self.model_id,
                                          "revision": revision, "max_length": max_length,
-                                         "pooling": "attention-mask-mean", "normalize": True,
+                                         "pooling": self.pooling, "normalize": True,
                                          "dimension": self.dimension, "device": device})
         self.usage_records: list[UsageRecord] = []
         self._model = self._tokenizer = None
@@ -141,13 +146,13 @@ class MiniLMEncoder:
 
         common = dict(revision=self.revision, local_files_only=self.local_files_only,
                       cache_dir=self.model_cache_dir, trust_remote_code=False)
-        tokenizer = AutoTokenizer.from_pretrained(MINILM_MODEL_ID, **common)
-        model = AutoModel.from_pretrained(MINILM_MODEL_ID, use_safetensors=True, **common)
+        tokenizer = AutoTokenizer.from_pretrained(self.model_id, **common)
+        model = AutoModel.from_pretrained(self.model_id, use_safetensors=True, **common)
         model = model.to(device=self.device, dtype=torch.float32)
         model.eval()
         model.requires_grad_(False)
         if model.config.hidden_size != self.dimension:
-            raise ValueError("unexpected MiniLM hidden dimension")
+            raise ValueError("unexpected encoder hidden dimension")
         self._model, self._tokenizer = model, tokenizer
         self.initialization_ms = (perf_counter() - start) * 1000
 
@@ -169,8 +174,11 @@ class MiniLMEncoder:
                                           truncation=True, max_length=self.max_length, return_tensors="pt")
                 encoded = {key: tensor.to(self.device) for key, tensor in encoded.items()}
                 hidden = self._model(**encoded).last_hidden_state
-                mask = encoded["attention_mask"].unsqueeze(-1).to(hidden.dtype)
-                pooled = (hidden * mask).sum(dim=1) / mask.sum(dim=1).clamp(min=1e-9)
+                if self.pooling == "first-token-cls":
+                    pooled = hidden[:, 0]
+                else:
+                    mask = encoded["attention_mask"].unsqueeze(-1).to(hidden.dtype)
+                    pooled = (hidden * mask).sum(dim=1) / mask.sum(dim=1).clamp(min=1e-9)
                 normalized = functional.normalize(pooled, p=2, dim=1)
                 output.append(normalized.cpu().numpy())
         result = _vectors(np.concatenate(output), len(values), self.dimension)
@@ -180,6 +188,17 @@ class MiniLMEncoder:
                                               rate=self.compute_cost_per_hour, computed_items=len(values),
                                               setup_ms=setup_ms))
         return result
+
+
+class BGEEncoder(MiniLMEncoder):
+    """Frozen BGE-small [CLS] vectors, matching the fixed held-out ladder."""
+
+    model_id = BGE_MODEL_ID
+    kind = "bge-small-transformers-float32-v1"
+    pooling = "first-token-cls"
+
+    def __init__(self, *, revision: str = BGE_REVISION, **kwargs):
+        super().__init__(revision=revision, **kwargs)
 
 
 class CachedEncoder:

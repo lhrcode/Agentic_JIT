@@ -62,7 +62,8 @@ class FrozenLogisticStudent:
 
     def __init__(self, encoder: Encoder, *, labels: Sequence[str] | None = None,
                  C: float = 1.0, seed: int = 0, max_iter: int = 1000, tol: float = 1e-5,
-                 compute_cost_per_hour: float = 0.0):
+                 compute_cost_per_hour: float = 0.0,
+                 class_weight: str | None = None):
         if isinstance(C, bool) or not isinstance(C, (int, float)) or not math.isfinite(C) or C <= 0:
             raise ValueError("C must be finite and positive")
         if type(seed) is not int or not 0 <= seed <= 2**32 - 1:
@@ -73,9 +74,12 @@ class FrozenLogisticStudent:
             raise ValueError("tol must be finite and positive")
         if type(encoder.dimension) is not int or encoder.dimension <= 0 or not encoder.fingerprint:
             raise ValueError("encoder requires a valid dimension and fingerprint")
+        if class_weight not in (None, "balanced"):
+            raise ValueError("class_weight must be None or balanced")
         self.encoder = encoder
         self.labels = _label_set(labels)
         self.C, self.seed, self.max_iter, self.tol = float(C), seed, max_iter, float(tol)
+        self.class_weight = class_weight
         self.compute_cost_per_hour = validate_rate(compute_cost_per_hour)
         self.usage_records: list[UsageRecord] = []
         self.model_version: str | None = None
@@ -136,6 +140,7 @@ class FrozenLogisticStudent:
             mode, iterations = "constant-one-class", []
         else:
             estimator = LogisticRegression(C=self.C, solver="lbfgs", random_state=self.seed,
+                                           class_weight=self.class_weight,
                                            max_iter=self.max_iter, tol=self.tol)
             estimator.fit(vectors, ordered_labels)
             classes = tuple(str(value) for value in estimator.classes_)
@@ -150,6 +155,8 @@ class FrozenLogisticStudent:
             "intercept": intercept.tolist(), "iterations": iterations,
             "training_provenance": [provenance[key] for key in sorted(provenance)],
         }
+        if self.class_weight is not None:
+            payload["config"]["class_weight"] = self.class_weight
         version = "lr-" + _digest(payload)[:20]
         self._payload, self._provenance = payload, provenance
         self._classes, self._coef, self._intercept = classes, coef, intercept
