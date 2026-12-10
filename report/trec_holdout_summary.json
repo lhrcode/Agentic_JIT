@@ -1,0 +1,101 @@
+{
+  "scope": "post-stream fixed final students on unused, text-disjoint original TREC train rows",
+  "holdout_rows": 940,
+  "teacher_api_attempts_for_this_subsample": 927,
+  "teacher_api_fee_estimate_usd": 0.04011989999999981,
+  "excluded_rows_with_unknown_billing_from_sandbox_run": 12,
+  "teacher_accuracy": 0.847872340425532,
+  "per_seed": [
+    {
+      "seed": 7,
+      "trained_teacher_labels": 1000,
+      "student_accuracy": 0.8489361702127659,
+      "returned_accuracy": 0.8680851063829788,
+      "simulated_teacher_queries": 188,
+      "student_answers": 752,
+      "mean_raw_confidence": 0.9833063623689591,
+      "errors_fixed_by_routing": 40,
+      "new_errors_from_routing": 22,
+      "teacher_accuracy_on_queried": 0.648936170212766,
+      "simulated_selected_teacher_fee_usd": 0.008199300000000007
+    },
+    {
+      "seed": 19,
+      "trained_teacher_labels": 1000,
+      "student_accuracy": 0.8393617021276596,
+      "returned_accuracy": 0.8670212765957447,
+      "simulated_teacher_queries": 188,
+      "student_answers": 752,
+      "mean_raw_confidence": 0.9830423229235283,
+      "errors_fixed_by_routing": 44,
+      "new_errors_from_routing": 18,
+      "teacher_accuracy_on_queried": 0.7127659574468085,
+      "simulated_selected_teacher_fee_usd": 0.00816570000000001
+    },
+    {
+      "seed": 41,
+      "trained_teacher_labels": 1000,
+      "student_accuracy": 0.8702127659574468,
+      "returned_accuracy": 0.8670212765957447,
+      "simulated_teacher_queries": 188,
+      "student_answers": 752,
+      "mean_raw_confidence": 0.9813705334003936,
+      "errors_fixed_by_routing": 25,
+      "new_errors_from_routing": 28,
+      "teacher_accuracy_on_queried": 0.6595744680851063,
+      "simulated_selected_teacher_fee_usd": 0.008187000000000012
+    }
+  ],
+  "mean_sd_over_orders": {
+    "student_accuracy": {
+      "mean": 0.8528368794326241,
+      "sample_sd": 0.01579109509093071
+    },
+    "returned_accuracy": {
+      "mean": 0.8673758865248227,
+      "sample_sd": 0.0006142024140315337
+    }
+  },
+  "paired_bootstrap": {
+    "questions": 940,
+    "resamples": 20000,
+    "seed": 20261208,
+    "comparisons": {
+      "student_minus_teacher": {
+        "delta_percentage_points": 0.4964539007092192,
+        "paired_question_bootstrap_95_interval_pp": [
+          -1.3829787234042559,
+          2.3758865248226946
+        ]
+      },
+      "returned_minus_teacher": {
+        "delta_percentage_points": 1.9503546099290774,
+        "paired_question_bootstrap_95_interval_pp": [
+          0.8510638297872337,
+          3.085106382978723
+        ]
+      }
+    }
+  },
+  "teacher_query_policy": "fixed 20% lowest raw confidence in each consecutive 200-row block; final 140-row block has 28 queries; no holdout retraining",
+  "model_config_sha256": "8983343e5bfbf8e336d222a522a1d781443491e9de2d081b8856f8fd26ab6046",
+  "tokenizer_sha256": "7d4046bf0505a327dd5a0abbb427ecd4fc82f99c2ceaa170bc61ecde12809b0c",
+  "source_sha256": {
+    "holdout_inputs": "1c04d2c5477d998775e07f75db27e80c3e983dc5da180ba5664b587e4e62edc7",
+    "holdout_truth": "2c392411304a4f7eaa1837ac37acb82a33dfca53d33f08193688d750ff769942",
+    "holdout_teacher_ledger": "74f0ab7ae947947e982f1b4a9ade9422e577d8a1dcf168a6c05a8cba833a93fe",
+    "seed_7_events": "18e8c425f673ba2836f95f58ea608062e81cef3691423dac03539089bb08f698",
+    "seed_7_adapter": "2f065b3b17244ff3d3d0809c1f80e0beb001f776948e7c69deb19e9d279b6a82",
+    "seed_19_events": "4239601005b1d75faae2545df8a41d644cfa36b6b57080f0b3d624d23694b0f3",
+    "seed_19_adapter": "b7af29062588b9a9b489fcd6e6f84bc9c8e6c0c0ebae55f3bfc221ab76795b93",
+    "seed_41_events": "ac5cb8198e5c6057daa5bbb5dd8073e6a07518646967c94e4df83130492d26fd",
+    "seed_41_adapter": "52619fa084f5f75085240782f475d9dfd9bd8ee95d3bc739fc8719cbfd7494b8"
+  },
+  "limitations": [
+    "The 952 unused rows share the original TREC source with the online stream, though normalized question texts are disjoint.",
+    "The saved adapters came from exploratory conserved-budget audit-4 runs, not the primary fixed-quota Gemma run.",
+    "This is a fixed post-stream student check and an offline routing simulation, not a fresh online training campaign.",
+    "The DeepSeek alias does not explicitly pin backend weights; the new campaign records a single fingerprint.",
+    "All teacher annotations were physically purchased for evaluation; 188 is the simulated service-query count per saved student."
+  ]
+}

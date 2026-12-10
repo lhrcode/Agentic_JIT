@@ -1,0 +1,157 @@
+{
+  "scope": "exploratory online model selection; three paired request orders per task",
+  "teacher_api_calls_during_replay": 0,
+  "selection_rule": "each batch train all candidates on cumulative released teacher labels; select next batch by independent development teacher agreement, macro F1, then LR tie break",
+  "trec": {
+    "per_seed": [
+      {
+        "seed": 7,
+        "returned_accuracy": 0.861,
+        "student_accuracy_before_feedback": 0.83375,
+        "fixed_gemma_returned_accuracy": 0.861,
+        "selected_batches": {
+          "gemma": 20
+        },
+        "teacher_calls_including_warmup": 1000,
+        "extra_development_teacher_calls": 72,
+        "extra_development_teacher_fee_usd": 0.003109199999999999,
+        "replay_seconds": 417.14286704105325,
+        "fixed_gemma_replay_seconds": 352.0192400420783,
+        "accuracy_delta_vs_fixed_gemma": 0.0
+      },
+      {
+        "seed": 19,
+        "returned_accuracy": 0.8685,
+        "student_accuracy_before_feedback": 0.8435,
+        "fixed_gemma_returned_accuracy": 0.8685,
+        "selected_batches": {
+          "gemma": 20
+        },
+        "teacher_calls_including_warmup": 1000,
+        "extra_development_teacher_calls": 72,
+        "extra_development_teacher_fee_usd": 0.003109199999999999,
+        "replay_seconds": 397.24696116615087,
+        "fixed_gemma_replay_seconds": 380.9301532920217,
+        "accuracy_delta_vs_fixed_gemma": 0.0
+      },
+      {
+        "seed": 41,
+        "returned_accuracy": 0.86175,
+        "student_accuracy_before_feedback": 0.83475,
+        "fixed_gemma_returned_accuracy": 0.86175,
+        "selected_batches": {
+          "gemma": 20
+        },
+        "teacher_calls_including_warmup": 1000,
+        "extra_development_teacher_calls": 72,
+        "extra_development_teacher_fee_usd": 0.003109199999999999,
+        "replay_seconds": 395.36690587503836,
+        "fixed_gemma_replay_seconds": 376.2060784579953,
+        "accuracy_delta_vs_fixed_gemma": 0.0
+      }
+    ],
+    "mean_returned_accuracy": 0.86375,
+    "mean_fixed_gemma_returned_accuracy": 0.86375,
+    "mean_delta_vs_fixed_gemma": 0.0,
+    "mean_student_accuracy_before_feedback": 0.8373333333333334,
+    "mean_replay_seconds": 403.25224469408084,
+    "mean_fixed_gemma_replay_seconds": 369.71849059736513
+  },
+  "banking77": {
+    "per_seed": [
+      {
+        "seed": 7,
+        "returned_accuracy": 0.75,
+        "student_accuracy_before_feedback": 0.7123376623376624,
+        "selected_batches": {
+          "bge_balanced": 4,
+          "balanced": 6
+        },
+        "fixed_returned_accuracy": {
+          "minilm_balanced": 0.7545454545454545,
+          "bge_balanced": 0.7435064935064936,
+          "gemma_lora": 0.5902597402597403
+        },
+        "teacher_calls_including_warmup": 685,
+        "extra_development_teacher_calls": 154,
+        "extra_development_teacher_fee_usd": 0.005438405999999997,
+        "replay_seconds": 259.97288150014356
+      },
+      {
+        "seed": 19,
+        "returned_accuracy": 0.75,
+        "student_accuracy_before_feedback": 0.7142857142857143,
+        "selected_batches": {
+          "bge_balanced": 1,
+          "balanced": 9
+        },
+        "fixed_returned_accuracy": {
+          "minilm_balanced": 0.7454545454545455,
+          "bge_balanced": 0.7506493506493507,
+          "gemma_lora": 0.6071428571428571
+        },
+        "teacher_calls_including_warmup": 685,
+        "extra_development_teacher_calls": 154,
+        "extra_development_teacher_fee_usd": 0.005438405999999997,
+        "replay_seconds": 221.84687062492594
+      },
+      {
+        "seed": 41,
+        "returned_accuracy": 0.7571428571428571,
+        "student_accuracy_before_feedback": 0.7324675324675325,
+        "selected_batches": {
+          "bge_balanced": 9,
+          "balanced": 1
+        },
+        "fixed_returned_accuracy": {
+          "minilm_balanced": 0.7506493506493507,
+          "bge_balanced": 0.759090909090909,
+          "gemma_lora": 0.6292207792207792
+        },
+        "teacher_calls_including_warmup": 685,
+        "extra_development_teacher_calls": 154,
+        "extra_development_teacher_fee_usd": 0.005438405999999997,
+        "replay_seconds": 223.73470758413896
+      }
+    ],
+    "mean_returned_accuracy": 0.7523809523809524,
+    "mean_student_accuracy_before_feedback": 0.7196969696969697,
+    "mean_fixed_returned_accuracy": {
+      "minilm_balanced": 0.7502164502164502,
+      "bge_balanced": 0.7510822510822511,
+      "gemma_lora": 0.6088744588744589
+    },
+    "selected_batches_total": {
+      "bge_balanced": 14,
+      "balanced": 16
+    },
+    "mean_replay_seconds": 235.1848199030695,
+    "paired_item_bootstrap": {
+      "minilm": {
+        "mean_accuracy_delta_pp": 0.21645021645021645,
+        "item_cluster_bootstrap_95pct_interval_pp": [
+          -0.5627705627705627,
+          0.9956709956709955
+        ],
+        "distinct_scored_questions": 1540,
+        "bootstrap_draws": 5000,
+        "note": "descriptive interval conditional on these models/orders; not an independent new-stream guarantee"
+      },
+      "bge": {
+        "mean_accuracy_delta_pp": 0.12987012987012986,
+        "item_cluster_bootstrap_95pct_interval_pp": [
+          -0.5411255411255412,
+          0.8225108225108225
+        ],
+        "distinct_scored_questions": 1540,
+        "bootstrap_draws": 5000,
+        "note": "descriptive interval conditional on these models/orders; not an independent new-stream guarantee"
+      }
+    }
+  },
+  "limits": [
+    "Each task's three orders reuse the same scored questions rather than independent new streams.",
+    "Development teacher agreement is a noisy proxy for ground-truth accuracy.",
+    "All-candidate fit/inference time is included in replay wall time, not priced as cloud GPU dollars."
+  ]
+}

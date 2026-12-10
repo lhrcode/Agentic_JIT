@@ -1,0 +1,55 @@
+{
+  "scope": "offline fixed-model label-count diagnostic, not a JIT online budget result",
+  "seed": 7,
+  "teacher_ledger_sha256": "73c5768b6d71d0db719acdc27ba6fec0c12a68c520a35e505812cca7f4f4c0bc",
+  "holdout_inputs_sha256": "d751914848c0dd4c2cd75bb76b1318dcf81474d7bebfa45a5082b6120a5250df",
+  "holdout_n": 3079,
+  "gold_used_only_for_scoring": true,
+  "physical_teacher_api_calls": 0,
+  "counts_above_685_exceed_online_policy_budget": true,
+  "training_config": {
+    "model_id": "google/gemma-3-270m-it",
+    "revision": "ac82b4e820549b854eebf28ce6dedaf9fdfa17b3",
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "lora_targets": [
+      "q_proj",
+      "v_proj"
+    ],
+    "classification_head_trainable": true,
+    "epochs": 5,
+    "batch_size": 8,
+    "max_length": 128,
+    "optimizer": "AdamW lr=5e-4 weight_decay=0.01"
+  },
+  "rows": [
+    {
+      "teacher_labels": 385,
+      "gemma_seed7_test_accuracy": 0.4511204936667749,
+      "gemma_seed7_test_macro_f1": 0.42471477951987535,
+      "gemma_seed7_fit_seconds": 86.9927340419963,
+      "bge_three_order_mean_test_accuracy": 0.7219876583306268
+    },
+    {
+      "teacher_labels": 770,
+      "gemma_seed7_test_accuracy": 0.5518025332900293,
+      "gemma_seed7_test_macro_f1": 0.5468656011927572,
+      "gemma_seed7_fit_seconds": 134.7440458331257,
+      "bge_three_order_mean_test_accuracy": 0.7648587203637545
+    },
+    {
+      "teacher_labels": 1155,
+      "gemma_seed7_test_accuracy": 0.6615784345566742,
+      "gemma_seed7_test_macro_f1": 0.6458156572201589,
+      "gemma_seed7_fit_seconds": 181.4509163328912,
+      "bge_three_order_mean_test_accuracy": 0.7833712244235141
+    },
+    {
+      "teacher_labels": 1925,
+      "gemma_seed7_test_accuracy": 0.7041247158168237,
+      "gemma_seed7_test_macro_f1": 0.6884800722883632,
+      "gemma_seed7_fit_seconds": 302.60365041694604,
+      "bge_three_order_mean_test_accuracy": 0.7911659629749919
+    }
+  ]
+}

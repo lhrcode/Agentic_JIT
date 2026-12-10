@@ -1,0 +1,10 @@
+# Local inference environment for examples/evaluate_trec_holdout.py (not training).
+numpy==2.2.6
+torch==2.9.1
+transformers==4.57.3
+peft==0.17.1
+accelerate==1.6.0
+huggingface-hub==0.36.2
+safetensors==0.4.5
+tokenizers==0.22.2
+sentencepiece==0.2.3

@@ -113,4 +113,4 @@ python -m src.data.trec --output artifacts/trec-s19 --order-seed 19
 
 协议审阅确认了按批次预测、选择、释放标签、重训的顺序，以及评估真值的隔离。B 扩展第三方组件时，建议在查询教师前校验整批学生概率，并独立校验用量为有限数值及 token 为整数。当前 A 的接口已验证自身输出。B 的 runner 在最后一批结束后保存一次新训练的模型；A 的阈值基线在实验终点跳过这次训练。对比两者训练费时，应注明保存最终模型的这项差异。
 
-开发实验的实测表、教师质量和成本口径见[系统报告](../report/SYSTEM_ZH.md)。各组件的接口细节见[教师](teacher.md)、[学生](student.md)和[系统基线](baselines.md)。
+开发实验的教师质量和成本记录见[机器可读系统结果](../report/full_system_summary.json)。各组件的接口细节见[教师](teacher.md)、[学生](student.md)和[系统基线](baselines.md)。

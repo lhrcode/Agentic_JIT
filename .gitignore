@@ -12,3 +12,6 @@ results/
 *.sqlite*
 *.npz
 *.joblib
+/paper/
+/report/figures/
+/report/*.md

@@ -1,0 +1,211 @@
+{
+  "scope": "exploratory causal Banking77 variable per-batch quota, same total teacher calls",
+  "policy": "3 random audits; quotient of recent-3 and cumulative smoothed teacher disagreement; per-batch cap 60; exact stream budget 300",
+  "teacher_disagreement_is_not_ground_truth_error": true,
+  "per_order": [
+    {
+      "encoder": "bge",
+      "seed": 7,
+      "teacher_calls_including_warmup": 685,
+      "fixed_returned_accuracy": 0.7435064935064936,
+      "adaptive_returned_accuracy": 0.7422077922077922,
+      "fixed_student_pre_feedback": 0.7292207792207792,
+      "adaptive_student_pre_feedback": 0.7292207792207792,
+      "fixed_teacher_fee_replay_usd": 0.024224442000000016,
+      "adaptive_teacher_fee_replay_usd": 0.024237042000000007,
+      "adaptive_quotas": [
+        30,
+        30,
+        30,
+        30,
+        25,
+        30,
+        26,
+        32,
+        36,
+        31
+      ],
+      "adaptive_events_sha256": "8b2bc0aadf303a9a534f6f3e12e297edc63157098bd521465bef2767184ad6cf",
+      "adaptive_budget_trace_sha256": "38068ad1b89177bbd66fc3620ded772568474a20593ef9f470a63bf845c759dc"
+    },
+    {
+      "encoder": "bge",
+      "seed": 19,
+      "teacher_calls_including_warmup": 685,
+      "fixed_returned_accuracy": 0.7506493506493507,
+      "adaptive_returned_accuracy": 0.7525974025974026,
+      "fixed_student_pre_feedback": 0.7305194805194806,
+      "adaptive_student_pre_feedback": 0.7305194805194806,
+      "fixed_teacher_fee_replay_usd": 0.024207192000000006,
+      "adaptive_teacher_fee_replay_usd": 0.02418409200000001,
+      "adaptive_quotas": [
+        30,
+        30,
+        30,
+        30,
+        37,
+        42,
+        36,
+        21,
+        20,
+        24
+      ],
+      "adaptive_events_sha256": "0a0c878fddc788552c24b0a62887280084687dc0b0d8ba0407843e33d4feb7ab",
+      "adaptive_budget_trace_sha256": "300569a5a5baddbced1b1b0263a13369f962a9dd9be360564396a2ae7e1c6d9d"
+    },
+    {
+      "encoder": "bge",
+      "seed": 41,
+      "teacher_calls_including_warmup": 685,
+      "fixed_returned_accuracy": 0.759090909090909,
+      "adaptive_returned_accuracy": 0.7545454545454545,
+      "fixed_student_pre_feedback": 0.7357142857142858,
+      "adaptive_student_pre_feedback": 0.7311688311688311,
+      "fixed_teacher_fee_replay_usd": 0.02419384200000002,
+      "adaptive_teacher_fee_replay_usd": 0.024213642000000028,
+      "adaptive_quotas": [
+        30,
+        30,
+        30,
+        30,
+        37,
+        21,
+        15,
+        18,
+        38,
+        51
+      ],
+      "adaptive_events_sha256": "8c57a9a373cd54a71db89dc78070ee9fdbac3dbd10f48bf06d62e0f0cf9b0d54",
+      "adaptive_budget_trace_sha256": "7c7dc587c4444ca8ce775b810a22afa2c4e4ba7b24c7dda547b448c236238c41"
+    },
+    {
+      "encoder": "minilm",
+      "seed": 7,
+      "teacher_calls_including_warmup": 685,
+      "fixed_returned_accuracy": 0.7545454545454545,
+      "adaptive_returned_accuracy": 0.7597402597402597,
+      "fixed_student_pre_feedback": 0.7168831168831169,
+      "adaptive_student_pre_feedback": 0.7214285714285714,
+      "fixed_teacher_fee_replay_usd": 0.02419810800000001,
+      "adaptive_teacher_fee_replay_usd": 0.024220008000000008,
+      "adaptive_quotas": [
+        30,
+        30,
+        30,
+        30,
+        37,
+        42,
+        32,
+        27,
+        27,
+        15
+      ],
+      "adaptive_events_sha256": "b1f973a03dae8be24087e584f4c0d7c6aa9f8610dbe7136df7668ea7d5fc884a",
+      "adaptive_budget_trace_sha256": "03daf41dab006db8147ae8ce6ab253a300d599439b8e9ffccef55dd844b6bb95"
+    },
+    {
+      "encoder": "minilm",
+      "seed": 19,
+      "teacher_calls_including_warmup": 685,
+      "fixed_returned_accuracy": 0.7454545454545455,
+      "adaptive_returned_accuracy": 0.7441558441558441,
+      "fixed_student_pre_feedback": 0.7136363636363636,
+      "adaptive_student_pre_feedback": 0.7136363636363636,
+      "fixed_teacher_fee_replay_usd": 0.02415850799999998,
+      "adaptive_teacher_fee_replay_usd": 0.024151091999999996,
+      "adaptive_quotas": [
+        30,
+        30,
+        30,
+        30,
+        37,
+        42,
+        34,
+        21,
+        25,
+        21
+      ],
+      "adaptive_events_sha256": "247570b34c74ffb8ac02c09cfd35415f082b0b5a2f20780731414e926e1c6895",
+      "adaptive_budget_trace_sha256": "1d455b44571ce9f7894bc0bc2c1f7fe6af48d0f2d231d0cfec8bda009c0035f8"
+    },
+    {
+      "encoder": "minilm",
+      "seed": 41,
+      "teacher_calls_including_warmup": 685,
+      "fixed_returned_accuracy": 0.7506493506493507,
+      "adaptive_returned_accuracy": 0.7493506493506493,
+      "fixed_student_pre_feedback": 0.7116883116883117,
+      "adaptive_student_pre_feedback": 0.711038961038961,
+      "fixed_teacher_fee_replay_usd": 0.02415394200000001,
+      "adaptive_teacher_fee_replay_usd": 0.024162642000000005,
+      "adaptive_quotas": [
+        30,
+        30,
+        30,
+        30,
+        37,
+        42,
+        32,
+        27,
+        27,
+        15
+      ],
+      "adaptive_events_sha256": "6a98fcc8e4027f767934c1c9cd9027ea4a2cad93b0206623a9c63298fdf0595e",
+      "adaptive_budget_trace_sha256": "11fe0533a2391add5da00c057dc807459b48209894b9000ee148857fb7488f90"
+    }
+  ],
+  "means": {
+    "bge": {
+      "fixed_returned_accuracy": {
+        "mean": 0.7510822510822511,
+        "sd_across_orders": 0.007801221338069254
+      },
+      "adaptive_returned_accuracy": {
+        "mean": 0.7497835497835498,
+        "sd_across_orders": 0.006632707119499803
+      },
+      "fixed_student_pre_feedback": {
+        "mean": 0.7318181818181818,
+        "sd_across_orders": 0.0034360406637202697
+      },
+      "adaptive_student_pre_feedback": {
+        "mean": 0.7303030303030303,
+        "sd_across_orders": 0.000991899501072687
+      },
+      "fixed_teacher_fee_replay_usd": {
+        "mean": 0.024208492000000015,
+        "sd_across_orders": 1.5341365649770012e-05
+      },
+      "adaptive_teacher_fee_replay_usd": {
+        "mean": 0.024211592000000014,
+        "sd_across_orders": 2.6534458728226107e-05
+      }
+    },
+    "minilm": {
+      "fixed_returned_accuracy": {
+        "mean": 0.7502164502164502,
+        "sd_across_orders": 0.004560889070498997
+      },
+      "adaptive_returned_accuracy": {
+        "mean": 0.751082251082251,
+        "sd_across_orders": 0.007935196008581544
+      },
+      "fixed_student_pre_feedback": {
+        "mean": 0.7140692640692641,
+        "sd_across_orders": 0.002624319405407393
+      },
+      "adaptive_student_pre_feedback": {
+        "mean": 0.7153679653679653,
+        "sd_across_orders": 0.005406924673938009
+      },
+      "fixed_teacher_fee_replay_usd": {
+        "mean": 0.024170186,
+        "sd_across_orders": 2.4288693913018556e-05
+      },
+      "adaptive_teacher_fee_replay_usd": {
+        "mean": 0.024177914000000002,
+        "sd_across_orders": 3.6909067341242664e-05
+      }
+    }
+  }
+}

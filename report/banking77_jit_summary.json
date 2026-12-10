@@ -1,0 +1,831 @@
+{
+  "scope": "exploratory 77-class online JIT, same 1540 items in three orders",
+  "dataset_manifest": {
+    "source": "PolyAI Banking77 official CSV",
+    "revision": "9d081458ff52e53cf7e848f414e6e9344e4e6696",
+    "source_hashes": {
+      "train.csv": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b",
+      "test.csv": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d",
+      "categories.json": "53261da888122daf2d120d925458631d9619e15d82e56052e7a42e535ce32b63"
+    },
+    "categories": 77,
+    "splits": {
+      "development": {
+        "count": 154,
+        "classes": 77,
+        "minimum_per_class": 2
+      },
+      "warmup": {
+        "count": 385,
+        "classes": 77,
+        "minimum_per_class": 5
+      },
+      "stream": {
+        "count": 1540,
+        "classes": 77,
+        "minimum_per_class": 20
+      },
+      "holdout": {
+        "count": 3079,
+        "classes": 77,
+        "minimum_per_class": 39
+      }
+    },
+    "normalized_text_overlap_across_splits": false,
+    "teacher_inputs_sha256": "554557f81385ffc4bf9dbe1d37cd3e9ffae633cf8f31784cff1858367db0f6f5"
+  },
+  "teacher_ledger_sha256": "73c5768b6d71d0db719acdc27ba6fec0c12a68c520a35e505812cca7f4f4c0bc",
+  "teacher_on_stream": {
+    "accuracy": 0.7532467532467533,
+    "macro_f1": 0.7451115041024428
+  },
+  "always_teacher_warmup_and_stream_cost_usd": 0.06738082200000009,
+  "always_teacher_warmup_and_stream_calls": 1925,
+  "deployment_teacher_calls": 685,
+  "full_offline_label_campaign_calls": 2079,
+  "physical_annotation_campaign": {
+    "paid_request_attempts": 2080,
+    "successful_annotations": 2079,
+    "model_cost_estimate_usd": 0.072819228,
+    "unknown_billing_attempts": [],
+    "invalid_label_attempts": 1,
+    "repair_requests": 1,
+    "canonicalized_answers": 1
+  },
+  "runs": [
+    {
+      "encoder": "minilm",
+      "seed": 7,
+      "policy": "confidence",
+      "student_pre_feedback": {
+        "accuracy": 0.7168831168831169,
+        "macro_f1": 0.7033182752512476
+      },
+      "returned": {
+        "accuracy": 0.7564935064935064,
+        "macro_f1": 0.7448295339608454
+      },
+      "bypass_errors": 257,
+      "student_ece": 0.6323391231747989,
+      "student_risk_at_coverage": {
+        "0.2": 0.11363636363636363,
+        "0.4": 0.12824675324675325,
+        "0.6": 0.15800865800865802,
+        "0.8": 0.2086038961038961,
+        "1.0": 0.2831168831168831
+      },
+      "teacher_cost_including_warmup_usd": 0.024181608000000007,
+      "student_deployment_compute_seconds": 13.657042425290005,
+      "event_sha256": "15eb590943333aa35a9caa6d5b87027e78c7a84bf22fdfdcab988e62e93a031c"
+    },
+    {
+      "encoder": "minilm",
+      "seed": 7,
+      "policy": "audit3",
+      "student_pre_feedback": {
+        "accuracy": 0.7168831168831169,
+        "macro_f1": 0.7049235182945908
+      },
+      "returned": {
+        "accuracy": 0.7545454545454545,
+        "macro_f1": 0.7444165716390776
+      },
+      "bypass_errors": 265,
+      "student_ece": 0.6318828738160306,
+      "student_risk_at_coverage": {
+        "0.2": 0.10714285714285714,
+        "0.4": 0.11688311688311688,
+        "0.6": 0.14935064935064934,
+        "0.8": 0.20535714285714285,
+        "1.0": 0.2831168831168831
+      },
+      "teacher_cost_including_warmup_usd": 0.02419810800000001,
+      "student_deployment_compute_seconds": 13.595668803598986,
+      "event_sha256": "2d58227821262153db8278f06c0cb4cf37719f9e2f5650f4482e235291dbb9b7"
+    },
+    {
+      "encoder": "minilm",
+      "seed": 7,
+      "policy": "random",
+      "student_pre_feedback": {
+        "accuracy": 0.7051948051948052,
+        "macro_f1": 0.6889047832220934
+      },
+      "returned": {
+        "accuracy": 0.7207792207792207,
+        "macro_f1": 0.7074014977793761
+      },
+      "bypass_errors": 355,
+      "student_ece": 0.6168496080612338,
+      "student_risk_at_coverage": {
+        "0.2": 0.1038961038961039,
+        "0.4": 0.125,
+        "0.6": 0.1645021645021645,
+        "0.8": 0.21347402597402598,
+        "1.0": 0.2948051948051948
+      },
+      "teacher_cost_including_warmup_usd": 0.02400295799999999,
+      "student_deployment_compute_seconds": 13.44622775742437,
+      "event_sha256": "c0cb9994504db893cb2b51c1a7934b2b647170d416b0328317695d0417364b2b"
+    },
+    {
+      "encoder": "minilm",
+      "seed": 19,
+      "policy": "confidence",
+      "student_pre_feedback": {
+        "accuracy": 0.7064935064935065,
+        "macro_f1": 0.6943769123451194
+      },
+      "returned": {
+        "accuracy": 0.7415584415584415,
+        "macro_f1": 0.7326747079118797
+      },
+      "bypass_errors": 275,
+      "student_ece": 0.6237067313729913,
+      "student_risk_at_coverage": {
+        "0.2": 0.08441558441558442,
+        "0.4": 0.1314935064935065,
+        "0.6": 0.16125541125541126,
+        "0.8": 0.2224025974025974,
+        "1.0": 0.2935064935064935
+      },
+      "teacher_cost_including_warmup_usd": 0.024167291999999996,
+      "student_deployment_compute_seconds": 13.421282428015278,
+      "event_sha256": "2d3fe2b82b913d2481100df5b14f9eab7d22b98a05f35d8d540b4c54f31316fb"
+    },
+    {
+      "encoder": "minilm",
+      "seed": 19,
+      "policy": "audit3",
+      "student_pre_feedback": {
+        "accuracy": 0.7136363636363636,
+        "macro_f1": 0.7013590312559758
+      },
+      "returned": {
+        "accuracy": 0.7454545454545455,
+        "macro_f1": 0.7353181896383165
+      },
+      "bypass_errors": 276,
+      "student_ece": 0.6303053455760995,
+      "student_risk_at_coverage": {
+        "0.2": 0.08441558441558442,
+        "0.4": 0.11363636363636363,
+        "0.6": 0.15476190476190477,
+        "0.8": 0.21672077922077923,
+        "1.0": 0.2863636363636364
+      },
+      "teacher_cost_including_warmup_usd": 0.02415850799999998,
+      "student_deployment_compute_seconds": 13.394291296998293,
+      "event_sha256": "eb377933e4e9b5cc2977c4f3b1e34c75c5334bfb47a0458174ca555a73ec133d"
+    },
+    {
+      "encoder": "minilm",
+      "seed": 19,
+      "policy": "random",
+      "student_pre_feedback": {
+        "accuracy": 0.7136363636363636,
+        "macro_f1": 0.699007009406011
+      },
+      "returned": {
+        "accuracy": 0.7181818181818181,
+        "macro_f1": 0.7056111541688408
+      },
+      "bypass_errors": 366,
+      "student_ece": 0.6243494014982846,
+      "student_risk_at_coverage": {
+        "0.2": 0.09415584415584416,
+        "0.4": 0.09577922077922078,
+        "0.6": 0.1461038961038961,
+        "0.8": 0.20454545454545456,
+        "1.0": 0.2863636363636364
+      },
+      "teacher_cost_including_warmup_usd": 0.02401142400000001,
+      "student_deployment_compute_seconds": 13.404817054445179,
+      "event_sha256": "040e6eb99e940e9f08afa2cf542dfe41534097bfd7a912a17f6663b8f9780731"
+    },
+    {
+      "encoder": "minilm",
+      "seed": 41,
+      "policy": "confidence",
+      "student_pre_feedback": {
+        "accuracy": 0.7136363636363636,
+        "macro_f1": 0.6991270653541715
+      },
+      "returned": {
+        "accuracy": 0.7532467532467533,
+        "macro_f1": 0.7418100775916443
+      },
+      "bypass_errors": 266,
+      "student_ece": 0.6292927630279033,
+      "student_risk_at_coverage": {
+        "0.2": 0.1038961038961039,
+        "0.4": 0.125,
+        "0.6": 0.16558441558441558,
+        "0.8": 0.21103896103896103,
+        "1.0": 0.2863636363636364
+      },
+      "teacher_cost_including_warmup_usd": 0.024166842000000008,
+      "student_deployment_compute_seconds": 13.406374510308982,
+      "event_sha256": "e0af9b43be35ad7edcf68da8925c2f29ac73284511f66555ca53d81952cab732"
+    },
+    {
+      "encoder": "minilm",
+      "seed": 41,
+      "policy": "audit3",
+      "student_pre_feedback": {
+        "accuracy": 0.7116883116883117,
+        "macro_f1": 0.6980424165644384
+      },
+      "returned": {
+        "accuracy": 0.7506493506493507,
+        "macro_f1": 0.7395609991488842
+      },
+      "bypass_errors": 271,
+      "student_ece": 0.627361487279451,
+      "student_risk_at_coverage": {
+        "0.2": 0.1038961038961039,
+        "0.4": 0.12337662337662338,
+        "0.6": 0.16233766233766234,
+        "0.8": 0.21185064935064934,
+        "1.0": 0.2883116883116883
+      },
+      "teacher_cost_including_warmup_usd": 0.02415394200000001,
+      "student_deployment_compute_seconds": 13.408719428979115,
+      "event_sha256": "65da915db3d66b2e6f5d69e5ce33ee7fb6b6d40d4f8550166dc5e50fe98c6139"
+    },
+    {
+      "encoder": "minilm",
+      "seed": 41,
+      "policy": "random",
+      "student_pre_feedback": {
+        "accuracy": 0.7214285714285714,
+        "macro_f1": 0.7029978434571891
+      },
+      "returned": {
+        "accuracy": 0.7298701298701299,
+        "macro_f1": 0.7117676812145765
+      },
+      "bypass_errors": 356,
+      "student_ece": 0.6294114967153781,
+      "student_risk_at_coverage": {
+        "0.2": 0.07792207792207792,
+        "0.4": 0.11038961038961038,
+        "0.6": 0.14393939393939395,
+        "0.8": 0.20454545454545456,
+        "1.0": 0.2785714285714286
+      },
+      "teacher_cost_including_warmup_usd": 0.023936388000000024,
+      "student_deployment_compute_seconds": 13.412130886154504,
+      "event_sha256": "0a0538b80aa6712b37f8e89332a1bc1abc02eb8ba06dcff1adb038679e90e40f"
+    },
+    {
+      "encoder": "bge",
+      "seed": 7,
+      "policy": "confidence",
+      "student_pre_feedback": {
+        "accuracy": 0.7292207792207792,
+        "macro_f1": 0.7152627376347205
+      },
+      "returned": {
+        "accuracy": 0.7467532467532467,
+        "macro_f1": 0.7340127938273242
+      },
+      "bypass_errors": 266,
+      "student_ece": 0.6858056672141444,
+      "student_risk_at_coverage": {
+        "0.2": 0.1266233766233766,
+        "0.4": 0.125,
+        "0.6": 0.16233766233766234,
+        "0.8": 0.2069805194805195,
+        "1.0": 0.2707792207792208
+      },
+      "teacher_cost_including_warmup_usd": 0.02426449200000002,
+      "student_deployment_compute_seconds": 11.164928692559958,
+      "event_sha256": "14dd9ae82657be4c9e2904462fdb098bfb4f4cbcc55a9fa4d87b99d5edf7532b"
+    },
+    {
+      "encoder": "bge",
+      "seed": 7,
+      "policy": "audit3",
+      "student_pre_feedback": {
+        "accuracy": 0.7292207792207792,
+        "macro_f1": 0.7163129884455093
+      },
+      "returned": {
+        "accuracy": 0.7435064935064936,
+        "macro_f1": 0.7320273093244638
+      },
+      "bypass_errors": 271,
+      "student_ece": 0.6858507711440777,
+      "student_risk_at_coverage": {
+        "0.2": 0.10714285714285714,
+        "0.4": 0.12012987012987013,
+        "0.6": 0.15800865800865802,
+        "0.8": 0.20535714285714285,
+        "1.0": 0.2707792207792208
+      },
+      "teacher_cost_including_warmup_usd": 0.024224442000000016,
+      "student_deployment_compute_seconds": 11.140170186226502,
+      "event_sha256": "f82412a95fee93675d4a57888498acd51d8591d1f39ba9b52fed54af090d47e5"
+    },
+    {
+      "encoder": "bge",
+      "seed": 7,
+      "policy": "random",
+      "student_pre_feedback": {
+        "accuracy": 0.7350649350649351,
+        "macro_f1": 0.7202839850540255
+      },
+      "returned": {
+        "accuracy": 0.7467532467532467,
+        "macro_f1": 0.7342159584640515
+      },
+      "bypass_errors": 315,
+      "student_ece": 0.6904778507991545,
+      "student_risk_at_coverage": {
+        "0.2": 0.09415584415584416,
+        "0.4": 0.10551948051948051,
+        "0.6": 0.1471861471861472,
+        "0.8": 0.19724025974025974,
+        "1.0": 0.2649350649350649
+      },
+      "teacher_cost_including_warmup_usd": 0.02400295799999999,
+      "student_deployment_compute_seconds": 11.173144017280325,
+      "event_sha256": "2860a2fbbb74aa1aa58ffd9cb562d3ac8b5b53a780e51f7ff728963776d107ef"
+    },
+    {
+      "encoder": "bge",
+      "seed": 19,
+      "policy": "confidence",
+      "student_pre_feedback": {
+        "accuracy": 0.7253246753246754,
+        "macro_f1": 0.7127187565460908
+      },
+      "returned": {
+        "accuracy": 0.7461038961038962,
+        "macro_f1": 0.7357690836735126
+      },
+      "bypass_errors": 265,
+      "student_ece": 0.682292839949662,
+      "student_risk_at_coverage": {
+        "0.2": 0.09740259740259741,
+        "0.4": 0.125,
+        "0.6": 0.16666666666666666,
+        "0.8": 0.21103896103896103,
+        "1.0": 0.2746753246753247
+      },
+      "teacher_cost_including_warmup_usd": 0.024244392000000003,
+      "student_deployment_compute_seconds": 11.155397521266028,
+      "event_sha256": "55003f87a19a4b7ff2f9c42c7554faa1b9d824e435f6d77c1d4fbcd3aa6734e3"
+    },
+    {
+      "encoder": "bge",
+      "seed": 19,
+      "policy": "audit3",
+      "student_pre_feedback": {
+        "accuracy": 0.7305194805194806,
+        "macro_f1": 0.7162360158113306
+      },
+      "returned": {
+        "accuracy": 0.7506493506493507,
+        "macro_f1": 0.7394486869635976
+      },
+      "bypass_errors": 269,
+      "student_ece": 0.6873422239225954,
+      "student_risk_at_coverage": {
+        "0.2": 0.08766233766233766,
+        "0.4": 0.11688311688311688,
+        "0.6": 0.1590909090909091,
+        "0.8": 0.2077922077922078,
+        "1.0": 0.2694805194805195
+      },
+      "teacher_cost_including_warmup_usd": 0.024207192000000006,
+      "student_deployment_compute_seconds": 11.15792585623382,
+      "event_sha256": "9243931f67701db777f8f32f845bbb4f379b9ced321a99eea097fd6412f1f709"
+    },
+    {
+      "encoder": "bge",
+      "seed": 19,
+      "policy": "random",
+      "student_pre_feedback": {
+        "accuracy": 0.7402597402597403,
+        "macro_f1": 0.725138723046096
+      },
+      "returned": {
+        "accuracy": 0.7402597402597403,
+        "macro_f1": 0.7285215586070065
+      },
+      "bypass_errors": 332,
+      "student_ece": 0.6952277312113524,
+      "student_risk_at_coverage": {
+        "0.2": 0.06493506493506493,
+        "0.4": 0.1038961038961039,
+        "0.6": 0.14285714285714285,
+        "0.8": 0.20292207792207792,
+        "1.0": 0.2597402597402597
+      },
+      "teacher_cost_including_warmup_usd": 0.02401142400000001,
+      "student_deployment_compute_seconds": 11.174615563526064,
+      "event_sha256": "99e3fe0b1940576c55cd75b803a143ab9e62bba555fb6f8e76f49251839e94f8"
+    },
+    {
+      "encoder": "bge",
+      "seed": 41,
+      "policy": "confidence",
+      "student_pre_feedback": {
+        "accuracy": 0.7350649350649351,
+        "macro_f1": 0.7185291711968743
+      },
+      "returned": {
+        "accuracy": 0.7545454545454545,
+        "macro_f1": 0.7420386921975443
+      },
+      "bypass_errors": 254,
+      "student_ece": 0.6916581862249296,
+      "student_risk_at_coverage": {
+        "0.2": 0.1266233766233766,
+        "0.4": 0.1396103896103896,
+        "0.6": 0.17207792207792208,
+        "0.8": 0.20292207792207792,
+        "1.0": 0.2649350649350649
+      },
+      "teacher_cost_including_warmup_usd": 0.02424079200000002,
+      "student_deployment_compute_seconds": 11.151970228114411,
+      "event_sha256": "daa915b552b729d48af75334bf2c9197f4463194ea1d20b6f0333d2bd5554bbc"
+    },
+    {
+      "encoder": "bge",
+      "seed": 41,
+      "policy": "audit3",
+      "student_pre_feedback": {
+        "accuracy": 0.7357142857142858,
+        "macro_f1": 0.7203978411293267
+      },
+      "returned": {
+        "accuracy": 0.759090909090909,
+        "macro_f1": 0.7467788186043273
+      },
+      "bypass_errors": 254,
+      "student_ece": 0.6921249421041072,
+      "student_risk_at_coverage": {
+        "0.2": 0.1038961038961039,
+        "0.4": 0.12987012987012986,
+        "0.6": 0.16774891774891776,
+        "0.8": 0.19480519480519481,
+        "1.0": 0.2642857142857143
+      },
+      "teacher_cost_including_warmup_usd": 0.02419384200000002,
+      "student_deployment_compute_seconds": 11.181192269250065,
+      "event_sha256": "06939045433552149484219f893f91becb780d1d6f7e9188ace1a5d8bca3f243"
+    },
+    {
+      "encoder": "bge",
+      "seed": 41,
+      "policy": "random",
+      "student_pre_feedback": {
+        "accuracy": 0.7363636363636363,
+        "macro_f1": 0.7150941397278153
+      },
+      "returned": {
+        "accuracy": 0.7415584415584415,
+        "macro_f1": 0.7229112853783815
+      },
+      "bypass_errors": 338,
+      "student_ece": 0.6903431766335075,
+      "student_risk_at_coverage": {
+        "0.2": 0.08441558441558442,
+        "0.4": 0.10064935064935066,
+        "0.6": 0.1525974025974026,
+        "0.8": 0.19805194805194806,
+        "1.0": 0.2636363636363636
+      },
+      "teacher_cost_including_warmup_usd": 0.023936388000000024,
+      "student_deployment_compute_seconds": 11.162279604169786,
+      "event_sha256": "58a7365bed5cdaca3ebe0a519bc594deb726ac74dbfcd1c5eefdfd7b09ac1968"
+    }
+  ],
+  "means": {
+    "minilm-confidence": {
+      "student_pre_feedback": {
+        "accuracy": {
+          "mean": 0.7123376623376624,
+          "sd_across_orders": 0.005315164137579511
+        },
+        "macro_f1": {
+          "mean": 0.6989407509835128,
+          "sd_across_orders": 0.004473592229775356
+        }
+      },
+      "returned": {
+        "accuracy": {
+          "mean": 0.7504329004329005,
+          "sd_across_orders": 0.007855085416287471
+        },
+        "macro_f1": {
+          "mean": 0.7397714398214564,
+          "sd_across_orders": 0.006328663527055371
+        }
+      },
+      "bypass_errors_mean": 266,
+      "teacher_cost_including_warmup_usd_mean": 0.024171914000000003,
+      "student_ece_mean": 0.6284462058585645,
+      "student_deployment_compute_seconds_mean": 13.494899787871422,
+      "student_risk_at_coverage_mean": {
+        "0.2": 0.10064935064935066,
+        "0.4": 0.12824675324675325,
+        "0.6": 0.16161616161616163,
+        "0.8": 0.21401515151515152,
+        "1.0": 0.2876623376623377
+      }
+    },
+    "minilm-audit3": {
+      "student_pre_feedback": {
+        "accuracy": {
+          "mean": 0.7140692640692641,
+          "sd_across_orders": 0.002624319405407393
+        },
+        "macro_f1": {
+          "mean": 0.7014416553716684,
+          "sd_across_orders": 0.0034412948600122634
+        }
+      },
+      "returned": {
+        "accuracy": {
+          "mean": 0.7502164502164502,
+          "sd_across_orders": 0.004560889070498997
+        },
+        "macro_f1": {
+          "mean": 0.7397652534754261,
+          "sd_across_orders": 0.004552628760439027
+        }
+      },
+      "bypass_errors_mean": 270.6666666666667,
+      "teacher_cost_including_warmup_usd_mean": 0.024170186,
+      "student_ece_mean": 0.6298499022238604,
+      "student_deployment_compute_seconds_mean": 13.466226509858798,
+      "student_risk_at_coverage_mean": {
+        "0.2": 0.09848484848484848,
+        "0.4": 0.11796536796536797,
+        "0.6": 0.15548340548340547,
+        "0.8": 0.2113095238095238,
+        "1.0": 0.2859307359307359
+      }
+    },
+    "minilm-random": {
+      "student_pre_feedback": {
+        "accuracy": {
+          "mean": 0.7134199134199134,
+          "sd_across_orders": 0.008119047330524282
+        },
+        "macro_f1": {
+          "mean": 0.6969698786950979,
+          "sd_across_orders": 0.007264021809405467
+        }
+      },
+      "returned": {
+        "accuracy": {
+          "mean": 0.7229437229437229,
+          "sd_across_orders": 0.006137422891237187
+        },
+        "macro_f1": {
+          "mean": 0.7082601110542645,
+          "sd_across_orders": 0.0031667994699821973
+        }
+      },
+      "bypass_errors_mean": 359,
+      "teacher_cost_including_warmup_usd_mean": 0.02398359000000001,
+      "student_ece_mean": 0.6235368354249655,
+      "student_deployment_compute_seconds_mean": 13.421058566008018,
+      "student_risk_at_coverage_mean": {
+        "0.2": 0.091991341991342,
+        "0.4": 0.11038961038961038,
+        "0.6": 0.15151515151515152,
+        "0.8": 0.20752164502164502,
+        "1.0": 0.2865800865800866
+      }
+    },
+    "bge-confidence": {
+      "student_pre_feedback": {
+        "accuracy": {
+          "mean": 0.7298701298701299,
+          "sd_across_orders": 0.004902489893032945
+        },
+        "macro_f1": {
+          "mean": 0.7155035551258953,
+          "sd_across_orders": 0.002912683367884598
+        }
+      },
+      "returned": {
+        "accuracy": {
+          "mean": 0.7491341991341991,
+          "sd_across_orders": 0.004697518271474153
+        },
+        "macro_f1": {
+          "mean": 0.7372735232327937,
+          "sd_across_orders": 0.004219154530581059
+        }
+      },
+      "bypass_errors_mean": 261.6666666666667,
+      "teacher_cost_including_warmup_usd_mean": 0.024249892000000016,
+      "student_ece_mean": 0.686585564462912,
+      "student_deployment_compute_seconds_mean": 11.157432147313466,
+      "student_risk_at_coverage_mean": {
+        "0.2": 0.11688311688311688,
+        "0.4": 0.12987012987012986,
+        "0.6": 0.16702741702741702,
+        "0.8": 0.2069805194805195,
+        "1.0": 0.2701298701298701
+      }
+    },
+    "bge-audit3": {
+      "student_pre_feedback": {
+        "accuracy": {
+          "mean": 0.7318181818181818,
+          "sd_across_orders": 0.0034360406637202697
+        },
+        "macro_f1": {
+          "mean": 0.7176489484620555,
+          "sd_across_orders": 0.002380921957716395
+        }
+      },
+      "returned": {
+        "accuracy": {
+          "mean": 0.7510822510822511,
+          "sd_across_orders": 0.007801221338069254
+        },
+        "macro_f1": {
+          "mean": 0.7394182716307962,
+          "sd_across_orders": 0.007375801673569221
+        }
+      },
+      "bypass_errors_mean": 264.6666666666667,
+      "teacher_cost_including_warmup_usd_mean": 0.024208492000000015,
+      "student_ece_mean": 0.6884393123902601,
+      "student_deployment_compute_seconds_mean": 11.15976277057013,
+      "student_risk_at_coverage_mean": {
+        "0.2": 0.09956709956709957,
+        "0.4": 0.12229437229437229,
+        "0.6": 0.16161616161616163,
+        "0.8": 0.20265151515151517,
+        "1.0": 0.2681818181818182
+      }
+    },
+    "bge-random": {
+      "student_pre_feedback": {
+        "accuracy": {
+          "mean": 0.7372294372294372,
+          "sd_across_orders": 0.0027034623369690132
+        },
+        "macro_f1": {
+          "mean": 0.7201722826093122,
+          "sd_across_orders": 0.005023223226832201
+        }
+      },
+      "returned": {
+        "accuracy": {
+          "mean": 0.7428571428571429,
+          "sd_across_orders": 0.0034360406637202277
+        },
+        "macro_f1": {
+          "mean": 0.7285496008164798,
+          "sd_across_orders": 0.005652388713420408
+        }
+      },
+      "bypass_errors_mean": 328.3333333333333,
+      "teacher_cost_including_warmup_usd_mean": 0.02398359000000001,
+      "student_ece_mean": 0.6920162528813382,
+      "student_deployment_compute_seconds_mean": 11.170013061658725,
+      "student_risk_at_coverage_mean": {
+        "0.2": 0.08116883116883117,
+        "0.4": 0.10335497835497835,
+        "0.6": 0.14754689754689754,
+        "0.8": 0.19940476190476192,
+        "1.0": 0.26277056277056277
+      }
+    }
+  },
+  "training_selection_runs": [
+    {
+      "seed": 7,
+      "mode": "all",
+      "returned": {
+        "accuracy": 0.7564935064935064,
+        "macro_f1": 0.7448295339608454
+      },
+      "student_accuracy": 0.7168831168831169,
+      "teacher_calls_including_dev": 685,
+      "selected_recent_count": 0
+    },
+    {
+      "seed": 7,
+      "mode": "recent385",
+      "returned": {
+        "accuracy": 0.6610389610389611,
+        "macro_f1": 0.6482040411776414
+      },
+      "student_accuracy": 0.5948051948051948,
+      "teacher_calls_including_dev": 685,
+      "selected_recent_count": 11
+    },
+    {
+      "seed": 7,
+      "mode": "auto",
+      "returned": {
+        "accuracy": 0.7564935064935064,
+        "macro_f1": 0.7448295339608454
+      },
+      "student_accuracy": 0.7168831168831169,
+      "teacher_calls_including_dev": 839,
+      "selected_recent_count": 0
+    },
+    {
+      "seed": 19,
+      "mode": "all",
+      "returned": {
+        "accuracy": 0.7415584415584415,
+        "macro_f1": 0.7326747079118797
+      },
+      "student_accuracy": 0.7064935064935065,
+      "teacher_calls_including_dev": 685,
+      "selected_recent_count": 0
+    },
+    {
+      "seed": 19,
+      "mode": "recent385",
+      "returned": {
+        "accuracy": 0.6597402597402597,
+        "macro_f1": 0.6498546376730103
+      },
+      "student_accuracy": 0.5974025974025974,
+      "teacher_calls_including_dev": 685,
+      "selected_recent_count": 11
+    },
+    {
+      "seed": 19,
+      "mode": "auto",
+      "returned": {
+        "accuracy": 0.7415584415584415,
+        "macro_f1": 0.7326747079118797
+      },
+      "student_accuracy": 0.7064935064935065,
+      "teacher_calls_including_dev": 839,
+      "selected_recent_count": 0
+    },
+    {
+      "seed": 41,
+      "mode": "all",
+      "returned": {
+        "accuracy": 0.7532467532467533,
+        "macro_f1": 0.7418100775916443
+      },
+      "student_accuracy": 0.7136363636363636,
+      "teacher_calls_including_dev": 685,
+      "selected_recent_count": 0
+    },
+    {
+      "seed": 41,
+      "mode": "recent385",
+      "returned": {
+        "accuracy": 0.6727272727272727,
+        "macro_f1": 0.6617636578769507
+      },
+      "student_accuracy": 0.611038961038961,
+      "teacher_calls_including_dev": 685,
+      "selected_recent_count": 11
+    },
+    {
+      "seed": 41,
+      "mode": "auto",
+      "returned": {
+        "accuracy": 0.7532467532467533,
+        "macro_f1": 0.7418100775916443
+      },
+      "student_accuracy": 0.7136363636363636,
+      "teacher_calls_including_dev": 839,
+      "selected_recent_count": 0
+    }
+  ],
+  "training_selection_summary": {
+    "all": {
+      "returned_accuracy_mean": 0.7504329004329005,
+      "returned_macro_f1_mean": 0.7397714398214564,
+      "student_accuracy_mean": 0.7123376623376624,
+      "teacher_calls_including_dev": 685,
+      "selected_recent_total": 0
+    },
+    "recent385": {
+      "returned_accuracy_mean": 0.6645021645021645,
+      "returned_macro_f1_mean": 0.6532741122425342,
+      "student_accuracy_mean": 0.6010822510822511,
+      "teacher_calls_including_dev": 685,
+      "selected_recent_total": 33
+    },
+    "auto": {
+      "returned_accuracy_mean": 0.7504329004329005,
+      "returned_macro_f1_mean": 0.7397714398214564,
+      "student_accuracy_mean": 0.7123376623376624,
+      "teacher_calls_including_dev": 839,
+      "selected_recent_total": 0
+    }
+  }
+}

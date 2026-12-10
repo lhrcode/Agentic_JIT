@@ -1,0 +1,198 @@
+{
+  "scope": "exploratory training-frequency comparison; BGE and Gemma each use three paired request orders",
+  "trigger": {
+    "audit_disagreement_fraction": 0.4,
+    "minimum_random_audits": 3,
+    "maximum_wait_batches": 3,
+    "end_of_stream_fit_skipped": true
+  },
+  "routing": "27 lowest-confidence + 3 random audits per 154 requests; 30 teacher calls per batch",
+  "training_data": "only cumulative released teacher labels; no student pseudo-labels",
+  "bge_per_order": {
+    "7": {
+      "every": {
+        "returned_accuracy": 0.7435064935064936,
+        "student_accuracy_before_feedback": 0.7292207792207792,
+        "teacher_calls_including_warmup": 685,
+        "online_retraining_count": 9,
+        "teacher_cost_replay_usd": 0.024224442000000016,
+        "events_sha256": "4a92086f9095cd566aea749eae3ac78cdcb0e9d2209ea635a75a013cdd38efc6",
+        "student_compute_seconds": 11.049416394838378,
+        "student_training_seconds": 0.4941091232467443
+      },
+      "audit": {
+        "returned_accuracy": 0.7422077922077922,
+        "student_accuracy_before_feedback": 0.727922077922078,
+        "teacher_calls_including_warmup": 685,
+        "online_retraining_count": 3,
+        "teacher_cost_replay_usd": 0.024225192000000006,
+        "events_sha256": "b07aaa596b6a0f782a919c7921f466aff9c9fff4b2bcbfe2d041ea0dfd5b883f",
+        "student_compute_seconds": 10.289986269715486,
+        "student_training_seconds": 0.22042741486802697
+      }
+    },
+    "19": {
+      "every": {
+        "returned_accuracy": 0.7506493506493507,
+        "student_accuracy_before_feedback": 0.7305194805194806,
+        "teacher_calls_including_warmup": 685,
+        "online_retraining_count": 9,
+        "teacher_cost_replay_usd": 0.024207192000000006,
+        "events_sha256": "8ba85fd83d4f1d016f67be8b7d477f810133a15d25e02f37cdc70adc3a4acbb0",
+        "student_compute_seconds": 11.028811476360321,
+        "student_training_seconds": 0.49495754134841263
+      },
+      "audit": {
+        "returned_accuracy": 0.7480519480519481,
+        "student_accuracy_before_feedback": 0.7253246753246754,
+        "teacher_calls_including_warmup": 685,
+        "online_retraining_count": 3,
+        "teacher_cost_replay_usd": 0.02421319200000001,
+        "events_sha256": "b1b0bd5d6c6d185aa3c21de907e6fead0410f369fd83457a1b75da4b0667fe9a",
+        "student_compute_seconds": 10.234614269974886,
+        "student_training_seconds": 0.1917034168727696
+      }
+    },
+    "41": {
+      "every": {
+        "returned_accuracy": 0.759090909090909,
+        "student_accuracy_before_feedback": 0.7357142857142858,
+        "teacher_calls_including_warmup": 685,
+        "online_retraining_count": 9,
+        "teacher_cost_replay_usd": 0.02419384200000002,
+        "events_sha256": "10386a4876ecbc12c90d64ce5d8838f115c7d934946f7977dd6fa3cc7c6d4a58",
+        "student_compute_seconds": 11.02808260282433,
+        "student_training_seconds": 0.49284416576847434
+      },
+      "audit": {
+        "returned_accuracy": 0.7551948051948052,
+        "student_accuracy_before_feedback": 0.7318181818181818,
+        "teacher_calls_including_warmup": 685,
+        "online_retraining_count": 3,
+        "teacher_cost_replay_usd": 0.02420614200000001,
+        "events_sha256": "e06a202db930993e389cd24f22cc383dc7f5f3b02f10ba8f22a24752f9d3e0c4",
+        "student_compute_seconds": 10.259378935144527,
+        "student_training_seconds": 0.19552074884995818
+      }
+    }
+  },
+  "bge_means": {
+    "every": {
+      "returned_accuracy": 0.7510822510822511,
+      "student_accuracy_before_feedback": 0.7318181818181818,
+      "online_retraining_count": 9,
+      "student_compute_seconds": 11.035436824674344,
+      "student_training_seconds": 0.4939702767878771,
+      "returned_accuracy_sd_across_orders": 0.007801221338069254
+    },
+    "audit": {
+      "returned_accuracy": 0.7484848484848485,
+      "student_accuracy_before_feedback": 0.7283549783549784,
+      "online_retraining_count": 3,
+      "student_compute_seconds": 10.261326491611634,
+      "student_training_seconds": 0.2025505268635849,
+      "returned_accuracy_sd_across_orders": 0.006504320000570009
+    }
+  },
+  "gemma_per_order": {
+    "7": {
+      "every": {
+        "returned_accuracy": 0.5902597402597403,
+        "student_accuracy_before_feedback": 0.5077922077922078,
+        "teacher_calls_including_warmup": 685,
+        "online_retraining_count": 9,
+        "teacher_cost_replay_usd": 0.02402278800000001,
+        "events_sha256": "c2826354cdc057480b33b065832c07157f5dc9bbc7d832ca8351c3f73fa3f347",
+        "warmup_training_seconds": 86.9927340419963,
+        "online_training_seconds": 183.28101766761392,
+        "stream_inference_seconds": 27.737357501173392,
+        "warmup_adapter_sha256": "01fb622309137a91adfba58f390226b52750d3f20566bcfff9d9666f0e20786f"
+      },
+      "audit": {
+        "returned_accuracy": 0.587012987012987,
+        "student_accuracy_before_feedback": 0.5012987012987012,
+        "teacher_calls_including_warmup": 685,
+        "online_retraining_count": 5,
+        "teacher_cost_replay_usd": 0.02405113800000002,
+        "events_sha256": "99eb271725684b5b1747c155f61b97d3fadfc8588ada8c6600272c730c580691",
+        "warmup_training_seconds": 86.9927340419963,
+        "online_training_seconds": 105.10276041482575,
+        "stream_inference_seconds": 25.504047041060403,
+        "warmup_adapter_sha256": "01fb622309137a91adfba58f390226b52750d3f20566bcfff9d9666f0e20786f"
+      }
+    },
+    "19": {
+      "every": {
+        "returned_accuracy": 0.6071428571428571,
+        "student_accuracy_before_feedback": 0.5253246753246753,
+        "teacher_calls_including_warmup": 685,
+        "online_retraining_count": 9,
+        "teacher_cost_replay_usd": 0.024045522000000017,
+        "events_sha256": "f674937b4251db7a6732d4accad4f07368744cb8b4f9c048d51a4ff7bc3dda24",
+        "warmup_training_seconds": 78.19949866598472,
+        "online_training_seconds": 185.820291667711,
+        "stream_inference_seconds": 30.069109874777496,
+        "warmup_adapter_sha256": "66b6da1b5fd45334865342253a527c4e3e45cfa3b5df706b4e5774bc68b99da5"
+      },
+      "audit": {
+        "returned_accuracy": 0.5889610389610389,
+        "student_accuracy_before_feedback": 0.5077922077922078,
+        "teacher_calls_including_warmup": 685,
+        "online_retraining_count": 4,
+        "teacher_cost_replay_usd": 0.024078024,
+        "events_sha256": "1b02d03acfdf5a4265c901b1942731f8ef73bd6b650d9d3fa23b8b4545ca58d0",
+        "warmup_training_seconds": 78.19949866598472,
+        "online_training_seconds": 83.27755062561482,
+        "stream_inference_seconds": 25.09369879309088,
+        "warmup_adapter_sha256": "66b6da1b5fd45334865342253a527c4e3e45cfa3b5df706b4e5774bc68b99da5"
+      }
+    },
+    "41": {
+      "every": {
+        "returned_accuracy": 0.6292207792207792,
+        "student_accuracy_before_feedback": 0.538961038961039,
+        "teacher_calls_including_warmup": 685,
+        "online_retraining_count": 9,
+        "teacher_cost_replay_usd": 0.024084624000000023,
+        "events_sha256": "26f92e2bc0f1a1cd1027427c0f9d779d3ec930a441595308d965ef4dd4e0bc8c",
+        "warmup_training_seconds": 71.08894470799714,
+        "online_training_seconds": 174.75213141692802,
+        "stream_inference_seconds": 26.709150708746165,
+        "warmup_adapter_sha256": "8b1765328cfc3ca27d70d16b20baa55a4dd06ff9ebabfe31052f3f41aa199166"
+      },
+      "audit": {
+        "returned_accuracy": 0.5844155844155844,
+        "student_accuracy_before_feedback": 0.5032467532467533,
+        "teacher_calls_including_warmup": 685,
+        "online_retraining_count": 4,
+        "teacher_cost_replay_usd": 0.024112524000000017,
+        "events_sha256": "1475f44a866a84899ca584725e2addde2211ae013b4fb281a6d82a4492977245",
+        "warmup_training_seconds": 71.08894470799714,
+        "online_training_seconds": 88.61524233291857,
+        "stream_inference_seconds": 24.861513833049685,
+        "warmup_adapter_sha256": "8b1765328cfc3ca27d70d16b20baa55a4dd06ff9ebabfe31052f3f41aa199166"
+      }
+    }
+  },
+  "gemma_means": {
+    "every": {
+      "returned_accuracy": 0.6088744588744589,
+      "student_accuracy_before_feedback": 0.5240259740259741,
+      "online_retraining_count": 9,
+      "warmup_training_seconds": 78.76039247199272,
+      "online_training_seconds": 181.284480250751,
+      "stream_inference_seconds": 28.17187269489902,
+      "returned_accuracy_sd_across_orders": 0.019538154279474914
+    },
+    "audit": {
+      "returned_accuracy": 0.5867965367965368,
+      "student_accuracy_before_feedback": 0.5041125541125541,
+      "online_retraining_count": 4.333333333333333,
+      "warmup_training_seconds": 78.76039247199272,
+      "online_training_seconds": 92.33185112445305,
+      "stream_inference_seconds": 25.153086555733655,
+      "returned_accuracy_sd_across_orders": 0.0022804445352494983
+    }
+  },
+  "interpretation": "audit trigger saves fits but does not improve accuracy; Gemma 77-class result is much worse than BGE"
+}

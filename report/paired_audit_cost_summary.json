@@ -1,0 +1,234 @@
+{
+  "scope": "new descriptive paired bootstrap and Gemma cost sensitivity; no new teacher calls",
+  "source_sha256": {
+    "report/b_experiment_summary.json": "f4efd4f0508ddedaa57b1609b6418999f1c324522b415ade714a6c1806828da5",
+    "report/gemma_online_summary.json": "d39ab7ca98977ddd7c8d6e43a3b9ae269ed9745974bf0dc6da71ea59cac146f8",
+    "results/b-campaign/s7-confidence-a0/events.json": "d8d9ac4cd11d2e0ce93ea88d1f0b2b9360c3da63c70ab1c7aef54b8abb901b11",
+    "results/b-campaign/s19-confidence-a0/events.json": "e1bafa1b3849c38f8456cb6874cafeecc2c54c9d1caf3785af39b47f0a39501d",
+    "results/b-campaign/s41-confidence-a0/events.json": "cd5c15291cc9f20200fc369a7027beb286ae34b620035c884cdd517e2c359bb8",
+    "results/b-campaign/s7-mixed-a4/events.json": "ae12b686dc080e6a3d5e53d1bc24c0bd93452634f99f114f5260efc66ec972b0",
+    "results/b-campaign/s19-mixed-a4/events.json": "02dc5fe68726ac4c57c0d171133c3967bc1bc1aa6654921b85e901a6ec7a9278",
+    "results/b-campaign/s41-mixed-a4/events.json": "53aa7af895d58bb00dc8eae05b14bc81930d7d0114c349a7355595fd24f904be",
+    "results/b-campaign/s7-mixed-a10/events.json": "beb265de4001ab8ad8316272ab3842f4a454ec4a65c0b6518a4269edddbe7e21",
+    "results/b-campaign/s19-mixed-a10/events.json": "e8cd46c9c5eb7c4d6ec48d4f1113eddb8d5ea5580eb086f869da7cdbf6c2b651",
+    "results/b-campaign/s41-mixed-a10/events.json": "30a41dc6b793bf295db3e4fc61650b4e05674a011072d0f44d1de46d9ade580b",
+    "results/b-campaign/s7-random-a0/events.json": "f2e29ab371a99c1d5b85de6f45bc7877497badaea8937cffd699745b461c13ef",
+    "results/b-campaign/s19-random-a0/events.json": "4b0a80bdd0f5cdf5ab0e92d06eb69e9117eb97878b83786cdabf2853b0a39156",
+    "results/b-campaign/s41-random-a0/events.json": "268657b4a364f61ced04d451c9e55b9d30d90d569f94eb15bced0cac4b38ebc1",
+    "results/banking77/s7-bge-audit3/events.json": "f82412a95fee93675d4a57888498acd51d8591d1f39ba9b52fed54af090d47e5",
+    "results/banking77/s19-bge-audit3/events.json": "9243931f67701db777f8f32f845bbb4f379b9ced321a99eea097fd6412f1f709",
+    "results/banking77/s41-bge-audit3/events.json": "06939045433552149484219f893f91becb780d1d6f7e9188ace1a5d8bca3f243"
+  },
+  "bootstrap": {
+    "unit": "question ID, retaining the three paired request-order results",
+    "questions": 4000,
+    "orders": [
+      7,
+      19,
+      41
+    ],
+    "resamples": 20000,
+    "rng_seed": 20261208,
+    "comparisons_vs_40_uncertain": {
+      "mixed-a4": {
+        "pre_feedback": {
+          "delta_percentage_points": -0.033333333333333326,
+          "cluster_bootstrap_95_interval_pp": [
+            -0.42499999999999993,
+            0.3583333333333334
+          ]
+        },
+        "returned": {
+          "delta_percentage_points": -0.4166666666666666,
+          "cluster_bootstrap_95_interval_pp": [
+            -0.7916666666666665,
+            -0.041666666666666664
+          ]
+        }
+      },
+      "mixed-a10": {
+        "pre_feedback": {
+          "delta_percentage_points": -0.14166666666666664,
+          "cluster_bootstrap_95_interval_pp": [
+            -0.6166666666666656,
+            0.3333333333333333
+          ]
+        },
+        "returned": {
+          "delta_percentage_points": -1.008333333333333,
+          "cluster_bootstrap_95_interval_pp": [
+            -1.4833333333333343,
+            -0.5416666666666667
+          ]
+        }
+      },
+      "random-a0": {
+        "pre_feedback": {
+          "delta_percentage_points": -1.650000000000001,
+          "cluster_bootstrap_95_interval_pp": [
+            -2.349999999999996,
+            -0.9664583333333503
+          ]
+        },
+        "returned": {
+          "delta_percentage_points": -5.5333333333333385,
+          "cluster_bootstrap_95_interval_pp": [
+            -6.341666666666672,
+            -4.716666666666665
+          ]
+        }
+      }
+    },
+    "interpretation": "conditional descriptive intervals for reused questions/orders"
+  },
+  "gemma_cost_sensitivity": {
+    "teacher_matched_4200_usd": 0.1817652,
+    "teacher_stream_only_4000_usd": 0.1731171,
+    "teacher_warmup_200_usd_mean": 0.008648099999999999,
+    "jit_teacher_fee_1000_usd": 0.04351519999999981,
+    "compute_seconds_measured": 399.72534588953323,
+    "max_compute_usd_per_hour_matched": 1.2451049329695079,
+    "max_compute_usd_per_hour_stream_only": 1.1672185534337858,
+    "rates": [
+      {
+        "compute_usd_per_hour": 0.0,
+        "jit_total_usd": 0.04351519999999981,
+        "saving_vs_matched_warmup_usd": 0.13825000000000018,
+        "saving_vs_stream_only_usd": 0.1296019000000002
+      },
+      {
+        "compute_usd_per_hour": 0.5,
+        "jit_total_usd": 0.09903260915132386,
+        "saving_vs_matched_warmup_usd": 0.08273259084867612,
+        "saving_vs_stream_only_usd": 0.07408449084867613
+      },
+      {
+        "compute_usd_per_hour": 1.0,
+        "jit_total_usd": 0.15455001830264792,
+        "saving_vs_matched_warmup_usd": 0.027215181697352056,
+        "saving_vs_stream_only_usd": 0.018567081697352064
+      },
+      {
+        "compute_usd_per_hour": 1.25,
+        "jit_total_usd": 0.18230872287830996,
+        "saving_vs_matched_warmup_usd": -0.000543522878309971,
+        "saving_vs_stream_only_usd": -0.009191622878309963
+      },
+      {
+        "compute_usd_per_hour": 2.0,
+        "jit_total_usd": 0.2655848366052961,
+        "saving_vs_matched_warmup_usd": -0.08381963660529607,
+        "saving_vs_stream_only_usd": -0.09246773660529606
+      }
+    ],
+    "excluded": "model loading, idle capacity, cloud overhead, concurrency"
+  },
+  "teacher_label_class_coverage": {
+    "trec": [
+      {
+        "seed": 7,
+        "warmup": {
+          "total_labels": 200,
+          "covered_classes": 6,
+          "min_per_class": 3,
+          "median_per_class": 35.5,
+          "max_per_class": 55
+        },
+        "after_stream": {
+          "total_labels": 1000,
+          "covered_classes": 6,
+          "min_per_class": 19,
+          "median_per_class": 172.0,
+          "max_per_class": 251
+        }
+      },
+      {
+        "seed": 19,
+        "warmup": {
+          "total_labels": 200,
+          "covered_classes": 6,
+          "min_per_class": 3,
+          "median_per_class": 35.5,
+          "max_per_class": 55
+        },
+        "after_stream": {
+          "total_labels": 1000,
+          "covered_classes": 6,
+          "min_per_class": 20,
+          "median_per_class": 179.0,
+          "max_per_class": 250
+        }
+      },
+      {
+        "seed": 41,
+        "warmup": {
+          "total_labels": 200,
+          "covered_classes": 6,
+          "min_per_class": 3,
+          "median_per_class": 35.5,
+          "max_per_class": 55
+        },
+        "after_stream": {
+          "total_labels": 1000,
+          "covered_classes": 6,
+          "min_per_class": 20,
+          "median_per_class": 175.5,
+          "max_per_class": 255
+        }
+      }
+    ],
+    "banking77": [
+      {
+        "seed": 7,
+        "warmup": {
+          "total_labels": 385,
+          "covered_classes": 76,
+          "min_per_class": 0,
+          "median_per_class": 5.0,
+          "max_per_class": 14
+        },
+        "after_stream": {
+          "total_labels": 685,
+          "covered_classes": 77,
+          "min_per_class": 1,
+          "median_per_class": 6.0,
+          "max_per_class": 36
+        }
+      },
+      {
+        "seed": 19,
+        "warmup": {
+          "total_labels": 385,
+          "covered_classes": 76,
+          "min_per_class": 0,
+          "median_per_class": 5.0,
+          "max_per_class": 14
+        },
+        "after_stream": {
+          "total_labels": 685,
+          "covered_classes": 77,
+          "min_per_class": 1,
+          "median_per_class": 7.0,
+          "max_per_class": 34
+        }
+      },
+      {
+        "seed": 41,
+        "warmup": {
+          "total_labels": 385,
+          "covered_classes": 76,
+          "min_per_class": 0,
+          "median_per_class": 5.0,
+          "max_per_class": 14
+        },
+        "after_stream": {
+          "total_labels": 685,
+          "covered_classes": 77,
+          "min_per_class": 1,
+          "median_per_class": 7.0,
+          "max_per_class": 35
+        }
+      }
+    ]
+  }
+}

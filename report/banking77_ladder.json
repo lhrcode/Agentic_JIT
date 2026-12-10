@@ -1,0 +1,393 @@
+{
+  "scope": "exploratory offline sample-efficiency on 3079 disjoint official test inputs",
+  "teacher_ledger_sha256": "73c5768b6d71d0db719acdc27ba6fec0c12a68c520a35e505812cca7f4f4c0bc",
+  "gold_used_only_for_scoring": true,
+  "candidate_selection_on_holdout": false,
+  "counts_above_685_exceed_online_policy_budget": true,
+  "runs": [
+    {
+      "encoder": "minilm",
+      "seed": 7,
+      "teacher_labels": 385,
+      "model_version": "lr-2bc6222d10282b4f7bd2",
+      "holdout": {
+        "accuracy": 0.6966547580383241,
+        "macro_f1": 0.6764269892717072
+      },
+      "fixed_online_stream": {
+        "accuracy": 0.698051948051948,
+        "macro_f1": 0.6765742383093037
+      }
+    },
+    {
+      "encoder": "minilm",
+      "seed": 7,
+      "teacher_labels": 770,
+      "model_version": "lr-7cb5e2e531d9a28546c6",
+      "holdout": {
+        "accuracy": 0.7430984085742124,
+        "macro_f1": 0.7332820356294436
+      }
+    },
+    {
+      "encoder": "minilm",
+      "seed": 7,
+      "teacher_labels": 1155,
+      "model_version": "lr-307f7d9555659e3c552d",
+      "holdout": {
+        "accuracy": 0.7694056511854498,
+        "macro_f1": 0.7618593190990658
+      }
+    },
+    {
+      "encoder": "minilm",
+      "seed": 7,
+      "teacher_labels": 1925,
+      "model_version": "lr-30393a01019648344b21",
+      "holdout": {
+        "accuracy": 0.7759012666450146,
+        "macro_f1": 0.7669654407625336
+      }
+    },
+    {
+      "encoder": "minilm",
+      "seed": 19,
+      "teacher_labels": 385,
+      "model_version": "lr-5dfdb40b99064ffbf3bf",
+      "holdout": {
+        "accuracy": 0.6966547580383241,
+        "macro_f1": 0.6764269892717072
+      },
+      "fixed_online_stream": {
+        "accuracy": 0.698051948051948,
+        "macro_f1": 0.6765742383093037
+      }
+    },
+    {
+      "encoder": "minilm",
+      "seed": 19,
+      "teacher_labels": 770,
+      "model_version": "lr-c2c7cd2a410223e8e7da",
+      "holdout": {
+        "accuracy": 0.7499188048067554,
+        "macro_f1": 0.7416134193563043
+      }
+    },
+    {
+      "encoder": "minilm",
+      "seed": 19,
+      "teacher_labels": 1155,
+      "model_version": "lr-db9e93cf6d4b12bad7b2",
+      "holdout": {
+        "accuracy": 0.7661578434556674,
+        "macro_f1": 0.7589398741749623
+      }
+    },
+    {
+      "encoder": "minilm",
+      "seed": 19,
+      "teacher_labels": 1925,
+      "model_version": "lr-8329834280fbf9a776db",
+      "holdout": {
+        "accuracy": 0.7759012666450146,
+        "macro_f1": 0.7669654407625336
+      }
+    },
+    {
+      "encoder": "minilm",
+      "seed": 41,
+      "teacher_labels": 385,
+      "model_version": "lr-bcfec03b8fd1811f774f",
+      "holdout": {
+        "accuracy": 0.6966547580383241,
+        "macro_f1": 0.6764269892717072
+      },
+      "fixed_online_stream": {
+        "accuracy": 0.698051948051948,
+        "macro_f1": 0.6765742383093037
+      }
+    },
+    {
+      "encoder": "minilm",
+      "seed": 41,
+      "teacher_labels": 770,
+      "model_version": "lr-0bae9873b60a303c9b00",
+      "holdout": {
+        "accuracy": 0.7463462163039948,
+        "macro_f1": 0.7353600340340928
+      }
+    },
+    {
+      "encoder": "minilm",
+      "seed": 41,
+      "teacher_labels": 1155,
+      "model_version": "lr-57bf271c18eb7214fc51",
+      "holdout": {
+        "accuracy": 0.7534913933095161,
+        "macro_f1": 0.743050252719669
+      }
+    },
+    {
+      "encoder": "minilm",
+      "seed": 41,
+      "teacher_labels": 1925,
+      "model_version": "lr-ae4c7be083bede69a176",
+      "holdout": {
+        "accuracy": 0.7759012666450146,
+        "macro_f1": 0.7669654407625336
+      }
+    },
+    {
+      "encoder": "bge",
+      "seed": 7,
+      "teacher_labels": 385,
+      "model_version": "lr-8c74bac0e6120e8a3004",
+      "holdout": {
+        "accuracy": 0.7219876583306268,
+        "macro_f1": 0.704268549114057
+      },
+      "fixed_online_stream": {
+        "accuracy": 0.7181818181818181,
+        "macro_f1": 0.7013067595680083
+      }
+    },
+    {
+      "encoder": "bge",
+      "seed": 7,
+      "teacher_labels": 770,
+      "model_version": "lr-115f707533b6dd42a620",
+      "holdout": {
+        "accuracy": 0.7658330626826891,
+        "macro_f1": 0.7515673771254636
+      }
+    },
+    {
+      "encoder": "bge",
+      "seed": 7,
+      "teacher_labels": 1155,
+      "model_version": "lr-2823a98989ec16cb4e18",
+      "holdout": {
+        "accuracy": 0.7827216628775576,
+        "macro_f1": 0.7725554627702299
+      }
+    },
+    {
+      "encoder": "bge",
+      "seed": 7,
+      "teacher_labels": 1925,
+      "model_version": "lr-c96d1f3da266964d5cf2",
+      "holdout": {
+        "accuracy": 0.7911659629749919,
+        "macro_f1": 0.7809639244186896
+      }
+    },
+    {
+      "encoder": "bge",
+      "seed": 19,
+      "teacher_labels": 385,
+      "model_version": "lr-395f082690e647104f51",
+      "holdout": {
+        "accuracy": 0.7219876583306268,
+        "macro_f1": 0.704268549114057
+      },
+      "fixed_online_stream": {
+        "accuracy": 0.7181818181818181,
+        "macro_f1": 0.7013067595680083
+      }
+    },
+    {
+      "encoder": "bge",
+      "seed": 19,
+      "teacher_labels": 770,
+      "model_version": "lr-9610131c8a4eee67a14b",
+      "holdout": {
+        "accuracy": 0.765508281909711,
+        "macro_f1": 0.7560063038433265
+      }
+    },
+    {
+      "encoder": "bge",
+      "seed": 19,
+      "teacher_labels": 1155,
+      "model_version": "lr-2840466dd6cec34cc719",
+      "holdout": {
+        "accuracy": 0.7898668398830789,
+        "macro_f1": 0.7812920267985539
+      }
+    },
+    {
+      "encoder": "bge",
+      "seed": 19,
+      "teacher_labels": 1925,
+      "model_version": "lr-67d246c558fbb8d2f711",
+      "holdout": {
+        "accuracy": 0.7911659629749919,
+        "macro_f1": 0.7809639244186896
+      }
+    },
+    {
+      "encoder": "bge",
+      "seed": 41,
+      "teacher_labels": 385,
+      "model_version": "lr-d148931c9ead60dbafa6",
+      "holdout": {
+        "accuracy": 0.7219876583306268,
+        "macro_f1": 0.704268549114057
+      },
+      "fixed_online_stream": {
+        "accuracy": 0.7181818181818181,
+        "macro_f1": 0.7013067595680083
+      }
+    },
+    {
+      "encoder": "bge",
+      "seed": 41,
+      "teacher_labels": 770,
+      "model_version": "lr-ab275201cb7483c4006c",
+      "holdout": {
+        "accuracy": 0.7632348164988633,
+        "macro_f1": 0.7468786402443519
+      }
+    },
+    {
+      "encoder": "bge",
+      "seed": 41,
+      "teacher_labels": 1155,
+      "model_version": "lr-676dff99de6cb37edcfc",
+      "holdout": {
+        "accuracy": 0.7775251705099058,
+        "macro_f1": 0.7663304229536947
+      }
+    },
+    {
+      "encoder": "bge",
+      "seed": 41,
+      "teacher_labels": 1925,
+      "model_version": "lr-4f955652397ae7385e02",
+      "holdout": {
+        "accuracy": 0.7911659629749919,
+        "macro_f1": 0.7809639244186896
+      }
+    }
+  ],
+  "summary": [
+    {
+      "encoder": "minilm",
+      "teacher_labels": 385,
+      "accuracy": {
+        "mean": 0.6966547580383241,
+        "sd_across_orders": 0.0
+      },
+      "macro_f1": {
+        "mean": 0.6764269892717072,
+        "sd_across_orders": 0.0
+      }
+    },
+    {
+      "encoder": "minilm",
+      "teacher_labels": 770,
+      "accuracy": {
+        "mean": 0.7464544765616542,
+        "sd_across_orders": 0.00341148668541491
+      },
+      "macro_f1": {
+        "mean": 0.7367518296732802,
+        "sd_across_orders": 0.004336566617382439
+      }
+    },
+    {
+      "encoder": "minilm",
+      "teacher_labels": 1155,
+      "accuracy": {
+        "mean": 0.7630182959835444,
+        "sd_across_orders": 0.008408832837125183
+      },
+      "macro_f1": {
+        "mean": 0.754616481997899,
+        "sd_across_orders": 0.010122451998091087
+      }
+    },
+    {
+      "encoder": "minilm",
+      "teacher_labels": 1925,
+      "accuracy": {
+        "mean": 0.7759012666450146,
+        "sd_across_orders": 0.0
+      },
+      "macro_f1": {
+        "mean": 0.7669654407625336,
+        "sd_across_orders": 0.0
+      }
+    },
+    {
+      "encoder": "bge",
+      "teacher_labels": 385,
+      "accuracy": {
+        "mean": 0.7219876583306268,
+        "sd_across_orders": 0.0
+      },
+      "macro_f1": {
+        "mean": 0.704268549114057,
+        "sd_across_orders": 0.0
+      }
+    },
+    {
+      "encoder": "bge",
+      "teacher_labels": 770,
+      "accuracy": {
+        "mean": 0.7648587203637545,
+        "sd_across_orders": 0.0014156865682171654
+      },
+      "macro_f1": {
+        "mean": 0.7514841070710473,
+        "sd_across_orders": 0.004564401507370173
+      }
+    },
+    {
+      "encoder": "bge",
+      "teacher_labels": 1155,
+      "accuracy": {
+        "mean": 0.7833712244235141,
+        "sd_across_orders": 0.006196422224208831
+      },
+      "macro_f1": {
+        "mean": 0.7733926375074929,
+        "sd_across_orders": 0.007515852816424764
+      }
+    },
+    {
+      "encoder": "bge",
+      "teacher_labels": 1925,
+      "accuracy": {
+        "mean": 0.7911659629749919,
+        "sd_across_orders": 0.0
+      },
+      "macro_f1": {
+        "mean": 0.7809639244186896,
+        "sd_across_orders": 0.0
+      }
+    }
+  ],
+  "fixed_online_stream_summary": {
+    "minilm": {
+      "accuracy": {
+        "mean": 0.698051948051948,
+        "sd_across_orders": 0.0
+      },
+      "macro_f1": {
+        "mean": 0.6765742383093037,
+        "sd_across_orders": 0.0
+      }
+    },
+    "bge": {
+      "accuracy": {
+        "mean": 0.7181818181818181,
+        "sd_across_orders": 0.0
+      },
+      "macro_f1": {
+        "mean": 0.7013067595680083,
+        "sd_across_orders": 0.0
+      }
+    }
+  }
+}
