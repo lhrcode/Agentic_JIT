@@ -50,6 +50,7 @@ python -m examples.banking77_jit prepare --raw artifacts/raw/banking77 --out art
 python -m src.teacher plan --input artifacts/trec-s7/inputs.jsonl --cache artifacts/teacher/trec6
 python -m examples.banking77_jit plan
 python -m examples.run_b_experiments --resume
+python -m src.evaluation.campaign
 for seed in 7 19 41; do
   python -m examples.banking77_jit replay --seed "$seed" --encoder bge --policy audit3 --out "results/banking77/s${seed}-bge-audit3"
 done
