@@ -7,4 +7,5 @@ huggingface-hub==0.36.2
 safetensors==0.4.5
 tokenizers==0.22.2
 numpy==2.2.6
+scikit-learn==1.8.0
 matplotlib==3.10.9

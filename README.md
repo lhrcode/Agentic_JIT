@@ -27,6 +27,8 @@ These checks need no API key. The full experimental replays require the pinned s
 
 ## Experiment and result map
 
+The entries below identify scripts, not complete commands for reproducing the reported numbers. Full runs need the ignored source data, teacher ledger, and model weights described above. `src.baselines` requires `--fixture` or explicit input paths (see [docs/baselines.md](docs/baselines.md)); `summarize_conserved_budget.py` requires completed Banking77 fixed and adaptive runs. Gemma scripts need the separate dependencies in `requirements-gemma-online-mps.txt`, and the TREC held-out evaluator uses `requirements-trec-holdout.txt`; `requirements-runtime.txt` covers only the Quick verification commands.
+
 | Question | Reproduction entry point | Aggregate result |
 | --- | --- | --- |
 | Teacher and system baselines | `python -m src.baselines` | `report/deepseek_summary.json`, `report/full_system_summary.json` |
