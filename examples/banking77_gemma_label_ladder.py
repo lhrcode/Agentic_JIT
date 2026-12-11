@@ -17,7 +17,7 @@ import torch
 from peft import LoraConfig, PeftModel, TaskType, get_peft_model
 
 from examples.banking77_jit import config as teacher_config, read_jsonl
-from examples.evaluate_banking77_final_holdout import score
+from examples.banking77_ladder import score
 from examples.run_banking77_gemma import (REVISION, base_and_tokenizer,
                                           predict, set_seed, train_epoch)
 from src.teacher import ReplayTeacher
